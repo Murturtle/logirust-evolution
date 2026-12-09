@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(150,100)" name="Pin"><a name="width" val="4"/></comp>
+    <comp lib="0" loc="(150,200)" name="Pin"><a name="width" val="8"/></comp>
+    <comp lib="0" loc="(150,300)" name="Pin"><a name="width" val="12"/></comp>
+    <comp lib="0" loc="(150,400)" name="Pin"><a name="width" val="2"/></comp>
+    <comp lib="0" loc="(100,500)" name="Constant"><a name="width" val="4"/><a name="value" val="0xa"/></comp>
+    <comp lib="0" loc="(300,500)" name="Pin"><a name="facing" val="west"/><a name="type" val="output"/><a name="width" val="4"/></comp>
+    <comp lib="0" loc="(100,600)" name="Constant"><a name="width" val="8"/><a name="value" val="0x5a"/></comp>
+    <comp lib="0" loc="(300,600)" name="Pin"><a name="facing" val="west"/><a name="type" val="output"/><a name="width" val="8"/></comp>
+    <comp lib="0" loc="(100,700)" name="Constant"><a name="width" val="12"/><a name="value" val="0xabc"/></comp>
+    <comp lib="0" loc="(360,700)" name="Pin"><a name="facing" val="west"/><a name="type" val="output"/><a name="width" val="12"/></comp>
+    <wire from="(100,500)" to="(300,500)"/>
+    <wire from="(100,600)" to="(300,600)"/>
+    <wire from="(100,700)" to="(360,700)"/>
+  </circuit>
+</project>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(100,100)" name="Pin">
+      <a name="width" val="3"/>
+    </comp>
+    <comp lib="0" loc="(100,250)" name="Pin">
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="0" loc="(600,400)" name="Splitter">
+      <a name="fanout" val="4"/>
+      <a name="incoming" val="4"/>
+      <a name="appear" val="right"/>
+      <a name="bit0" val="2"/>
+      <a name="bit1" val="2"/>
+      <a name="bit2" val="0"/>
+      <a name="bit3" val="none"/>
+    </comp>
+    <comp lib="0" loc="(800,550)" name="Splitter">
+      <a name="fanout" val="1"/>
+      <a name="incoming" val="5"/>
+      <a name="bit0" val="none"/>
+      <a name="bit1" val="none"/>
+      <a name="bit2" val="none"/>
+      <a name="bit3" val="none"/>
+      <a name="bit4" val="0"/>
+    </comp>
+    <comp lib="0" loc="(600,700)" name="Splitter">
+      <a name="incoming" val="3"/>
+      <a name="bit0" val="0"/>
+      <a name="bit1" val="none"/>
+      <a name="bit2" val="1"/>
+    </comp>
+    <comp lib="0" loc="(1000,850)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="4"/>
+    </comp>
+    <wire from="(820,540)" to="(1100,540)"/>
+    <wire from="(620,410)" to="(1100,410)"/>
+    <wire from="(1100,410)" to="(1100,540)"/>
+    <wire from="(100,100)" to="(1110,100)"/>
+    <wire from="(620,430)" to="(1110,430)"/>
+    <wire from="(1110,100)" to="(1110,430)"/>
+    <wire from="(620,680)" to="(1120,680)"/>
+    <wire from="(800,550)" to="(1120,550)"/>
+    <wire from="(1120,550)" to="(1120,680)"/>
+    <wire from="(600,400)" to="(1130,400)"/>
+    <wire from="(600,700)" to="(1130,700)"/>
+    <wire from="(1000,850)" to="(1130,850)"/>
+    <wire from="(1130,400)" to="(1130,700)"/>
+    <wire from="(1130,700)" to="(1130,850)"/>
+  </circuit>
+</project>

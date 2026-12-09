@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="2" loc="(150,100)" name="D Flip-Flop"><a name="label" val="ff1"/></comp>
+    <comp lib="2" loc="(300,100)" name="T Flip-Flop"><a name="trigger" val="falling"/></comp>
+    <comp lib="2" loc="(450,100)" name="J-K Flip-Flop"/>
+    <comp lib="2" loc="(600,100)" name="S-R Flip-Flop"><a name="trigger" val="high"/></comp>
+    <comp lib="2" loc="(150,300)" name="D Flip-Flop"><a name="appearance" val="classic"/><a name="label" val="q"/></comp>
+    <comp lib="2" loc="(300,300)" name="T Flip-Flop"><a name="appearance" val="classic"/></comp>
+    <comp lib="2" loc="(450,300)" name="J-K Flip-Flop"><a name="appearance" val="classic"/></comp>
+    <comp lib="2" loc="(600,300)" name="S-R Flip-Flop"><a name="appearance" val="classic"/><a name="trigger" val="low"/></comp>
+  </circuit>
+</project>

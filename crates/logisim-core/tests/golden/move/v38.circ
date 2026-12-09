@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="1" loc="(400,230)" name="AND Gate"/>
+    <wire from="(900,230)" to="(710,230)"/>
+    <wire from="(710,230)" to="(710,230)"/>
+    <wire from="(710,230)" to="(400,230)"/>
+    <wire from="(100,210)" to="(350,210)"/>
+    <wire from="(100,250)" to="(350,250)"/>
+  </circuit>
+</project>

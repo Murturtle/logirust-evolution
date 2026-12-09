@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="1" loc="(150,100)" name="Buffer"></comp>
+    <comp lib="1" loc="(300,100)" name="Buffer"><a name="facing" val="north"/><a name="width" val="8"/></comp>
+    <comp lib="1" loc="(450,100)" name="Buffer"><a name="facing" val="west"/></comp>
+    <comp lib="1" loc="(600,100)" name="Buffer"><a name="facing" val="south"/><a name="out" val="0Z"/></comp>
+    <comp lib="1" loc="(150,220)" name="Controlled Buffer"></comp>
+    <comp lib="1" loc="(300,220)" name="Controlled Buffer"><a name="facing" val="north"/><a name="control" val="left"/></comp>
+    <comp lib="1" loc="(450,220)" name="Controlled Buffer"><a name="facing" val="west"/><a name="width" val="4"/></comp>
+    <comp lib="1" loc="(600,220)" name="Controlled Buffer"><a name="facing" val="south"/></comp>
+    <comp lib="1" loc="(150,340)" name="Controlled Inverter"></comp>
+    <comp lib="1" loc="(300,340)" name="Controlled Inverter"><a name="size" val="20"/><a name="control" val="left"/></comp>
+    <comp lib="1" loc="(450,340)" name="Controlled Inverter"><a name="facing" val="north"/></comp>
+    <comp lib="1" loc="(600,340)" name="Controlled Inverter"><a name="facing" val="west"/><a name="control" val="left"/></comp>
+  </circuit>
+</project>

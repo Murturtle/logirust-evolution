@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <lib desc="#I/O" name="4"/>
+  <lib desc="#Arithmetic" name="5"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="3" loc="(800,2005)" name="Priority Encoder">
+      <a name="facing" val="west"/>
+      <a name="disabled" val="0"/>
+    </comp>
+    <comp lib="0" loc="(100,100)" name="Pin"/>
+    <comp lib="0" loc="(100,250)" name="Pin"/>
+    <comp lib="0" loc="(100,400)" name="Pin"/>
+    <comp lib="0" loc="(100,550)" name="Pin"/>
+    <comp lib="0" loc="(100,700)" name="Pin"/>
+    <comp lib="0" loc="(100,850)" name="Pin"/>
+    <comp lib="0" loc="(1800,1000)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="3"/>
+    </comp>
+    <comp lib="0" loc="(100,1150)" name="Pin"/>
+    <comp lib="0" loc="(1800,1300)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </comp>
+    <wire from="(100,100)" to="(300,100)"/>
+    <wire from="(300,100)" to="(300,1975)"/>
+    <wire from="(300,1975)" to="(840,1975)"/>
+    <wire from="(100,250)" to="(320,250)"/>
+    <wire from="(320,250)" to="(320,1995)"/>
+    <wire from="(320,1995)" to="(840,1995)"/>
+    <wire from="(100,400)" to="(330,400)"/>
+    <wire from="(330,400)" to="(330,2005)"/>
+    <wire from="(330,2005)" to="(840,2005)"/>
+    <wire from="(100,550)" to="(340,550)"/>
+    <wire from="(340,550)" to="(340,2015)"/>
+    <wire from="(340,2015)" to="(840,2015)"/>
+    <wire from="(100,700)" to="(350,700)"/>
+    <wire from="(350,700)" to="(350,2025)"/>
+    <wire from="(350,2025)" to="(840,2025)"/>
+    <wire from="(100,850)" to="(370,850)"/>
+    <wire from="(370,850)" to="(370,2045)"/>
+    <wire from="(370,2045)" to="(840,2045)"/>
+    <wire from="(1800,1000)" to="(1480,1000)"/>
+    <wire from="(1480,1000)" to="(1480,2005)"/>
+    <wire from="(1480,2005)" to="(800,2005)"/>
+    <wire from="(100,1150)" to="(390,1150)"/>
+    <wire from="(390,1150)" to="(390,2055)"/>
+    <wire from="(390,2055)" to="(820,2055)"/>
+    <wire from="(1800,1300)" to="(1510,1300)"/>
+    <wire from="(1510,1300)" to="(1510,2015)"/>
+    <wire from="(1510,2015)" to="(800,2015)"/>
+  </circuit>
+</project>

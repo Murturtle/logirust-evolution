@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="1" loc="(470,210)" name="NOT Gate">
+      <a name="facing" val="north"/>
+    </comp>
+    <wire from="(900,200)" to="(710,200)"/>
+    <wire from="(710,200)" to="(710,210)"/>
+    <wire from="(710,210)" to="(470,210)"/>
+  </circuit>
+</project>

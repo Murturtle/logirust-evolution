@@ -1,0 +1,13 @@
+[package]
+name = "logisim-gfx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+logisim-core = { workspace = true }
+cairo-rs = { version = "0.20", features = ["png"] }
+gdk-pixbuf = "0.20"
+
+[dev-dependencies]
+logisim-core = { workspace = true }

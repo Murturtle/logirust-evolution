@@ -1,0 +1,10 @@
+[package]
+name = "logisim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+logisim-core = { workspace = true }
+logisim-ui = { workspace = true }
+logisim-gfx = { workspace = true }

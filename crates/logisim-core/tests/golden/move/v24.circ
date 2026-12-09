@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="1" loc="(470,240)" name="NOT Gate"/>
+    <comp lib="1" loc="(420,410)" name="NOT Gate"/>
+    <comp lib="1" loc="(400,610)" name="AND Gate">
+      <a name="facing" val="west"/>
+    </comp>
+    <wire from="(900,230)" to="(710,230)"/>
+    <wire from="(710,230)" to="(710,240)"/>
+    <wire from="(710,240)" to="(470,240)"/>
+    <wire from="(100,230)" to="(170,230)"/>
+    <wire from="(170,230)" to="(170,240)"/>
+    <wire from="(170,240)" to="(440,240)"/>
+    <wire from="(900,420)" to="(730,420)"/>
+    <wire from="(730,420)" to="(730,410)"/>
+    <wire from="(730,410)" to="(420,410)"/>
+    <wire from="(100,400)" to="(190,400)"/>
+    <wire from="(190,400)" to="(190,410)"/>
+    <wire from="(190,410)" to="(390,410)"/>
+    <wire from="(900,600)" to="(750,600)"/>
+    <wire from="(750,600)" to="(750,610)"/>
+    <wire from="(750,610)" to="(400,610)"/>
+    <wire from="(100,590)" to="(450,590)"/>
+    <wire from="(100,630)" to="(220,630)"/>
+    <wire from="(220,630)" to="(220,630)"/>
+    <wire from="(220,630)" to="(450,630)"/>
+  </circuit>
+</project>

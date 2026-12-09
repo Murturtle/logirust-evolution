@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="1" loc="(410,210)" name="XOR Gate"/>
+    <comp lib="1" loc="(450,410)" name="NOT Gate">
+      <a name="facing" val="west"/>
+    </comp>
+    <comp lib="1" loc="(450,600)" name="NOT Gate"/>
+    <wire from="(900,220)" to="(710,220)"/>
+    <wire from="(710,220)" to="(710,210)"/>
+    <wire from="(710,210)" to="(410,210)"/>
+    <wire from="(900,420)" to="(720,420)"/>
+    <wire from="(720,420)" to="(720,410)"/>
+    <wire from="(720,410)" to="(450,410)"/>
+    <wire from="(100,400)" to="(180,400)"/>
+    <wire from="(180,400)" to="(180,410)"/>
+    <wire from="(180,410)" to="(480,410)"/>
+    <wire from="(100,610)" to="(190,610)"/>
+    <wire from="(190,610)" to="(190,600)"/>
+    <wire from="(190,600)" to="(420,600)"/>
+  </circuit>
+</project>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(100,100)" name="Pull Resistor"/>
+    <comp lib="0" loc="(200,100)" name="Pull Resistor"><a name="pull" val="1"/></comp>
+    <comp lib="0" loc="(300,100)" name="Pull Resistor"><a name="pull" val="X"/></comp>
+    <comp lib="0" loc="(150,250)" name="Pull Resistor"><a name="facing" val="north"/><a name="pull" val="1"/></comp>
+    <comp lib="0" loc="(300,250)" name="Pull Resistor"><a name="facing" val="east"/></comp>
+    <comp lib="0" loc="(450,250)" name="Pull Resistor"><a name="facing" val="west"/><a name="pull" val="X"/></comp>
+    <comp lib="1" loc="(380,100)" name="NOT Gate"/>
+    <wire from="(300,100)" to="(350,100)"/>
+  </circuit>
+</project>

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="file#lib40.circ" name="6"/>
+  <main name="main"/>
+  <circuit name="leaf">
+    <a name="appearance" val="classic"/>
+    <a name="circuit" val="leaf"/>
+    <comp lib="0" loc="(100,100)" name="Pin"/>
+    <comp lib="1" loc="(500,100)" name="NOT Gate"/>
+    <comp lib="0" loc="(900,100)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <wire from="(100,100)" to="(490,100)"/>
+    <wire from="(490,100)" to="(490,100)"/>
+    <wire from="(490,100)" to="(470,100)"/>
+    <wire from="(900,100)" to="(750,100)"/>
+    <wire from="(750,100)" to="(750,100)"/>
+    <wire from="(750,100)" to="(500,100)"/>
+  </circuit>
+  <circuit name="main">
+    <a name="appearance" val="classic"/>
+    <a name="circuit" val="main"/>
+    <comp lib="6" loc="(700,400)" name="mid">
+      <a name="facing" val="north"/>
+    </comp>
+    <comp lib="6" loc="(700,1000)" name="leaf"/>
+    <comp loc="(700,1500)" name="leaf"/>
+    <comp lib="0" loc="(100,100)" name="Pin"/>
+    <comp lib="0" loc="(1800,250)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <comp lib="0" loc="(100,400)" name="Pin"/>
+    <comp lib="0" loc="(100,550)" name="Pin"/>
+    <comp lib="0" loc="(100,700)" name="Pin"/>
+    <comp lib="0" loc="(100,850)" name="Pin"/>
+    <comp lib="0" loc="(1800,1000)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <comp lib="0" loc="(100,1150)" name="Pin"/>
+    <comp lib="0" loc="(1800,1300)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <wire from="(100,100)" to="(510,100)"/>
+    <wire from="(510,100)" to="(510,430)"/>
+    <wire from="(510,430)" to="(690,430)"/>
+    <wire from="(1800,250)" to="(1520,250)"/>
+    <wire from="(1520,250)" to="(1520,400)"/>
+    <wire from="(1520,400)" to="(700,400)"/>
+    <wire from="(100,400)" to="(530,400)"/>
+    <wire from="(530,400)" to="(530,430)"/>
+    <wire from="(530,430)" to="(700,430)"/>
+    <wire from="(100,550)" to="(540,550)"/>
+    <wire from="(540,550)" to="(540,430)"/>
+    <wire from="(540,430)" to="(710,430)"/>
+    <wire from="(100,700)" to="(550,700)"/>
+    <wire from="(550,700)" to="(550,1000)"/>
+    <wire from="(550,1000)" to="(670,1000)"/>
+    <wire from="(100,850)" to="(560,850)"/>
+    <wire from="(560,850)" to="(560,1010)"/>
+    <wire from="(560,1010)" to="(670,1010)"/>
+    <wire from="(1800,1000)" to="(1570,1000)"/>
+    <wire from="(1570,1000)" to="(1570,1000)"/>
+    <wire from="(1570,1000)" to="(700,1000)"/>
+    <wire from="(100,1150)" to="(580,1150)"/>
+    <wire from="(580,1150)" to="(580,1500)"/>
+    <wire from="(580,1500)" to="(670,1500)"/>
+    <wire from="(1800,1300)" to="(1590,1300)"/>
+    <wire from="(1590,1300)" to="(1590,1500)"/>
+    <wire from="(1590,1500)" to="(700,1500)"/>
+  </circuit>
+</project>

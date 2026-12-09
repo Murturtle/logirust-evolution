@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="mid"/>
+  <circuit name="leaf">
+    <a name="appearance" val="classic"/>
+    <a name="circuit" val="leaf"/>
+    <comp lib="0" loc="(100,100)" name="Pin"/>
+    <comp lib="0" loc="(100,200)" name="Pin"/>
+    <comp lib="1" loc="(600,150)" name="NAND Gate"/>
+    <comp lib="0" loc="(900,150)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <wire from="(100,100)" to="(340,100)"/>
+    <wire from="(340,100)" to="(340,130)"/>
+    <wire from="(340,130)" to="(540,130)"/>
+    <wire from="(100,200)" to="(350,200)"/>
+    <wire from="(350,200)" to="(350,170)"/>
+    <wire from="(350,170)" to="(540,170)"/>
+    <wire from="(900,150)" to="(760,150)"/>
+    <wire from="(760,150)" to="(760,150)"/>
+    <wire from="(760,150)" to="(600,150)"/>
+  </circuit>
+  <circuit name="mid">
+    <a name="appearance" val="classic"/>
+    <a name="circuit" val="mid"/>
+    <comp lib="0" loc="(100,100)" name="Pin"/>
+    <comp lib="0" loc="(100,400)" name="Pin"/>
+    <comp lib="0" loc="(100,700)" name="Pin"/>
+    <comp lib="0" loc="(1300,550)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <comp loc="(500,250)" name="leaf"/>
+    <comp loc="(800,550)" name="leaf"/>
+    <wire from="(100,100)" to="(370,100)"/>
+    <wire from="(370,100)" to="(370,250)"/>
+    <wire from="(370,250)" to="(470,250)"/>
+    <wire from="(100,400)" to="(380,400)"/>
+    <wire from="(380,400)" to="(380,260)"/>
+    <wire from="(380,260)" to="(470,260)"/>
+    <wire from="(500,250)" to="(650,250)"/>
+    <wire from="(650,250)" to="(650,550)"/>
+    <wire from="(650,550)" to="(770,550)"/>
+    <wire from="(100,700)" to="(400,700)"/>
+    <wire from="(400,700)" to="(400,560)"/>
+    <wire from="(400,560)" to="(770,560)"/>
+    <wire from="(1300,550)" to="(1210,550)"/>
+    <wire from="(1210,550)" to="(1210,550)"/>
+    <wire from="(1210,550)" to="(800,550)"/>
+  </circuit>
+</project>

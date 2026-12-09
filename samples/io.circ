@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#I/O" name="4"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="4" loc="(150,120)" name="LED"></comp>
+    <comp lib="4" loc="(370,120)" name="LED"><a name="facing" val="north"/><a name="active" val="false"/></comp>
+    <comp lib="4" loc="(590,120)" name="LED"><a name="facing" val="east"/><a name="color" val="#00ff00"/></comp>
+    <comp lib="4" loc="(810,120)" name="LED"><a name="facing" val="south"/></comp>
+    <comp lib="4" loc="(150,280)" name="Button"></comp>
+    <comp lib="4" loc="(370,280)" name="Button"><a name="facing" val="north"/><a name="press" val="passive"/></comp>
+    <comp lib="4" loc="(590,280)" name="Button"><a name="facing" val="west"/><a name="color" val="#c0c0ff"/></comp>
+    <comp lib="4" loc="(810,280)" name="Button"><a name="facing" val="south"/></comp>
+    <comp lib="4" loc="(150,440)" name="DipSwitch"></comp>
+    <comp lib="4" loc="(370,440)" name="DipSwitch"><a name="number" val="3"/><a name="facing" val="east"/><a name="resetbehavior" val="closed"/></comp>
+    <comp lib="4" loc="(590,440)" name="DipSwitch"><a name="number" val="12"/><a name="facing" val="west"/><a name="resetbehavior" val="last"/><a name="positions" val="0x555"/></comp>
+    <comp lib="4" loc="(810,440)" name="DipSwitch"><a name="number" val="5"/><a name="facing" val="south"/></comp>
+  </circuit>
+</project>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="3" loc="(800,2005)" name="Demultiplexer">
+      <a name="facing" val="east"/>
+      <a name="selloc" val="bl"/>
+      <a name="select" val="1"/>
+      <a name="width" val="4"/>
+      <a name="tristate" val="false"/>
+      <a name="enable" val="false"/>
+    </comp>
+    <comp lib="0" loc="(1800,100)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(1800,250)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(100,400)" name="Pin"/>
+    <comp lib="0" loc="(100,550)" name="Pin">
+      <a name="width" val="4"/>
+    </comp>
+    <wire from="(1800,100)" to="(1400,100)"/>
+    <wire from="(1400,100)" to="(1400,1995)"/>
+    <wire from="(1400,1995)" to="(830,1995)"/>
+    <wire from="(1800,250)" to="(1410,250)"/>
+    <wire from="(1410,250)" to="(1410,2015)"/>
+    <wire from="(1410,2015)" to="(830,2015)"/>
+    <wire from="(100,400)" to="(320,400)"/>
+    <wire from="(320,400)" to="(320,2025)"/>
+    <wire from="(320,2025)" to="(820,2025)"/>
+    <wire from="(100,550)" to="(330,550)"/>
+    <wire from="(330,550)" to="(330,2005)"/>
+    <wire from="(330,2005)" to="(800,2005)"/>
+  </circuit>
+</project>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(200,200)" name="Pin">
+      <a name="width" val="15"/>
+      <a name="radix" val="2"/>
+      <a name="behavior" val="tristate"/>
+      <a name="facing" val="south"/>
+    </comp>
+  </circuit>
+</project>

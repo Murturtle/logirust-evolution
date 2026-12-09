@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <lib desc="#I/O" name="4"/>
+  <lib desc="#Arithmetic" name="5"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(100,100)" name="Pin">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(100,250)" name="Pin">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(100,400)" name="Pin"/>
+    <comp lib="0" loc="(100,550)" name="Pin">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="1" loc="(1200,700)" name="Buffer">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="3" loc="(1200,850)" name="Demultiplexer">
+      <a name="width" val="4"/>
+      <a name="select" val="1"/>
+    </comp>
+    <comp lib="3" loc="(850,1000)" name="Decoder">
+      <a name="select" val="2"/>
+    </comp>
+    <comp lib="5" loc="(500,1150)" name="Multiplier">
+      <a name="width" val="4"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="1" loc="(1200,1300)" name="Controlled Buffer">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(1200,1450)" name="Splitter">
+      <a name="incoming" val="4"/>
+      <a name="fanout" val="2"/>
+    </comp>
+    <comp lib="0" loc="(1700,1600)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(1700,1750)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(1700,1900)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(1700,2050)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(1700,2200)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="4"/>
+    </comp>
+    <wire from="(1200,700)" to="(1250,700)"/>
+    <wire from="(1180,700)" to="(1250,700)"/>
+    <wire from="(100,400)" to="(1260,400)"/>
+    <wire from="(1220,870)" to="(1260,870)"/>
+    <wire from="(1200,850)" to="(1260,850)"/>
+    <wire from="(1260,400)" to="(1260,850)"/>
+    <wire from="(1260,850)" to="(1260,870)"/>
+    <wire from="(870,980)" to="(1270,980)"/>
+    <wire from="(840,1000)" to="(1270,1000)"/>
+    <wire from="(1270,980)" to="(1270,1000)"/>
+    <wire from="(500,1150)" to="(1280,1150)"/>
+    <wire from="(480,1130)" to="(1280,1130)"/>
+    <wire from="(1280,1130)" to="(1280,1150)"/>
+    <wire from="(100,100)" to="(1290,100)"/>
+    <wire from="(1180,1300)" to="(1290,1300)"/>
+    <wire from="(1290,100)" to="(1290,1300)"/>
+    <wire from="(870,990)" to="(1300,990)"/>
+    <wire from="(1190,1310)" to="(1300,1310)"/>
+    <wire from="(1300,990)" to="(1300,1310)"/>
+    <wire from="(100,550)" to="(1310,550)"/>
+    <wire from="(1700,1600)" to="(1310,1600)"/>
+    <wire from="(1700,2050)" to="(1310,2050)"/>
+    <wire from="(1310,550)" to="(1310,1600)"/>
+    <wire from="(1310,1600)" to="(1310,2050)"/>
+    <wire from="(1230,840)" to="(1320,840)"/>
+    <wire from="(1700,1750)" to="(1320,1750)"/>
+    <wire from="(1320,840)" to="(1320,1750)"/>
+    <wire from="(870,960)" to="(1330,960)"/>
+    <wire from="(1700,1900)" to="(1330,1900)"/>
+    <wire from="(1330,960)" to="(1330,1900)"/>
+  </circuit>
+</project>

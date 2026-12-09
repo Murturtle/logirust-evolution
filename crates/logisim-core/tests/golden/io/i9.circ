@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <lib desc="#I/O" name="4"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="4" loc="(800,2005)" name="DipSwitch">
+      <a name="facing" val="east"/>
+      <a name="number" val="3"/>
+      <a name="resetbehavior" val="last"/>
+      <a name="positions" val="0xba1db61e"/>
+    </comp>
+    <comp lib="0" loc="(1800,100)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(1800,250)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(1800,400)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </comp>
+    <wire from="(1800,100)" to="(1400,100)"/>
+    <wire from="(1400,100)" to="(1400,2015)"/>
+    <wire from="(1400,2015)" to="(800,2015)"/>
+    <wire from="(1800,250)" to="(1410,250)"/>
+    <wire from="(1410,250)" to="(1410,2025)"/>
+    <wire from="(1410,2025)" to="(800,2025)"/>
+    <wire from="(1800,400)" to="(1420,400)"/>
+    <wire from="(1420,400)" to="(1420,2035)"/>
+    <wire from="(1420,2035)" to="(800,2035)"/>
+  </circuit>
+</project>

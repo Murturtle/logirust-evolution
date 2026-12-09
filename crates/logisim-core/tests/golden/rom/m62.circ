@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="2" loc="(800,2005)" name="ROM">
+      <a name="dataWidth" val="8"/>
+      <a name="appearance" val="classic"/>
+      <a name="contents">addr/data: 8 8
+1*6f a8 429ba5f24888df5a 4*44 b2 da 2b ed
+d fb dd 47 7 3 76 e4ce6040a63d4336
+ec 0 1*cd d0 0 74 c8 72
+fd b2 8*e5 6199e4f6d57a9586 a7 70 15 95
+82 17 b4 37 0 33 2*5e c3
+4*cf 1c 2a 1d 0 df 1 ba
+fa 7700bad10321fbd2 7*52 38 8*93 0 c8 79340bcadbef47d4
+0 0 de 9*87 7c 8*25 45 0
+4*f 41 6*d4 8*c7 4*75 f8 db 8*5
+ac 9d291446e0e8044f 3*15f8cd4fed4b163e 4*5f de 0 29 ef
+1*71 79beba6c317b9b63 45 6c 5*aa 9*d0 0 4*cc
+0
+</a>
+    </comp>
+    <comp lib="0" loc="(100,100)" name="Pin">
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(1800,250)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="8"/>
+    </comp>
+    <wire from="(100,100)" to="(300,100)"/>
+    <wire from="(300,100)" to="(300,2015)"/>
+    <wire from="(300,2015)" to="(800,2015)"/>
+    <wire from="(1800,250)" to="(1410,250)"/>
+    <wire from="(1410,250)" to="(1410,2065)"/>
+    <wire from="(1410,2065)" to="(1040,2065)"/>
+  </circuit>
+</project>

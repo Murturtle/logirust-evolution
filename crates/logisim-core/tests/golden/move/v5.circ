@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="1" loc="(460,220)" name="AND Gate"/>
+    <comp lib="1" loc="(420,430)" name="OR Gate">
+      <a name="facing" val="north"/>
+    </comp>
+    <wire from="(900,210)" to="(710,210)"/>
+    <wire from="(710,210)" to="(710,220)"/>
+    <wire from="(710,220)" to="(460,220)"/>
+    <wire from="(100,250)" to="(170,250)"/>
+    <wire from="(170,250)" to="(170,240)"/>
+    <wire from="(170,240)" to="(410,240)"/>
+    <wire from="(900,430)" to="(420,430)"/>
+  </circuit>
+</project>

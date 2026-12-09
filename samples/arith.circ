@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Arithmetic" name="5"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="5" loc="(150,100)" name="Adder"></comp>
+    <comp lib="5" loc="(310,100)" name="Subtractor"></comp>
+    <comp lib="5" loc="(470,100)" name="Multiplier"><a name="mode" val="signedUnsigned"/></comp>
+    <comp lib="5" loc="(630,100)" name="Divider"></comp>
+    <comp lib="5" loc="(150,220)" name="Negator"></comp>
+    <comp lib="5" loc="(310,220)" name="Comparator"></comp>
+    <comp lib="5" loc="(470,220)" name="Shifter"></comp>
+    <comp lib="5" loc="(630,220)" name="Shifter"><a name="shift" val="ar"/><a name="width" val="16"/></comp>
+    <comp lib="5" loc="(150,340)" name="Shifter"><a name="shift" val="rr"/></comp>
+    <comp lib="5" loc="(310,340)" name="Shifter"><a name="shift" val="rl"/></comp>
+    <comp lib="5" loc="(470,340)" name="Shifter"><a name="shift" val="lr"/></comp>
+    <comp lib="5" loc="(630,340)" name="Comparator"><a name="width" val="32"/><a name="mode" val="unsigned"/></comp>
+  </circuit>
+</project>

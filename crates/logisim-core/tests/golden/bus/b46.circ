@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(100,100)" name="Pin">
+      <a name="width" val="3"/>
+    </comp>
+    <comp lib="0" loc="(100,250)" name="Pull Resistor"/>
+    <comp lib="0" loc="(800,400)" name="Splitter">
+      <a name="fanout" val="1"/>
+      <a name="bit0" val="none"/>
+      <a name="bit1" val="none"/>
+    </comp>
+    <comp lib="1" loc="(600,550)" name="AND Gate"/>
+    <comp lib="1" loc="(600,700)" name="OR Gate"/>
+    <comp lib="0" loc="(1000,850)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </comp>
+    <wire from="(600,700)" to="(1100,700)"/>
+    <wire from="(550,530)" to="(1100,530)"/>
+    <wire from="(550,570)" to="(1100,570)"/>
+    <wire from="(550,680)" to="(1100,680)"/>
+    <wire from="(1100,530)" to="(1100,570)"/>
+    <wire from="(1100,570)" to="(1100,680)"/>
+    <wire from="(1100,680)" to="(1100,700)"/>
+    <wire from="(600,550)" to="(1110,550)"/>
+    <wire from="(550,720)" to="(1110,720)"/>
+    <wire from="(1000,850)" to="(1110,850)"/>
+    <wire from="(1110,550)" to="(1110,720)"/>
+    <wire from="(1110,720)" to="(1110,850)"/>
+  </circuit>
+</project>

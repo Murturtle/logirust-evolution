@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <lib desc="#I/O" name="4"/>
+  <lib desc="#Arithmetic" name="5"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(100,100)" name="Pin"/>
+    <comp lib="0" loc="(100,250)" name="Pin"/>
+    <comp lib="0" loc="(100,400)" name="Pin"/>
+    <comp lib="0" loc="(100,550)" name="Pin">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(100,700)" name="Pin">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(100,850)" name="Pin">
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="1" loc="(500,1000)" name="PLA">
+      <a name="in_width" val="4"/>
+      <a name="out_width" val="2"/>
+      <a name="table">11x1 11
+10x1 10
+1xx0 10
+</a>
+    </comp>
+    <comp lib="1" loc="(1200,1150)" name="PLA">
+      <a name="in_width" val="3"/>
+      <a name="out_width" val="3"/>
+      <a name="table">1x0 110
+01x 001
+00x 001
+1x0 110
+</a>
+    </comp>
+    <comp lib="4" loc="(850,1300)" name="LED"/>
+    <comp lib="4" loc="(1200,1450)" name="LED"/>
+    <comp lib="1" loc="(500,1600)" name="PLA">
+      <a name="in_width" val="1"/>
+      <a name="out_width" val="1"/>
+      <a name="table">1 1
+0 1
+1 1
+1 0
+x 1
+</a>
+    </comp>
+    <comp lib="1" loc="(500,1750)" name="PLA">
+      <a name="in_width" val="4"/>
+      <a name="out_width" val="4"/>
+      <a name="table">xx10 0010 # c0
+01x0 1000
+1001 0001
+</a>
+    </comp>
+    <comp lib="1" loc="(500,1900)" name="PLA">
+      <a name="in_width" val="4"/>
+      <a name="out_width" val="2"/>
+      <a name="facing" val="south"/>
+      <a name="table">1x00 00
+1x01 00 # c1
+x000 11
+x011 11 # c3
+</a>
+    </comp>
+    <comp lib="0" loc="(1700,2050)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(1700,2200)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </comp>
+    <comp lib="0" loc="(1700,2350)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </comp>
+    <wire from="(100,550)" to="(1250,550)"/>
+    <wire from="(500,1000)" to="(1250,1000)"/>
+    <wire from="(1700,2050)" to="(1250,2050)"/>
+    <wire from="(1250,550)" to="(1250,1000)"/>
+    <wire from="(1250,1000)" to="(1250,2050)"/>
+    <wire from="(100,100)" to="(1260,100)"/>
+    <wire from="(1200,1150)" to="(1260,1150)"/>
+    <wire from="(1200,1450)" to="(1260,1450)"/>
+    <wire from="(1260,100)" to="(1260,1150)"/>
+    <wire from="(1260,1150)" to="(1260,1450)"/>
+    <wire from="(550,1600)" to="(1270,1600)"/>
+    <wire from="(850,1300)" to="(1270,1300)"/>
+    <wire from="(500,1600)" to="(1270,1600)"/>
+    <wire from="(1270,1300)" to="(1270,1600)"/>
+    <wire from="(550,1750)" to="(1280,1750)"/>
+    <wire from="(500,1750)" to="(1280,1750)"/>
+    <wire from="(500,1900)" to="(1280,1900)"/>
+    <wire from="(1280,1750)" to="(1280,1900)"/>
+    <wire from="(100,250)" to="(1290,250)"/>
+    <wire from="(1700,2200)" to="(1290,2200)"/>
+    <wire from="(1290,250)" to="(1290,2200)"/>
+  </circuit>
+</project>

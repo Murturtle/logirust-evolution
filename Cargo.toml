@@ -1,0 +1,24 @@
+[workspace]
+resolver = "2"
+members = ["crates/logisim-core", "crates/logisim-gfx", "crates/logisim-ui", "crates/logisim"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[workspace.dependencies]
+logisim-core = { path = "crates/logisim-core" }
+logisim-gfx = { path = "crates/logisim-gfx" }
+logisim-ui = { path = "crates/logisim-ui" }
+
+# Java wraps on integer overflow. Parity requires the same behaviour, in every profile.
+[profile.dev]
+overflow-checks = false
+# A big circuit (10k+ components) is unusable at opt-level 0; 1 keeps compile times short.
+opt-level = 1
+
+[profile.release]
+overflow-checks = false
+lto = "fat"
+codegen-units = 1

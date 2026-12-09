@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(100,120)" name="Clock"/>
+    <comp lib="1" loc="(220,120)" name="NOT Gate"/>
+    <comp lib="0" loc="(320,120)" name="Pin"><a name="facing" val="west"/><a name="type" val="output"/></comp>
+    <wire from="(100,120)" to="(190,120)"/>
+    <wire from="(220,120)" to="(320,120)"/>
+  </circuit>
+</project>

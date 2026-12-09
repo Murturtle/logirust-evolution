@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="2" loc="(800,2005)" name="ROM">
+      <a name="dataWidth" val="20"/>
+      <a name="misaligned" val="true"/>
+      <a name="contents">addr/data: 8 20
+cec2a af506 3*31f58 3*afd9c f3469 6*bea95 49e64 9ce63
+3*110bc 0 5a25abac68685c3f 9*16fe 13522 4acec 60bd5 d93fd
+7*b2c242c4961a9792 48dfa 3*845c4 7*98caa 9*5bc7b 65280 3cd42 1c7ce
+99c96 f2e04 3db36 2*0 2*0 8aa44 1*9f03558fc912925c d1873
+3*c2c31 5cb35 a95eb ff331 7*0 aa83d bf8c7 d096a
+7*83713 da1ba 2*8ca8 9*d844d 675af 326d6 5a11d 3*e690a
+2*12075 5*19dc 7*0 283e1 9*45b13 7585b e267e 4654d
+306ec 44c45 29b16 bdcf3 4*798b1 3*0 ee4e4 bb78b
+0 c875a 0 6*ae0e9 7d49b fe52863c2cdc03e1 ee1c5f383f2a481a 5e502f9781191923
+af0b132a0e96ca8d 27526532cb49eb90 11851 4*0 7*820e9 e77a8 234371b3c498afc7 51b1
+4*2e680 44ad3 94593 6069e64a31078429 d1381 e6837 3*82c27 811d
+ae576 ca9f7 3*7f2d0 8*5c323 60dd4 d262a
+</a>
+    </comp>
+    <comp lib="0" loc="(100,100)" name="Pin">
+      <a name="width" val="8"/>
+    </comp>
+    <comp lib="0" loc="(1800,250)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="20"/>
+    </comp>
+    <wire from="(100,100)" to="(300,100)"/>
+    <wire from="(300,100)" to="(300,2015)"/>
+    <wire from="(300,2015)" to="(800,2015)"/>
+    <wire from="(1800,250)" to="(1410,250)"/>
+    <wire from="(1410,250)" to="(1410,2065)"/>
+    <wire from="(1410,2065)" to="(1040,2065)"/>
+  </circuit>
+</project>

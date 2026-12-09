@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(100,100)" name="Pin"/>
+    <comp lib="0" loc="(100,250)" name="Pin"/>
+    <comp lib="0" loc="(100,400)" name="Clock">
+      <a name="highDuration" val="3"/>
+      <a name="lowDuration" val="3"/>
+    </comp>
+    <comp lib="0" loc="(100,550)" name="Pull Resistor">
+      <a name="pull" val="1"/>
+    </comp>
+    <comp lib="2" loc="(500,700)" name="S-R Flip-Flop">
+      <a name="trigger" val="low"/>
+    </comp>
+    <comp lib="0" loc="(100,850)" name="Ground">
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="1" loc="(800,1000)" name="OR Gate">
+      <a name="inputs" val="3"/>
+    </comp>
+    <comp lib="1" loc="(600,1150)" name="XOR Gate">
+      <a name="inputs" val="4"/>
+    </comp>
+    <comp lib="1" loc="(400,1300)" name="XOR Gate">
+      <a name="inputs" val="3"/>
+    </comp>
+    <comp lib="1" loc="(400,1450)" name="NOT Gate"/>
+    <comp lib="1" loc="(800,1600)" name="NOT Gate"/>
+    <comp lib="1" loc="(400,1750)" name="NOT Gate"/>
+    <comp lib="0" loc="(1000,1900)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </comp>
+    <wire from="(100,400)" to="(1100,400)"/>
+    <wire from="(490,710)" to="(1100,710)"/>
+    <wire from="(540,1140)" to="(1100,1140)"/>
+    <wire from="(1100,400)" to="(1100,710)"/>
+    <wire from="(1100,710)" to="(1100,1140)"/>
+    <wire from="(100,550)" to="(1110,550)"/>
+    <wire from="(490,730)" to="(1110,730)"/>
+    <wire from="(770,1600)" to="(1110,1600)"/>
+    <wire from="(1110,550)" to="(1110,730)"/>
+    <wire from="(1110,730)" to="(1110,1600)"/>
+    <wire from="(100,100)" to="(1120,100)"/>
+    <wire from="(490,750)" to="(1120,750)"/>
+    <wire from="(1120,100)" to="(1120,750)"/>
+    <wire from="(100,250)" to="(1130,250)"/>
+    <wire from="(520,760)" to="(1130,760)"/>
+    <wire from="(370,1750)" to="(1130,1750)"/>
+    <wire from="(1130,250)" to="(1130,760)"/>
+    <wire from="(1130,760)" to="(1130,1750)"/>
+    <wire from="(100,850)" to="(1140,850)"/>
+    <wire from="(520,700)" to="(1140,700)"/>
+    <wire from="(540,1170)" to="(1140,1170)"/>
+    <wire from="(370,1450)" to="(1140,1450)"/>
+    <wire from="(1000,1900)" to="(1140,1900)"/>
+    <wire from="(1140,700)" to="(1140,850)"/>
+    <wire from="(1140,850)" to="(1140,1170)"/>
+    <wire from="(1140,1170)" to="(1140,1450)"/>
+    <wire from="(1140,1450)" to="(1140,1900)"/>
+    <wire from="(600,1150)" to="(1150,1150)"/>
+    <wire from="(750,980)" to="(1150,980)"/>
+    <wire from="(540,1130)" to="(1150,1130)"/>
+    <wire from="(340,1280)" to="(1150,1280)"/>
+    <wire from="(1150,980)" to="(1150,1130)"/>
+    <wire from="(1150,1130)" to="(1150,1150)"/>
+    <wire from="(1150,1150)" to="(1150,1280)"/>
+    <wire from="(550,750)" to="(1160,750)"/>
+    <wire from="(750,1000)" to="(1160,1000)"/>
+    <wire from="(1160,750)" to="(1160,1000)"/>
+    <wire from="(800,1600)" to="(1170,1600)"/>
+    <wire from="(750,1020)" to="(1170,1020)"/>
+    <wire from="(540,1160)" to="(1170,1160)"/>
+    <wire from="(340,1320)" to="(1170,1320)"/>
+    <wire from="(1170,1020)" to="(1170,1160)"/>
+    <wire from="(1170,1160)" to="(1170,1320)"/>
+    <wire from="(1170,1320)" to="(1170,1600)"/>
+    <wire from="(400,1450)" to="(1180,1450)"/>
+    <wire from="(340,1300)" to="(1180,1300)"/>
+    <wire from="(1180,1300)" to="(1180,1450)"/>
+  </circuit>
+</project>

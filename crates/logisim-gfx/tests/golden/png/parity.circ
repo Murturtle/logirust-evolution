@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="1" loc="(150,100)" name="Odd Parity"></comp>
+    <comp lib="1" loc="(350,100)" name="Even Parity"></comp>
+    <comp lib="1" loc="(550,100)" name="Odd Parity"><a name="inputs" val="4"/><a name="size" val="30"/></comp>
+    <comp lib="1" loc="(150,300)" name="Even Parity"><a name="inputs" val="5"/><a name="facing" val="north"/></comp>
+    <comp lib="1" loc="(350,300)" name="Odd Parity"><a name="facing" val="west"/><a name="size" val="70"/><a name="inputs" val="3"/></comp>
+    <comp lib="1" loc="(550,300)" name="Even Parity"><a name="facing" val="south"/><a name="width" val="8"/></comp>
+  </circuit>
+</project>

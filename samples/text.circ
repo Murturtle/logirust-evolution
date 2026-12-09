@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="3.8.0" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Base" name="2"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="2" loc="(150,60)" name="Text">
+      <a name="text" val="Hello CPU"/>
+    </comp>
+    <comp lib="2" loc="(150,100)" name="Text">
+      <a name="text" val="left aligned"/>
+      <a name="halign" val="left"/>
+      <a name="color" val="#ff0000"/>
+    </comp>
+    <comp lib="1" loc="(200,160)" name="AND Gate"/>
+  </circuit>
+</project>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="1" loc="(800,2005)" name="Buffer"/>
+    <comp lib="0" loc="(100,100)" name="Pin"/>
+    <wire from="(100,100)" to="(310,100)"/>
+    <wire from="(310,100)" to="(310,2005)"/>
+    <wire from="(310,2005)" to="(780,2005)"/>
+  </circuit>
+</project>

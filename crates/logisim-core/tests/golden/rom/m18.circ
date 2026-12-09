@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="2" loc="(800,2005)" name="ROM">
+      <a name="addrWidth" val="6"/>
+      <a name="dataWidth" val="8"/>
+      <a name="contents">addr/data: 6 8
+f6 0 4e 3*92 5 54 59 c8
+f06f702c06b0f6a1 e1 86 af 4*7a 9 3*68 4a
+c3 4c f6 ad 20 2*1f 8d 64
+77 1*3c a 6*49 9*fc 70 c9 5*7c78c448a7a14585
+3*47
+</a>
+    </comp>
+    <comp lib="0" loc="(1800,100)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+      <a name="width" val="8"/>
+    </comp>
+    <wire from="(1800,100)" to="(1410,100)"/>
+    <wire from="(1410,100)" to="(1410,2065)"/>
+    <wire from="(1410,2065)" to="(1040,2065)"/>
+  </circuit>
+</project>

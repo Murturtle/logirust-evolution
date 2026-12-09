@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="0" loc="(150,100)" name="Tunnel"></comp>
+    <comp lib="0" loc="(350,100)" name="Tunnel"><a name="label" val="a"/></comp>
+    <comp lib="0" loc="(550,100)" name="Tunnel"><a name="label" val="count"/><a name="facing" val="east"/></comp>
+    <comp lib="0" loc="(750,100)" name="Tunnel"><a name="label" val="a_very_long_name"/><a name="facing" val="north"/></comp>
+    <comp lib="0" loc="(150,250)" name="Tunnel"><a name="label" val="x"/><a name="facing" val="south"/></comp>
+    <comp lib="0" loc="(350,250)" name="Tunnel"><a name="label" val="bus"/><a name="facing" val="east"/><a name="width" val="8"/></comp>
+    <comp lib="0" loc="(550,250)" name="Tunnel"><a name="label" val="wide_label_here"/><a name="facing" val="south"/></comp>
+  </circuit>
+</project>

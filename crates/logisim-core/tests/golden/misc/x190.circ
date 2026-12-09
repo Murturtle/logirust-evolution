@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <lib desc="#I/O" name="4"/>
+  <lib desc="#Arithmetic" name="5"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="3" loc="(800,2005)" name="Priority Encoder">
+      <a name="select" val="3"/>
+    </comp>
+    <comp lib="0" loc="(100,100)" name="Pin"/>
+    <comp lib="0" loc="(100,250)" name="Pin"/>
+    <comp lib="0" loc="(100,400)" name="Pin"/>
+    <comp lib="0" loc="(100,550)" name="Pin"/>
+    <comp lib="0" loc="(100,700)" name="Pin"/>
+    <comp lib="0" loc="(100,850)" name="Pin"/>
+    <comp lib="0" loc="(100,1000)" name="Pin"/>
+    <comp lib="0" loc="(100,1150)" name="Pin"/>
+    <comp lib="0" loc="(100,1300)" name="Pin"/>
+    <comp lib="0" loc="(1800,1450)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="type" val="output"/>
+    </comp>
+    <wire from="(100,100)" to="(300,100)"/>
+    <wire from="(300,100)" to="(300,1975)"/>
+    <wire from="(300,1975)" to="(760,1975)"/>
+    <wire from="(100,250)" to="(310,250)"/>
+    <wire from="(310,250)" to="(310,1985)"/>
+    <wire from="(310,1985)" to="(760,1985)"/>
+    <wire from="(100,400)" to="(320,400)"/>
+    <wire from="(320,400)" to="(320,1995)"/>
+    <wire from="(320,1995)" to="(760,1995)"/>
+    <wire from="(100,550)" to="(330,550)"/>
+    <wire from="(330,550)" to="(330,2005)"/>
+    <wire from="(330,2005)" to="(760,2005)"/>
+    <wire from="(100,700)" to="(340,700)"/>
+    <wire from="(340,700)" to="(340,2015)"/>
+    <wire from="(340,2015)" to="(760,2015)"/>
+    <wire from="(100,850)" to="(350,850)"/>
+    <wire from="(350,850)" to="(350,2025)"/>
+    <wire from="(350,2025)" to="(760,2025)"/>
+    <wire from="(100,1000)" to="(360,1000)"/>
+    <wire from="(360,1000)" to="(360,2035)"/>
+    <wire from="(360,2035)" to="(760,2035)"/>
+    <wire from="(100,1150)" to="(370,1150)"/>
+    <wire from="(370,1150)" to="(370,2045)"/>
+    <wire from="(370,2045)" to="(760,2045)"/>
+    <wire from="(100,1300)" to="(390,1300)"/>
+    <wire from="(390,1300)" to="(390,2055)"/>
+    <wire from="(390,2055)" to="(780,2055)"/>
+    <wire from="(1800,1450)" to="(1500,1450)"/>
+    <wire from="(1500,1450)" to="(1500,1965)"/>
+    <wire from="(1500,1965)" to="(780,1965)"/>
+  </circuit>
+</project>

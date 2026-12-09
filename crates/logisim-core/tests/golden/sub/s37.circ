@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <main name="main"/>
+  <circuit name="leaf">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="leaf"/>
+    <comp lib="0" loc="(100,100)" name="Pin">
+      <a name="label" val="i0"/>
+    </comp>
+    <comp lib="1" loc="(900,150)" name="NAND Gate"/>
+    <comp lib="0" loc="(1800,150)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="o0"/>
+    </comp>
+    <comp lib="0" loc="(1300,1050)" name="Clock"/>
+    <comp lib="2" loc="(1500,1500)" name="J-K Flip-Flop"/>
+    <comp lib="0" loc="(1800,800)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="q3"/>
+    </comp>
+    <comp lib="0" loc="(1800,2300)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="q13"/>
+    </comp>
+    <wire from="(100,100)" to="(1240,100)"/>
+    <wire from="(1240,100)" to="(1240,130)"/>
+    <wire from="(1240,130)" to="(840,130)"/>
+    <wire from="(100,100)" to="(1250,100)"/>
+    <wire from="(1250,100)" to="(1250,170)"/>
+    <wire from="(1250,170)" to="(840,170)"/>
+    <wire from="(1800,150)" to="(1260,150)"/>
+    <wire from="(1260,150)" to="(1260,150)"/>
+    <wire from="(1260,150)" to="(900,150)"/>
+    <wire from="(100,100)" to="(1270,100)"/>
+    <wire from="(1270,100)" to="(1270,1510)"/>
+    <wire from="(1270,1510)" to="(1490,1510)"/>
+    <wire from="(1300,1050)" to="(1280,1050)"/>
+    <wire from="(1280,1050)" to="(1280,1530)"/>
+    <wire from="(1280,1530)" to="(1490,1530)"/>
+    <wire from="(1800,800)" to="(1290,800)"/>
+    <wire from="(1290,800)" to="(1290,1510)"/>
+    <wire from="(1290,1510)" to="(1550,1510)"/>
+    <wire from="(1800,2300)" to="(1300,2300)"/>
+    <wire from="(1300,2300)" to="(1300,1550)"/>
+    <wire from="(1300,1550)" to="(1550,1550)"/>
+  </circuit>
+  <circuit name="mid">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="mid"/>
+    <comp loc="(700,500)" name="leaf">
+      <a name="facing" val="north"/>
+    </comp>
+    <comp lib="0" loc="(1800,100)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="b0"/>
+    </comp>
+    <comp lib="0" loc="(100,100)" name="Pin">
+      <a name="label" val="a0"/>
+    </comp>
+    <comp lib="0" loc="(1800,250)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="b1"/>
+    </comp>
+    <comp lib="0" loc="(1800,400)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+      <a name="label" val="b2"/>
+    </comp>
+    <wire from="(1800,100)" to="(1310,100)"/>
+    <wire from="(1310,100)" to="(1310,500)"/>
+    <wire from="(1310,500)" to="(700,500)"/>
+    <wire from="(100,100)" to="(1320,100)"/>
+    <wire from="(1320,100)" to="(1320,590)"/>
+    <wire from="(1320,590)" to="(700,590)"/>
+    <wire from="(1800,250)" to="(1330,250)"/>
+    <wire from="(1330,250)" to="(1330,500)"/>
+    <wire from="(1330,500)" to="(720,500)"/>
+    <wire from="(1800,400)" to="(1340,400)"/>
+    <wire from="(1340,400)" to="(1340,500)"/>
+    <wire from="(1340,500)" to="(740,500)"/>
+  </circuit>
+  <circuit name="main">
+    <a name="appearance" val="logisim_evolution"/>
+    <a name="circuit" val="main"/>
+    <comp loc="(700,600)" name="mid"/>
+    <comp lib="0" loc="(100,100)" name="Pin"/>
+    <comp lib="0" loc="(1800,100)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <comp lib="0" loc="(1800,250)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <comp lib="0" loc="(1800,400)" name="Pin">
+      <a name="type" val="output"/>
+      <a name="facing" val="west"/>
+    </comp>
+    <wire from="(100,100)" to="(1350,100)"/>
+    <wire from="(1350,100)" to="(1350,600)"/>
+    <wire from="(1350,600)" to="(620,600)"/>
+    <wire from="(1800,100)" to="(1360,100)"/>
+    <wire from="(1360,100)" to="(1360,600)"/>
+    <wire from="(1360,600)" to="(700,600)"/>
+    <wire from="(1800,250)" to="(1370,250)"/>
+    <wire from="(1370,250)" to="(1370,620)"/>
+    <wire from="(1370,620)" to="(700,620)"/>
+    <wire from="(1800,400)" to="(1380,400)"/>
+    <wire from="(1380,400)" to="(1380,640)"/>
+    <wire from="(1380,640)" to="(700,640)"/>
+  </circuit>
+</project>

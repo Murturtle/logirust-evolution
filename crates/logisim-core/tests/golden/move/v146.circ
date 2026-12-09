@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="1" loc="(440,230)" name="XOR Gate"/>
+    <comp lib="1" loc="(440,440)" name="AND Gate"/>
+    <wire from="(900,220)" to="(710,220)"/>
+    <wire from="(710,220)" to="(710,230)"/>
+    <wire from="(710,230)" to="(440,230)"/>
+    <wire from="(100,210)" to="(170,210)"/>
+    <wire from="(170,210)" to="(170,210)"/>
+    <wire from="(170,210)" to="(380,210)"/>
+    <wire from="(100,240)" to="(180,240)"/>
+    <wire from="(180,240)" to="(180,250)"/>
+    <wire from="(180,250)" to="(380,250)"/>
+    <wire from="(900,440)" to="(740,440)"/>
+    <wire from="(740,440)" to="(740,440)"/>
+    <wire from="(740,440)" to="(440,440)"/>
+    <wire from="(100,410)" to="(200,410)"/>
+    <wire from="(200,410)" to="(200,420)"/>
+    <wire from="(200,420)" to="(390,420)"/>
+    <wire from="(100,450)" to="(210,450)"/>
+    <wire from="(210,450)" to="(210,460)"/>
+    <wire from="(210,460)" to="(390,460)"/>
+  </circuit>
+</project>
