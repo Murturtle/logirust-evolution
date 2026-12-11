@@ -2,20 +2,15 @@
 //! section 8 and `QUIRKS.md` "Fast simulation mode").
 //!
 //! The faithful engine (`sim.rs`, port of `Propagator`/`CircuitState`) is untouched and stays the
-//! reference. This module is an accelerator that may differ from Java in *timing*: it has no
-//! gate delays and no event queue. It
+//! reference. This module is an accelerator with the same per-component delays but none of the
+//! interpreter overhead. It
 //!
 //! * flattens the instance tree of a settled [`Simulation`] (subcircuits, splitters, tunnels and
 //!   pull resistors) into dense-indexed nets, reusing the very same bus/thread structure the
 //!   faithful engine built (`sim::WireState`), so widths, pulls and splitter threads are identical;
 //! * compiles every component to an op that calls the existing `std` component logic;
-//! * evaluates combinational ops in levelized (topological) order with change-driven dirty
-//!   flags; combinational feedback loops are iterated, bounded by the project's `simlimit`
-//!   (reported through [`FastSim::is_oscillating`]);
-//! * defers *sequential* ops (registers, counters, flip-flops, RAM, TTY, shift registers, LED
-//!   matrices, Telnet) to the end of each settle round, evaluates all of them on the settled inputs and
-//!   only then applies their outputs, so all edge-triggered elements sample before any of them
-//!   updates on the same edge.
+//! * at each instant runs every op whose inputs changed, then applies the values due at the next
+//!   instant together (`Propagator`'s event queue), bounded by the project's `simlimit`.
 //!
 //! Telnet parts share the per-port servers of `std::telnet` with the accurate engine; bytes that
 //! arrive re-run the part at the next `propagate` (like `Simulation::telnet_poll`).
@@ -24,9 +19,7 @@
 //! using the accurate engine. State moves in and out of a [`Simulation`] through
 //! [`FastSim::load`] / [`FastSim::store`], so the UI keeps painting and poking the `Simulation`.
 //!
-//! Differences from the accurate engine are, by construction, limited to circuits whose result
-//! depends on gate delays: glitches that clock edge-triggered parts, races between a clock path
-//! and a data path, and oscillating loops (which stop at a different point).
+//! Differences left: `simrand` is ignored, and an oscillating circuit may stop at another point.
 
 use crate::circuit::{Circuit, Kind};
 use crate::data::{BitWidth, Location, Value};
@@ -432,10 +425,15 @@ pub struct FastSim {
     s: Sched,
     /// Ops in a combinational cycle (only those can run twice in one settle round).
     cyclic: Vec<bool>,
+    /// Pending driven values by time (`Propagator`'s event queue), recycled buffers, the
+    /// current time and the number of pending events per driver slot.
+    events: std::collections::BTreeMap<u64, Vec<(u32, Value)>>,
+    spare: Vec<Vec<(u32, Value)>>,
+    now: u64,
+    queued: Vec<u32>,
     /// Strongly connected component of each combinational op (`u32::MAX` for sequential ops).
     scc: Vec<u32>,
     cyc_count: Vec<u32>,
-    cyc_touched: Vec<u32>,
     clocks: Vec<u32>,
     rtcs: Vec<u32>,
     rtc_last: Option<std::time::Instant>,
@@ -443,8 +441,7 @@ pub struct FastSim {
     tick_count: i32,
     oscillating: bool,
     options: crate::sim::SimOptions,
-    out: Vec<(usize, Value)>,
-    pending: Vec<(u32, Value)>,
+    out: Vec<(usize, Value, i32)>,
     /// Statistics: evaluated ops since construction.
     evals: u64,
 }
@@ -732,6 +729,7 @@ impl<'a> Builder<'a> {
                 | Kind::BitSelector(_)
                 | Kind::Priority(_)
                 | Kind::Arith(..)
+                | Kind::Fp(..)
                 | Kind::BitAdder(_)
                 | Kind::BitFinder(_)
                 | Kind::Pla(_)
@@ -962,7 +960,7 @@ fn comparator_fast(
 }
 
 /// Evaluates one op on the current net values; outputs go to `out` as (port, value).
-fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, Value)>) {
+fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, Value, i32)>) {
     let Op {
         kind,
         st,
@@ -972,7 +970,7 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
     } = op;
     let rd = |i: usize| w.get(ins[i]);
     match (&*kind, st) {
-        (_, St::SubOut) => out.push((0, rd(0))),
+        (_, St::SubOut) => out.push((0, rd(0), 1)),
         (Kind::Pin(a), St::Pin { state, child }) => {
             let own = if *child { rd(1) } else { rd(0) };
             if *child {
@@ -994,7 +992,7 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
             };
             // `Pin.propagate`: only when the pin's net shows another value
             if drive != own {
-                out.push((0, drive));
+                out.push((0, drive, 1));
             }
         }
         (Kind::Gate(k, a), _) => {
@@ -1012,10 +1010,14 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
                     *p = Some(w.get(ins[i]));
                 }
             }
-            out.push((0, gates::propagate(*k, a, pv, gue)));
+            out.push((0, gates::propagate(*k, a, pv, gue), gates::DELAY));
         }
-        (Kind::Not(a), _) => out.push((0, gates::not_propagate(a, rd(1), gue))),
-        (Kind::Buffer(a), _) => out.push((0, crate::std::buffers::buffer_propagate(a, rd(1), gue))),
+        (Kind::Not(a), _) => out.push((0, gates::not_propagate(a, rd(1), gue), gates::DELAY)),
+        (Kind::Buffer(a), _) => out.push((
+            0,
+            crate::std::buffers::buffer_propagate(a, rd(1), gue),
+            gates::DELAY,
+        )),
         (Kind::CtlBuffer(inv, a), _) => {
             let control = rd(2);
             let input = if control == Value::TRUE {
@@ -1026,10 +1028,15 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
             out.push((
                 0,
                 crate::std::buffers::ctl_propagate(*inv, a, control, input, gue),
+                gates::DELAY,
             ));
         }
         (Kind::Plexer(k, a), _) => {
-            out.extend(plexers::propagate(*k, a, &rd, connected[0]));
+            out.extend(
+                plexers::propagate(*k, a, &rd, connected[0])
+                    .into_iter()
+                    .map(|(i, v)| (i, v, plexers::DELAY)),
+            );
         }
         (Kind::Extender(a), _) => {
             let extra = if a.ty == crate::std::misc::ExtType::Input {
@@ -1037,52 +1044,62 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
             } else {
                 None
             };
-            out.push((0, crate::std::misc::extender_propagate(a, rd(1), extra)));
+            out.push((0, crate::std::misc::extender_propagate(a, rd(1), extra), 1));
         }
-        (Kind::BitSelector(a), _) => {
-            out.push((0, crate::std::misc::bitsel_propagate(a, rd(1), rd(2))))
-        }
-        (Kind::Priority(a), _) => out.extend(crate::std::misc::priority_propagate(a, &rd)),
+        (Kind::BitSelector(a), _) => out.push((
+            0,
+            crate::std::misc::bitsel_propagate(a, rd(1), rd(2)),
+            plexers::DELAY,
+        )),
+        (Kind::Priority(a), _) => out.extend(
+            crate::std::misc::priority_propagate(a, &rd)
+                .into_iter()
+                .map(|(i, v)| (i, v, plexers::DELAY)),
+        ),
         (Kind::Arith(crate::std::arith::ArithKind::Comparator, a), _)
             if comparator_fast(a, rd(0), rd(1)).is_some() =>
         {
             use crate::std::arith::{EQ, GT, LT};
             let (gt, eq, lt) = comparator_fast(a, rd(0), rd(1)).unwrap();
-            out.push((GT, gt));
-            out.push((EQ, eq));
-            out.push((LT, lt));
+            let d = a.width.width() + 2;
+            out.push((GT, gt, d));
+            out.push((EQ, eq, d));
+            out.push((LT, lt, d));
         }
-        (Kind::Arith(k, a), _) => out.extend(
-            crate::std::arith::propagate(*k, a, &rd)
-                .into_iter()
-                .map(|(i, v, _)| (i, v)),
-        ),
-        (Kind::BitAdder(a), _) => out.push((0, crate::std::arith::bit_adder_propagate(a, &rd).0)),
+        (Kind::Fp(k, a), _) => out.extend(crate::std::fparith::propagate(*k, a, &rd)),
+        (Kind::Arith(k, a), _) => out.extend(crate::std::arith::propagate(*k, a, &rd)),
+        (Kind::BitAdder(a), _) => {
+            let (v, d) = crate::std::arith::bit_adder_propagate(a, &rd);
+            out.push((0, v, d));
+        }
         (Kind::BitFinder(a), _) => {
-            let (p, i, _) = crate::std::arith::bit_finder_propagate(a, rd(2));
-            out.push((0, p));
-            out.push((1, i));
+            let (p, i, d) = crate::std::arith::bit_finder_propagate(a, rd(2));
+            out.push((0, p, d));
+            out.push((1, i, d));
         }
-        (Kind::Pla(a), _) => out.push((1, crate::std::pla::propagate(a, rd(0)))),
+        (Kind::Pla(a), _) => out.push((1, crate::std::pla::propagate(a, rd(0)), 1)),
         (Kind::Transistor(a), _) => out.push((
             0,
             crate::std::transistor::transistor_output(a, rd(2), rd(1)),
+            1,
         )),
         (Kind::TransGate(a), _) => out.push((
             0,
             crate::std::transistor::transgate_output(a, rd(1), rd(2), rd(3)),
+            1,
         )),
         (Kind::Rtc(a), _) => out.push((
             0,
             Value::create_known(BitWidth::create(64), crate::std::rtc::now_value(a)),
+            0,
         )),
         (Kind::Clock(_), St::Clock(sending)) => {
             // `Clock.propagate`: only when the net shows another value
             if rd(0) != *sending {
-                out.push((0, *sending));
+                out.push((0, *sending, 1));
             }
         }
-        (Kind::Button(_), St::Button(v)) => out.push((0, *v)),
+        (Kind::Button(_), St::Button(v)) => out.push((0, *v, 1)),
         (Kind::Dip(a), St::Dip(pins)) => {
             for i in 0..a.size.width() {
                 let v = if *pins & 1i32.wrapping_shl(i as u32) != 0 {
@@ -1090,13 +1107,13 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
                 } else {
                     Value::FALSE
                 };
-                out.push((i as usize, v));
+                out.push((i as usize, v, 1));
             }
         }
         (Kind::Joystick(a), St::Stick(pos)) => {
             let [vx, vy] = crate::std::dotmatrix::joystick_propagate(a, *pos);
-            out.push((0, vx));
-            out.push((1, vy));
+            out.push((0, vx, 1));
+            out.push((1, vy, 1));
         }
         (Kind::Register(a), St::Ff(state)) => {
             let (value, last) = register::propagate(
@@ -1108,15 +1125,15 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
                 rd(register::IN),
             );
             *state = Some((value, last));
-            out.push((register::OUT, value));
+            out.push((register::OUT, value, register::DELAY));
         }
         (Kind::Counter(a), St::Ff(state)) => {
             let res = crate::std::counter::propagate(a, *state, &rd);
             *state = Some((res.value, res.last_clock));
             if let Some((v, carry)) = res.outputs {
-                use crate::std::counter::{CARRY, OUT};
-                out.push((OUT, v));
-                out.push((CARRY, if carry { Value::TRUE } else { Value::FALSE }));
+                use crate::std::counter::{CARRY, DELAY, OUT};
+                out.push((OUT, v, DELAY));
+                out.push((CARRY, if carry { Value::TRUE } else { Value::FALSE }, DELAY));
             }
         }
         (Kind::FlipFlop(k, a), St::FlipFlop(cur, last)) => {
@@ -1135,24 +1152,36 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
                     *cur = new_val;
                 }
             }
-            out.push((n + 1, *cur));
-            out.push((n + 2, cur.not()));
+            out.push((n + 1, *cur, memory::DELAY));
+            out.push((n + 2, cur.not(), memory::DELAY));
         }
         (Kind::Ram(a) | Kind::Rom(a), St::Mem(m)) => {
             m.sync_dimensions(a);
-            out.extend(if a.is_rom {
+            let outs = if a.is_rom {
                 crate::std::ram::propagate_rom(a, m, &rd)
             } else {
                 crate::std::ram::propagate_ram(a, m, &rd)
-            });
+            };
+            out.extend(
+                outs.into_iter()
+                    .map(|(i, v)| (i, v, crate::std::ram::DELAY)),
+            );
         }
         (Kind::Tty(a), St::Tty(t)) => crate::std::tty::tty_propagate(a, t, &rd),
-        (Kind::ShiftReg(a), St::Shift(d)) => out.extend(crate::std::shiftreg::propagate(a, d, &rd)),
-        (Kind::Random(a), St::Rng(d)) => out.push((0, crate::std::random::propagate(a, d, &rd))),
+        (Kind::ShiftReg(a), St::Shift(d)) => out.extend(
+            crate::std::shiftreg::propagate(a, d, &rd)
+                .into_iter()
+                .map(|(i, v)| (i, v, crate::std::shiftreg::DELAY)),
+        ),
+        (Kind::Random(a), St::Rng(d)) => out.push((
+            0,
+            crate::std::random::propagate(a, d, &rd),
+            crate::std::random::DELAY,
+        )),
         (Kind::Keyboard(a), St::Kbd(d)) => {
             let (o, avl) = crate::std::tty::keyboard_propagate(a, d, &rd);
-            out.push((crate::std::tty::KB_OUT, o));
-            out.push((crate::std::tty::KB_AVL, avl));
+            out.push((crate::std::tty::KB_OUT, o, crate::std::tty::KB_DELAY0));
+            out.push((crate::std::tty::KB_AVL, avl, crate::std::tty::KB_DELAY1));
         }
         (Kind::DotMatrix(a), St::Mat(m)) => {
             crate::std::dotmatrix::matrix_propagate(a, m, i64::from(tick), &rd)
@@ -1180,8 +1209,8 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
                 },
             };
             let (o, avail) = srv.propagate(a, &rd);
-            out.push((AVAIL, avail));
-            out.push((OUT, o));
+            out.push((AVAIL, avail, 0));
+            out.push((OUT, o, 0));
         }
         _ => unreachable!("fast mode op without evaluator"),
     }
@@ -1338,7 +1367,8 @@ impl FastSim {
                 order.push(x);
             }
         }
-        let ncomb = order.len() as u32;
+        let ncomb = n as u32;
+        self.queued = vec![0; self.w.drv.len()];
         for (i, op) in self.ops.iter().enumerate() {
             if op.seq {
                 order.push(i as u32);
@@ -1555,68 +1585,50 @@ impl FastSim {
         let limit = self.options.sim_limit.max(1) as u32;
         let gue = self.options.gate_undefined_error;
         self.oscillating = false;
-        let mut rounds = 0u32;
+        let mut steps = 0u32;
         loop {
-            // combinational settle in topological order
+            // every component whose inputs changed samples now and schedules its outputs
             while let Some(i) = self.s.pop() {
-                if self.cyclic[i as usize] {
-                    let c = &mut self.cyc_count[i as usize];
-                    if *c == 0 {
-                        self.cyc_touched.push(i);
-                    }
-                    *c += 1;
-                    if *c > limit {
-                        self.oscillate();
-                        return true;
-                    }
-                }
                 self.evals += 1;
                 self.out.clear();
                 let op = &mut self.ops[i as usize];
                 eval_op(op, &self.w, self.tick_count, gue, &mut self.out);
-                for &(p, v) in &self.out {
+                for &(p, v, delay) in &self.out {
                     let slot = op.outs.get(p).copied().unwrap_or(NO);
-                    if slot != NO {
-                        drive(&mut self.w, &mut self.s, slot, v);
+                    if slot == NO {
+                        continue;
                     }
+                    // nothing would change: no event needed
+                    if self.queued[slot as usize] == 0
+                        && Value::equal(self.w.drv[slot as usize], Some(v))
+                    {
+                        continue;
+                    }
+                    self.queued[slot as usize] += 1;
+                    // `CircuitState.setValue`: a delay of 0 becomes 1
+                    let at = self.now + delay.max(1) as u64;
+                    self.events
+                        .entry(at)
+                        .or_insert_with(|| self.spare.pop().unwrap_or_default())
+                        .push((slot, v));
                 }
             }
-            for &i in &self.cyc_touched {
-                self.cyc_count[i as usize] = 0;
-            }
-            self.cyc_touched.clear();
-            if self.s.seq_list.is_empty() {
+            // the next instant: apply all its values together
+            let Some((time, mut list)) = self.events.pop_first() else {
                 break;
-            }
-            rounds += 1;
-            if rounds > limit {
+            };
+            self.now = time;
+            steps += 1;
+            if steps > limit {
                 self.oscillate();
                 return true;
             }
-            // sequential round: everybody samples, then all outputs are applied
-            let list = std::mem::take(&mut self.s.seq_list);
-            self.pending.clear();
-            for &i in &list {
-                self.s.seq_flag[i as usize] = false;
-                self.evals += 1;
-                self.out.clear();
-                let op = &mut self.ops[i as usize];
-                eval_op(op, &self.w, self.tick_count, gue, &mut self.out);
-                for &(p, v) in &self.out {
-                    let slot = op.outs.get(p).copied().unwrap_or(NO);
-                    if slot != NO {
-                        self.pending.push((slot, v));
-                    }
-                }
-            }
-            let mut list = list;
-            list.clear();
-            self.s.seq_list = list;
-
-            for k in 0..self.pending.len() {
-                let (slot, v) = self.pending[k];
+            for &(slot, v) in &list {
+                self.queued[slot as usize] -= 1;
                 drive(&mut self.w, &mut self.s, slot, v);
             }
+            list.clear();
+            self.spare.push(list);
         }
         self.evals > before
     }
@@ -1624,10 +1636,12 @@ impl FastSim {
     fn oscillate(&mut self) {
         self.oscillating = true;
         self.s.clear();
-        for &i in &self.cyc_touched {
-            self.cyc_count[i as usize] = 0;
-        }
-        self.cyc_touched.clear();
+        self.drop_events();
+    }
+
+    fn drop_events(&mut self) {
+        self.events.clear();
+        self.queued.iter_mut().for_each(|q| *q = 0);
     }
 
     fn inst(&self, path: &[u32]) -> Option<&Instance> {
@@ -1704,6 +1718,7 @@ impl FastSim {
         self.tick_count = sim.tick_count();
         self.oscillating = sim.is_oscillating();
         self.s.clear();
+        self.drop_events();
         for inst in &self.instances {
             let Some(st) = state_at(sim, &inst.path) else {
                 continue;
@@ -1981,9 +1996,12 @@ fn empty_fast() -> FastSim {
         w: Wires::default(),
         s: Sched::default(),
         cyclic: Vec::new(),
+        events: Default::default(),
+        spare: Vec::new(),
+        now: 0,
+        queued: Vec::new(),
         scc: Vec::new(),
         cyc_count: Vec::new(),
-        cyc_touched: Vec::new(),
         clocks: Vec::new(),
         rtcs: Vec::new(),
         rtc_last: None,
@@ -1992,7 +2010,6 @@ fn empty_fast() -> FastSim {
         oscillating: false,
         options: Default::default(),
         out: Vec::new(),
-        pending: Vec::new(),
         evals: 0,
     }
 }

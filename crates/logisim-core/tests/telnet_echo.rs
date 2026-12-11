@@ -37,11 +37,18 @@ fn hex(b: &[u8]) -> String {
 }
 
 /// The client of `TelnetEcho.java`.
-fn client(scenario: &str, port: u16, go: Arc<AtomicBool>, done: Arc<AtomicBool>, got: Arc<Mutex<Vec<u8>>>) {
+fn client(
+    scenario: &str,
+    port: u16,
+    go: Arc<AtomicBool>,
+    done: Arc<AtomicBool>,
+    got: Arc<Mutex<Vec<u8>>>,
+) {
     let scenario = scenario.to_string();
     std::thread::spawn(move || {
         let mut s = TcpStream::connect(("127.0.0.1", port)).unwrap();
-        s.set_read_timeout(Some(Duration::from_millis(100))).unwrap();
+        s.set_read_timeout(Some(Duration::from_millis(100)))
+            .unwrap();
         let ms = std::thread::sleep;
         match scenario.as_str() {
             "live" => {
@@ -77,7 +84,10 @@ fn client(scenario: &str, port: u16, go: Arc<AtomicBool>, done: Arc<AtomicBool>,
 fn run(scenario: &str, file_name: &str, port: u16, fast: bool, shift: u16) -> String {
     let text = std::fs::read_to_string(format!("{DIR}/{file_name}"))
         .unwrap()
-        .replace(&format!("val=\"{port}\""), &format!("val=\"{}\"", port + shift));
+        .replace(
+            &format!("val=\"{port}\""),
+            &format!("val=\"{}\"", port + shift),
+        );
     let p = file::read(&text).unwrap();
     let c = &p.circuits[0];
     let lib = p.all_circuits();
@@ -87,8 +97,15 @@ fn run(scenario: &str, file_name: &str, port: u16, fast: bool, shift: u16) -> St
     let go = Arc::new(AtomicBool::new(scenario != "burst"));
     let done = Arc::new(AtomicBool::new(false));
     let got = Arc::new(Mutex::new(Vec::new()));
-    client(scenario, port + shift, go.clone(), done.clone(), got.clone());
-    let mut fs = fast.then(|| FastSim::new(c, &lib, &sim).expect("fast mode supports this circuit"));
+    client(
+        scenario,
+        port + shift,
+        go.clone(),
+        done.clone(),
+        got.clone(),
+    );
+    let mut fs =
+        fast.then(|| FastSim::new(c, &lib, &sim).expect("fast mode supports this circuit"));
     while !done.load(Ordering::SeqCst) {
         if go.load(Ordering::SeqCst) {
             for _ in 0..100 {
@@ -126,24 +143,12 @@ fn echo_matches_java_in_the_accurate_engine() {
 }
 
 #[test]
-fn echo_in_fast_mode() {
-    // Fast mode has no gate delays, so the first-byte timing quirk may differ from Java; what
-    // must hold is that the circuit really echoes bytes, the protocol bytes are skipped and the
-    // buffer limit applies. The comparison with Java is reported, not asserted.
+fn echo_matches_java_in_fast_mode() {
     for (sc, f, port) in CASES {
         if !free(port + 100) {
             eprintln!("port {} busy, skipping {sc}", port + 100);
             continue;
         }
-        let got = run(sc, f, port, true, 100);
-        let want = expected(sc);
-        println!("fast {sc}: {got} (Java {want})");
-        assert!(!got.is_empty(), "{sc}: nothing came back");
-        if sc == "telnet" {
-            assert!(got.starts_with("fffb03fffb01"), "greeting: {got}");
-        }
-        if sc == "burst" {
-            assert!(got.len() / 2 <= 4 + 1, "buffer limit: {got}");
-        }
+        assert_eq!(run(sc, f, port, true, 100), expected(sc), "{sc}");
     }
 }

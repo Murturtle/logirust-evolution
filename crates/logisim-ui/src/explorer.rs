@@ -2,10 +2,10 @@
 
 use crate::state::{self, Shared};
 use gtk::prelude::*;
-use std::cell::RefCell;
-use std::rc::Rc;
 use gtk4 as gtk;
 use logisim_core::library::DEFAULT_LIBRARIES;
+use std::cell::RefCell;
+use std::rc::Rc;
 
 /// Names of the circuit rows currently in the store.
 fn circuit_rows(store: &gtk::TreeStore) -> Vec<String> {
@@ -405,10 +405,26 @@ fn circuit_toolbar(editor: &Shared) -> gtk::Box {
     let mut buttons: Vec<(gtk::Button, &str)> = Vec::new();
     for (icon, tip, action) in [
         ("ProjectAdd", "Add circuit", "win.add-circuit"),
-        ("FatArrowNorth", "Move viewed circuit up list", "win.move-circuit-up"),
-        ("FatArrowSouth", "Move viewed circuit down list", "win.move-circuit-down"),
-        ("AppearEdit", "Edit viewed circuit\u{2019}s appearance", "win.edit-appearance"),
-        ("ProjectRemove", "Remove viewed circuit", "win.remove-circuit"),
+        (
+            "FatArrowNorth",
+            "Move viewed circuit up list",
+            "win.move-circuit-up",
+        ),
+        (
+            "FatArrowSouth",
+            "Move viewed circuit down list",
+            "win.move-circuit-down",
+        ),
+        (
+            "AppearEdit",
+            "Edit viewed circuit\u{2019}s appearance",
+            "win.edit-appearance",
+        ),
+        (
+            "ProjectRemove",
+            "Remove viewed circuit",
+            "win.remove-circuit",
+        ),
     ] {
         let b = gtk::Button::new();
         if let Some(img) = crate::icons::big_image(icon, false) {

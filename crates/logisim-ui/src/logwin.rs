@@ -91,11 +91,20 @@ pub fn open(editor: &Shared, parent: &gtk::Window) {
         .build();
     let nb = gtk::Notebook::new();
     let chrono = build_chrono(&log);
-    nb.append_page(&chrono.widget, Some(&gtk::Label::new(Some(&S.get("ChronoTitle")))));
+    nb.append_page(
+        &chrono.widget,
+        Some(&gtk::Label::new(Some(&S.get("ChronoTitle")))),
+    );
     let table = build_table(&log);
-    nb.append_page(&table.widget, Some(&gtk::Label::new(Some(&S.get("tableTab")))));
+    nb.append_page(
+        &table.widget,
+        Some(&gtk::Label::new(Some(&S.get("tableTab")))),
+    );
     let sel = build_selection(editor, &log);
-    nb.append_page(&sel.widget, Some(&gtk::Label::new(Some(&S.get("selectionTab")))));
+    nb.append_page(
+        &sel.widget,
+        Some(&gtk::Label::new(Some(&S.get("selectionTab")))),
+    );
     let opts = build_options(editor, &log);
     nb.append_page(&opts, Some(&gtk::Label::new(Some(&S.get("optionsTab")))));
     let file = build_file(&log);
@@ -137,7 +146,10 @@ fn project_name(editor: &Shared) -> String {
         .path
         .as_ref()
         .and_then(|p| p.file_name())
-        .map_or_else(|| "Untitled".to_string(), |n| n.to_string_lossy().into_owned())
+        .map_or_else(
+            || "Untitled".to_string(),
+            |n| n.to_string_lossy().into_owned(),
+        )
 }
 
 fn win_present(nb: &gtk::Notebook) {
@@ -357,7 +369,13 @@ impl Table {
         };
         let m = &st.model;
         if m.signals().is_empty() {
-            self.grid.attach(&gtk::Label::new(Some(&S.get("tableEmptyMessage"))), 0, 0, 1, 1);
+            self.grid.attach(
+                &gtk::Label::new(Some(&S.get("tableEmptyMessage"))),
+                0,
+                0,
+                1,
+                1,
+            );
             return;
         }
         let head = |text: &str| {
@@ -368,7 +386,8 @@ impl Table {
         };
         self.grid.attach(&head("Time"), 0, 0, 1, 1);
         for (i, s) in m.signals().iter().enumerate() {
-            self.grid.attach(&head(s.info.display_name()), i as i32 + 1, 0, 1, 1);
+            self.grid
+                .attach(&head(s.info.display_name()), i as i32 + 1, 0, 1, 1);
         }
         // change times
         let mut times: Vec<i64> = m
@@ -427,7 +446,8 @@ fn build_selection(editor: &Shared, log: &LogShared) -> Selection {
     let remove = gtk::Button::with_label("← Remove");
     let up = gtk::Button::with_label("Up");
     let down = gtk::Button::with_label("Down");
-    let radix = gtk::DropDown::from_strings(&["2", "8", "10 (signed)", "10 (unsigned)", "16", "float"]);
+    let radix =
+        gtk::DropDown::from_strings(&["2", "8", "10 (signed)", "10 (unsigned)", "16", "float"]);
     let mid = gtk::Box::new(gtk::Orientation::Vertical, 6);
     mid.set_valign(gtk::Align::Center);
     for w in [&add, &remove, &up, &down] {
@@ -452,7 +472,12 @@ fn build_selection(editor: &Shared, log: &LogShared) -> Selection {
     };
     sel.refresh(editor);
     {
-        let (editor, log, avail, cands) = (editor.clone(), log.clone(), avail.clone(), candidates.clone());
+        let (editor, log, avail, cands) = (
+            editor.clone(),
+            log.clone(),
+            avail.clone(),
+            candidates.clone(),
+        );
         add.connect_clicked(move |_| {
             let picked: Vec<usize> = avail
                 .selected_rows()
@@ -550,11 +575,8 @@ fn build_options(editor: &Shared, log: &LogShared) -> gtk::Box {
     let root = gtk::Box::new(gtk::Orientation::Vertical, 8);
     root.set_margin_start(12);
     root.set_margin_top(12);
-    let mode = gtk::DropDown::from_strings(&[
-        &S.get("stepTime"),
-        &S.get("realTime"),
-        &S.get("clockTime"),
-    ]);
+    let mode =
+        gtk::DropDown::from_strings(&[&S.get("stepTime"), &S.get("realTime"), &S.get("clockTime")]);
     let fine = gtk::CheckButton::with_label(&S.get("fineDetail"));
     let scale = gtk::Entry::new();
     let gate = gtk::Entry::new();
@@ -605,7 +627,11 @@ fn build_options(editor: &Shared, log: &LogShared) -> gtk::Box {
                     1 => st.model.set_real_mode(ctx, t, f),
                     _ => {
                         let disc = st.model.mode().max(log::CLOCK_DUAL);
-                        let disc = if disc < log::CLOCK_DUAL { log::CLOCK_DUAL } else { disc };
+                        let disc = if disc < log::CLOCK_DUAL {
+                            log::CLOCK_DUAL
+                        } else {
+                            disc
+                        };
                         if !st.model.set_clock_mode(ctx, f, disc, t, d) {
                             st.model.set_step_mode(ctx, f, t, d);
                         }
@@ -643,7 +669,9 @@ fn build_file(log: &LogShared) -> gtk::Box {
             let Some(win) = b.root().and_then(|r| r.downcast::<gtk::Window>().ok()) else {
                 return;
             };
-            let dlg = gtk::FileDialog::builder().title(S.get("fileSelectButton")).build();
+            let dlg = gtk::FileDialog::builder()
+                .title(S.get("fileSelectButton"))
+                .build();
             let (log, label, enable) = (log.clone(), label.clone(), enable.clone());
             dlg.save(Some(&win), gtk::gio::Cancellable::NONE, move |res| {
                 if let Ok(f) = res {

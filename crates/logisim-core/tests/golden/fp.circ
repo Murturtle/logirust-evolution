@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="3.9.0" version="1.0">
+  <lib desc="#FPArithmetic" name="9"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="9" loc="(200,100)" name="FPConstant">
+      <a name="value" val="3.25"/>
+    </comp>
+    <comp lib="9" loc="(350,100)" name="FPConstant">
+      <a name="fpwidth" val="64"/>
+      <a name="value" val="-3.25E10"/>
+    </comp>
+    <comp lib="9" loc="(500,100)" name="FPAdder">
+    </comp>
+    <comp lib="9" loc="(650,100)" name="FPSubtractor">
+      <a name="fpwidth" val="64"/>
+    </comp>
+    <comp lib="9" loc="(800,100)" name="FPMultiplier">
+    </comp>
+    <comp lib="9" loc="(200,220)" name="FPMultiplier">
+      <a name="multiplyMode" val="fusedMultiplyAdd"/>
+    </comp>
+    <comp lib="9" loc="(350,220)" name="FPDivider">
+      <a name="fpwidth" val="16"/>
+    </comp>
+    <comp lib="9" loc="(500,220)" name="FPNegator">
+    </comp>
+    <comp lib="9" loc="(650,220)" name="FPExponentiator">
+    </comp>
+    <comp lib="9" loc="(800,220)" name="FPExponentiator">
+      <a name="mode" val="exp"/>
+    </comp>
+    <comp lib="9" loc="(200,340)" name="FPLogarithm">
+    </comp>
+    <comp lib="9" loc="(350,340)" name="FPLogarithm">
+      <a name="mode" val="log10"/>
+    </comp>
+    <comp lib="9" loc="(500,340)" name="FPSquareRoot">
+      <a name="fpwidth" val="8"/>
+    </comp>
+    <comp lib="9" loc="(650,340)" name="FPAbsolute">
+    </comp>
+    <comp lib="9" loc="(800,340)" name="FPComparator">
+    </comp>
+    <comp lib="9" loc="(200,460)" name="FPMinMax">
+    </comp>
+    <comp lib="9" loc="(350,460)" name="FPRound">
+      <a name="mode" val="ceil"/>
+    </comp>
+    <comp lib="9" loc="(500,460)" name="FPTrigonometry">
+      <a name="type" val="hyp"/>
+    </comp>
+    <comp lib="9" loc="(650,460)" name="FPClassificator">
+    </comp>
+    <comp lib="9" loc="(800,460)" name="FPToFP">
+      <a name="fpwidthin" val="16"/>
+      <a name="fpwidthout" val="64"/>
+    </comp>
+    <comp lib="9" loc="(200,580)" name="FPToInt">
+      <a name="width" val="32"/>
+      <a name="mode" val="truncate"/>
+    </comp>
+    <comp lib="9" loc="(350,580)" name="IntToFP">
+      <a name="width" val="16"/>
+      <a name="mode" val="unsigned"/>
+    </comp>
+  </circuit>
+</project>

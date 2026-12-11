@@ -35,7 +35,7 @@ cargo build --release
 Other flags: `--demo`, `--screenshot out.png` (with `--open`), and a headless
 `--export-png in.circ out.png [circuit]`.
 
-**Fast mode:** *Simulate > Fast mode (approximate timing)* runs auto-tick on a zero-delay
+**Fast mode:** *Simulate > Fast mode* runs auto-tick on a precompiled
 engine (see below). It is off by default. If the circuit contains something it cannot run, a box
 on the canvas says which part and the normal engine keeps running.
 
@@ -52,8 +52,8 @@ Rust figures are the plain release build, and "PGO" is the profile-guided build 
 | 50 counters (51 parts) | 29 kHz | 128 kHz | 147 kHz | |
 | 801 parts | 7.4 kHz | 27 kHz | 33 kHz | |
 | 4001 parts | 0.7 kHz | 3.6 kHz | 4.6 kHz | |
-| Large 64-bit RISC-V CPU design | about 31 kHz | 61 kHz | 67 kHz | 252 kHz |
-| Pong game (many subcircuits) | | 97 kHz | 112 kHz | 408 kHz |
+| Large 64-bit RISC-V CPU design | about 31 kHz | 61 kHz | 67 kHz | 333 kHz |
+| Pong game (many subcircuits) | | 97 kHz | 112 kHz | 307 kHz |
 
 Loading and rendering the CPU design headless: Java 5.1 s and about 400 MB; Rust 0.11 s and
 58 MB.
@@ -64,16 +64,14 @@ circuits and 3000 half ticks were identical before and after.
 
 ### Fast mode
 
-Zero gate delays, evaluated in dependency order, only what changed. About 4.3 times faster than
-the normal engine on the CPU design (about 10 times on a variant with two Telnet parts).
-Differences from Java are expected where timing matters (glitches, clock/data races at the same
-instant, self-feeding contended nets). It refuses Power-On Reset and circuits that oscillate at
+Precompiled nets with the same component delays, only what changed. About 6 times faster than
+the normal engine on the CPU design (about 12 times on a variant with two Telnet parts: 237 kHz
+against 20 kHz). It ignores random gate delays (`simrand`), and it refuses Power-On Reset and circuits that oscillate at
 start. How well it agrees with the accurate engine, after every half tick:
 
-- the CPU design, 6000 half ticks: no differences (Real-Time Clocks removed for the comparison;
-  they are tested separately)
-- 4507 sample and golden circuits agree; 3 differ only by timing and are documented in
-  `QUIRKS.md`; 227 oscillate at start in the accurate engine too and are not compared
+- the CPU design with its Telnet parts and a program loaded, 20,000 half ticks: no differences
+  (Real-Time Clocks removed for the comparison; they are tested separately)
+- 4510 sample and golden circuits agree, none differ; 227 oscillate at start in the accurate engine too and are not compared
 - 256 single-component configurations (gates, buses with tri-state buffers, plexers, arithmetic,
   flip-flops, registers, counters, shift registers, RAM, ROM, random): no differences
 
@@ -92,6 +90,11 @@ start. How well it agrees with the accurate engine, after every half tick:
   source and listed in [`QUIRKS.md`](QUIRKS.md).
 
 About 46,000 lines of Rust: simulation core 36,000, GTK interface 9,000, drawing layer 1,000.
+
+## Floating Point Arithmetic
+
+All 18 components are supported (no VHDL). Values and delays are checked against Java on 10,904
+recorded results; see `QUIRKS.md` for the two bit-level cases that may differ.
 
 ## Telnet component
 

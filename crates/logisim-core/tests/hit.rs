@@ -38,7 +38,11 @@ fn subcircuit_hit_areas_match_java() {
             y += 3;
         }
         assert_eq!(got.len(), bits.len(), "bounds of {at}: {b:?}");
-        let w = got.bytes().zip(bits.bytes()).filter(|(a, b)| a != b).count();
+        let w = got
+            .bytes()
+            .zip(bits.bytes())
+            .filter(|(a, b)| a != b)
+            .count();
         println!(
             "{at}: {w} of {} points differ, {} hit",
             bits.len(),

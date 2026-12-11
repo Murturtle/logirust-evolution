@@ -4,6 +4,7 @@ pub mod arith;
 pub mod buffers;
 pub mod counter;
 pub mod dotmatrix;
+pub mod fparith;
 pub mod gates;
 pub mod hexfile;
 pub mod image;

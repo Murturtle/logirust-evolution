@@ -613,7 +613,11 @@ fn decode_image(source: &str) -> Option<cairo::ImageSurface> {
             for xx in 0..w as usize {
                 let s = yy * stride + xx * channels;
                 let (r, g, b) = (u32::from(px[s]), u32::from(px[s + 1]), u32::from(px[s + 2]));
-                let a = if channels == 4 { u32::from(px[s + 3]) } else { 255 };
+                let a = if channels == 4 {
+                    u32::from(px[s + 3])
+                } else {
+                    255
+                };
                 // premultiplied BGRA (little endian ARGB32)
                 let d = yy * dst_stride + xx * 4;
                 data[d] = (b * a / 255) as u8;

@@ -322,7 +322,7 @@ Time-bucket event queue, id-indexed component tables, per-wire connection indexe
 
 ## Fast mode (8 December 2026)
 
-Simulate > Fast mode (approximate timing) runs auto-tick on `FastSim` (zero delay, port extension, off by default). the large CPU benchmark circuit (not included) in the app: 54 kHz accurate, 252 kHz fast. Refuses POR and circuits that oscillate at start (Telnet supported since 2026-12-09) (falls back, reason on stderr). Compared with the accurate engine in tests/fastsim_compare.rs and fastsim_components.rs (256 component configurations, no differences). 3 golden circuits differ by timing: see QUIRKS.md. `tools/check.sh` is the standard check, see TESTING.md.
+Simulate > Fast mode (approximate timing) runs auto-tick on `FastSim` (precompiled, same delays as Java, port extension, off by default; 2026-12-10: the large CPU benchmark circuit (not included) 58 kHz accurate, 333 kHz fast; CPU with Telnet 20 and 237 kHz). the large CPU benchmark circuit (not included) in the app: 54 kHz accurate, 252 kHz fast. Refuses POR and circuits that oscillate at start (Telnet supported since 2026-12-09) (falls back, reason on stderr). Compared with the accurate engine in tests/fastsim_compare.rs and fastsim_components.rs (256 component configurations, no differences). No differences left in the compare suite. `tools/check.sh` is the standard check, see TESTING.md.
 
 ## Memory poker (8 December 2026)
 
@@ -337,3 +337,8 @@ Fast mode warning: when fast mode is ticked but the circuit has parts it cannot 
   `tools/golden/GoldenHit.java`). Text shapes use estimated font metrics (interim).
 - Custom appearances now read and draw `path` curves (their bounds were missing before).
 - Telnet checked end to end over real sockets against Java (`tests/telnet_echo.rs`).
+- Fast mode now uses the accurate engine's component delays. With the CPU's program loaded it used to latch an error on the
+  instruction bus and never read Telnet input; it now agrees with the accurate engine (lockstep check:
+  `TELNET_IMG=<program> cargo test --release -p logisim-core --test fastsim_compare telnet_cpu -- --ignored`).
+- Floating Point Arithmetic library (`#FPArithmetic`, 18 components, `std/fparith.rs`): values and delays match Java on
+  10,904 vectors, pins and bounds and save/load too (`tests/fp.rs`, `tools/golden/GoldenFp.java`). No VHDL.

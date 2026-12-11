@@ -16,6 +16,7 @@ use crate::std::arith::{self, ArithAttributes, ArithKind};
 use crate::std::buffers::{self, BufferAttributes, CtlBufferAttributes};
 use crate::std::counter::{self, CounterAttributes};
 use crate::std::dotmatrix;
+use crate::std::fparith::{self, FpAttributes, FpKind};
 use crate::std::gates::{self, GateAttributes, GateKind, NotAttributes, PaintInfo};
 use crate::std::image;
 use crate::std::io::{self, ButtonAttributes, DipAttributes, LedAttributes, SegmentAttributes};
@@ -141,6 +142,7 @@ pub enum Kind {
     Tunnel(wiring::TunnelAttributes),
     Subcircuit(SubAttributes),
     Arith(ArithKind, ArithAttributes),
+    Fp(FpKind, FpAttributes),
     BitAdder(arith::BitAdderAttributes),
     BitFinder(arith::BitFinderAttributes),
     Transistor(transistor::TransAttributes),
@@ -193,6 +195,7 @@ impl Component {
         match &self.kind {
             Kind::Subcircuit(a) => &a.name,
             Kind::Arith(k, _) => k.name(),
+            Kind::Fp(k, _) => k.name(),
             Kind::BitAdder(_) => arith::BIT_ADDER_NAME,
             Kind::BitFinder(_) => arith::BIT_FINDER_NAME,
             Kind::Transistor(_) => transistor::TRANSISTOR_NAME,
@@ -279,6 +282,7 @@ impl Component {
             Kind::Tunnel(a) => wiring::tunnel_offset_bounds(a),
             Kind::Subcircuit(a) => subcircuit::offset_bounds(a),
             Kind::Arith(k, _) => arith::offset_bounds(*k),
+            Kind::Fp(k, a) => fparith::offset_bounds(*k, a),
             Kind::BitAdder(a) => arith::bit_adder_offset_bounds(a),
             Kind::BitFinder(_) => arith::bit_finder_offset_bounds(),
             Kind::Transistor(a) => transistor::transistor_offset_bounds(a),
@@ -339,6 +343,9 @@ impl Component {
             }
             Kind::Arith(k, a) => {
                 return arith::ports(*k, a).into_iter().map(|p| p.2).collect();
+            }
+            Kind::Fp(k, a) => {
+                return fparith::ports(*k, a).into_iter().map(|p| p.2).collect();
             }
             Kind::BitAdder(a) => {
                 return arith::bit_adder_ports(a).into_iter().map(|p| p.2).collect();
@@ -458,6 +465,7 @@ impl Component {
             Kind::Pull(_) | Kind::Tunnel(_) | Kind::NoConnect(_) => vec![PortType::InOut],
             Kind::Subcircuit(a) => a.info.ports.iter().map(|p| p.1).collect(),
             Kind::Arith(k, a) => arith::ports(*k, a).into_iter().map(|p| p.1).collect(),
+            Kind::Fp(k, a) => fparith::ports(*k, a).into_iter().map(|p| p.1).collect(),
             Kind::BitAdder(a) => arith::bit_adder_ports(a).into_iter().map(|p| p.1).collect(),
             Kind::Transistor(a) => transistor::transistor_ports(a)
                 .into_iter()
@@ -558,6 +566,7 @@ impl Component {
             }
             Kind::Dip(a) => io::dip_ports(a).into_iter().map(|p| p.0).collect(),
             Kind::Arith(k, a) => arith::ports(*k, a).into_iter().map(|p| p.0).collect(),
+            Kind::Fp(k, a) => fparith::ports(*k, a).into_iter().map(|p| p.0).collect(),
             Kind::BitAdder(a) => arith::bit_adder_ports(a).into_iter().map(|p| p.0).collect(),
             Kind::Transistor(a) => transistor::transistor_ports(a)
                 .into_iter()
@@ -1341,6 +1350,7 @@ impl Circuit {
             Kind::Tunnel(a) => wiring::paint_tunnel(g, &info, a),
             Kind::Subcircuit(a) => subcircuit::paint(g, &info, a),
             Kind::Arith(k, a) => arith::paint(g, &info, *k, a),
+            Kind::Fp(k, a) => fparith::paint(g, &info, *k, a),
             Kind::BitAdder(a) => arith::paint_bit_adder(g, &info, a),
             Kind::BitFinder(a) => arith::paint_bit_finder(g, &info, a),
             Kind::Transistor(a) => transistor::paint_transistor(g, &info, a),
@@ -1440,6 +1450,7 @@ impl Circuit {
             Kind::Tunnel(a) => wiring::paint_tunnel(g, &info, a),
             Kind::Subcircuit(a) => subcircuit::paint(g, &info, a),
             Kind::Arith(k, a) => arith::paint(g, &info, *k, a),
+            Kind::Fp(k, a) => fparith::paint(g, &info, *k, a),
             Kind::BitAdder(a) => arith::paint_bit_adder(g, &info, a),
             Kind::BitFinder(a) => arith::paint_bit_finder(g, &info, a),
             Kind::Transistor(a) => transistor::paint_transistor(g, &info, a),
@@ -2266,6 +2277,7 @@ impl Component {
             Kind::Tunnel(a) => (STD.get("tunnelComponent"), a.label.clone()),
             Kind::Subcircuit(a) => (a.name.clone(), a.label.clone()),
             Kind::Arith(k, _) => (STD.get(k.display_key()), String::new()),
+            Kind::Fp(k, _) => (STD.get(k.display_key()), String::new()),
             Kind::BitAdder(_) => (STD.get("bitAdderComponent"), String::new()),
             Kind::BitFinder(_) => (STD.get("bitFinderComponent"), String::new()),
             Kind::Transistor(_) => (STD.get("transistorComponent"), String::new()),
@@ -3938,6 +3950,57 @@ impl Component {
                     ),
                 ]
             }
+            Kind::Fp(k, a) => {
+                let fp = |name: &str, key: &str, w: BitWidth| {
+                    spec(
+                        name,
+                        std(key),
+                        AttrKind::Choice(
+                            ["8", "16", "32", "64"]
+                                .iter()
+                                .map(|s| (s.to_string(), s.to_string()))
+                                .collect(),
+                        ),
+                        w.to_string(),
+                        w.to_string(),
+                    )
+                };
+                let mut v = Vec::new();
+                if k.has_int_width() {
+                    v.push(width(a.int_width));
+                }
+                if k.has_fp_width() {
+                    v.push(fp("fpwidth", "stdFPDataWidthAttr", a.fp_width));
+                } else {
+                    v.push(fp("fpwidthin", "fpToFpDataWidthIn", a.width_in));
+                    v.push(fp("fpwidthout", "fpToFpDataWidthOut", a.width_out));
+                }
+                if let Some((name, label, choices)) = k.mode_attr() {
+                    v.push(spec(
+                        name,
+                        std(label),
+                        AttrKind::Choice(
+                            choices
+                                .iter()
+                                .map(|(s, key)| (s.to_string(), std(key)))
+                                .collect(),
+                        ),
+                        choices[a.mode].0.to_string(),
+                        std(choices[a.mode].1),
+                    ));
+                }
+                if *k == fparith::FpKind::Constant {
+                    let t = crate::java::double_to_string(a.value);
+                    v.push(spec(
+                        "value",
+                        std("constantValueAttr"),
+                        AttrKind::Text,
+                        t.clone(),
+                        t,
+                    ));
+                }
+                v
+            }
             Kind::Arith(k, a) => {
                 let mut v = vec![width(a.width)];
                 if k.has_mode() {
@@ -5040,6 +5103,7 @@ impl Component {
                 "appearance" => a.classic = val == "classic",
                 _ => return Err(bad()),
             },
+            Kind::Fp(k, a) => set_fp_attr(*k, a, name, val)?,
             Kind::Arith(k, a) => match name {
                 "width" => {
                     a.width = BitWidth::parse_attribute(val, 1, 64).map_err(|e| e.to_string())?
@@ -5326,6 +5390,38 @@ fn gate_display_key(k: GateKind) -> &'static str {
         GateKind::OddParity => "oddParityComponent",
         GateKind::EvenParity => "evenParityComponent",
     }
+}
+
+/// `AttributeSet.setValue` of the floating-point components, from the stored text.
+pub fn set_fp_attr(k: FpKind, a: &mut FpAttributes, name: &str, val: &str) -> Result<(), String> {
+    let choice = || DATA.get("optionNotAmongChoicesError");
+    let fp = || match val {
+        "8" => Ok(BitWidth::create(8)),
+        "16" => Ok(BitWidth::create(16)),
+        "32" => Ok(BitWidth::create(32)),
+        "64" => Ok(BitWidth::create(64)),
+        _ => Err(choice()),
+    };
+    match (name, k.mode_attr()) {
+        ("fpwidth", _) if k.has_fp_width() => a.fp_width = fp()?,
+        ("fpwidthin", _) if !k.has_fp_width() => a.width_in = fp()?,
+        ("fpwidthout", _) if !k.has_fp_width() => a.width_out = fp()?,
+        ("width", _) if k.has_int_width() => {
+            a.int_width = BitWidth::parse_attribute(val, 1, 64).map_err(|e| e.to_string())?
+        }
+        ("value", _) if k == FpKind::Constant => {
+            // `Double.valueOf`
+            a.value = crate::java::trim(val)
+                .parse()
+                .map_err(|_| format!("For input string: \"{val}\""))?
+        }
+        (n, Some((attr, _, choices))) if n == attr => {
+            a.mode = choices.iter().position(|c| c.0 == val).ok_or_else(choice)?
+        }
+        // the other attributes of the loader's list do not apply to this component
+        _ => {}
+    }
+    Ok(())
 }
 
 #[cfg(test)]

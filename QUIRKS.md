@@ -256,35 +256,15 @@ Java: `XmlReader.java` initAttributeSet, `RomAttributes.setValue`. Rust: `file.r
 
 - **Telnet ignores its trigger attribute**: `propagate` reads `StdAttr.TRIGGER` but the component declares `EDGE_TRIGGER`, so it always acts on the rising edge (std/io/Telnet.java, `propagate`). Servers are shared per port, including the last clock value.
 
-## Fast simulation mode (approved deviation, not a Java behaviour)
+## Fast simulation mode (port extension)
 
-`fastsim.rs` is an optional accelerator that is allowed to differ from Java in timing. It has no
-gate delays: combinational parts settle in topological order, sequential parts (Register,
-Counter, flip-flops, RAM, TTY, Shift Register, Random, Keyboard, LED matrix) are evaluated once
-the combinational logic has settled, all of them on the same input values, and their outputs are
-applied together afterwards. So it agrees with the accurate engine on synchronous designs and
-can differ where the accurate result depends on delays:
-
-- a clock and a data/enable input of the same part changing in the same instant (accurate: the
-  edge is processed before the other input's event arrives; fast: the settled value is sampled).
-  Seen in golden `mix2/x118` (input pin drives a Register's clock and, via a contended net, its
-  enable);
-- nets with several drivers in contention whose combined value feeds back into one of the
-  drivers (golden `mixmem/x43`: input pin, Counter output, carry and data input on one net;
-  golden `rng/x92`: a D flip-flop's inverted output on its own clock net, contended by an input
-  pin, so it clocks itself through its output delay);
-- glitches on derived clocks (fast mode has none), and oscillating loops (fast mode reports
-  oscillation after `simlimit` re-evaluations of an op in a loop or `simlimit` sequential rounds,
-  and stops at a different point than the event queue).
-
-Fast mode starts only from a settled accurate state (it refuses circuits that oscillate at start)
-and refuses Power-On Reset components. Telnet parts run in fast mode as sequential parts (they
-sample their clock, WR, RD and IN on the settled nets at the end of a settle round, like
-registers), share the per-port servers and their edge state with the accurate engine, and bytes
-received from a client re-run the part at the next `propagate` (`Simulation::telnet_poll`).
-Real-Time Clocks refresh every 10 ms of wall
-time like `Simulation::rtc_poll` (one timer for the whole hierarchy instead of one per state).
-Verified by `tests/fastsim_compare.rs` (every settled value after every half tick, RAM, TTY).
-
-- **Telnet echo loses its first byte**: with OUT wired back to IN, the first clock edge after data arrives sends the still-unknown IN (0xff) while deleting the first byte, so "hello" comes back as `ff 65 6c 6c 6f`. Verified against the Java engine over a real socket (`tools/golden/TelnetEcho.java`, `crates/logisim-core/tests/telnet_echo.rs`). Fast mode has no gate delay and echoes the byte correctly (`68 65 6c 6c 6f`), a documented difference.
-- **Click picks the oldest component**: where components overlap, the right-click menu and poke act on the first one added (file order), not the one drawn on top; a left click selects all of them. Subcircuits only count on the drawn shapes of their appearance (`CircuitAppearance.contains`).
+`fastsim.rs` is an optional, precompiled engine for auto-tick. It uses the same per-component
+delays as the accurate engine (since 2026-12-10; it used to have none, which let two drivers of a
+shared line overlap for an instant and latch an error into the CPU's feedback logic, so the
+CPU never read its Telnet input). It agrees with the accurate engine on all compared circuits,
+including the CPU with a program loaded. Differences left: it ignores `simrand`, refuses
+Power-On Reset and circuits that oscillate at start, and where a circuit oscillates later the two
+engines may stop at a different point.
+- **Floating-point NaN and last bit**: 8/16-bit results keep Java's NaN bit patterns (including which operand's NaN comes
+  through). Two cases depend on the Java VM: the payload of `NaN + NaN`, and the last bit of 64-bit
+  `sin cos tan exp log log10 log1p pow` (HotSpot's own routines); these may differ.

@@ -221,7 +221,7 @@ fn install_actions(app: &gtk::Application, win: &gtk::ApplicationWindow, editor:
     }
     win.add_action(&full);
 
-    // Port extension: Simulate > Fast mode. Auto-tick then runs on `FastSim` (no gate delays)
+    // Port extension: Simulate > Fast mode. Auto-tick then runs on `FastSim` (precompiled)
     // whenever the circuit allows it; otherwise it stays on the accurate engine.
     let fast = gio::SimpleAction::new_stateful("fast-mode", None, &false.to_variant());
     {
@@ -285,7 +285,10 @@ fn install_actions(app: &gtk::Application, win: &gtk::ApplicationWindow, editor:
         glib::timeout_add_local(std::time::Duration::from_millis(100), move || {
             let (pending, ticking) = {
                 let e = editor.borrow();
-                (e.sim.por_pending() || e.sim.rtc_pending() || e.sim.telnet_pending(), e.auto_ticking)
+                (
+                    e.sim.por_pending() || e.sim.rtc_pending() || e.sim.telnet_pending(),
+                    e.auto_ticking,
+                )
             };
             if pending && !ticking {
                 editor.borrow_mut().sim_propagate();

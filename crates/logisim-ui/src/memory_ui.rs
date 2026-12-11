@@ -1021,7 +1021,14 @@ pub fn poke_key(ed: &Shared, key: MemKey) -> bool {
         let Some(st) = s.sim.mem_state(p.id) else {
             return false;
         };
-        (p, st.nr_lines(), st.nr_line_items(), st.scroll(), len, st.cursor())
+        (
+            p,
+            st.nr_lines(),
+            st.nr_line_items(),
+            st.scroll(),
+            len,
+            st.cursor(),
+        )
     };
     let page = i64::from(lines - 1) * i64::from(items);
     let line = i64::from(items);

@@ -305,7 +305,8 @@ impl Canvas {
                 if matches!(key, gtk::gdk::Key::Shift_L | gtk::gdk::Key::Shift_R) {
                     shift_changed(&editor, true);
                 }
-                if matches!(editor.borrow().tool, Tool::Poke) && editor.borrow().mem_poker.is_some() {
+                if matches!(editor.borrow().tool, Tool::Poke) && editor.borrow().mem_poker.is_some()
+                {
                     use crate::memory_ui::MemKey;
                     use gtk::gdk::Key;
                     let ctrl = mods.contains(gtk::gdk::ModifierType::CONTROL_MASK);
@@ -1537,7 +1538,12 @@ fn show_component_menu(editor: &Shared, area: &gtk::DrawingArea, px: (f64, f64),
     let pop = gtk::PopoverMenu::from_model(Some(&menu));
     pop.set_parent(area);
     pop.set_has_arrow(false);
-    pop.set_pointing_to(Some(&gtk::gdk::Rectangle::new(px.0 as i32, px.1 as i32, 1, 1)));
+    pop.set_pointing_to(Some(&gtk::gdk::Rectangle::new(
+        px.0 as i32,
+        px.1 as i32,
+        1,
+        1,
+    )));
     pop.connect_closed(|p| {
         let p = p.clone();
         gtk::glib::idle_add_local_once(move || p.unparent());
@@ -1580,19 +1586,28 @@ fn build_component_menu(editor: &Shared, at: Location) -> Option<gtk::gio::Menu>
             }
             let kind = s.circuit.component(id).map(|c| c.kind.clone());
             menu.append(Some(&TOOLS.get("compDeleteItem")), Some("win.delete"));
-            menu.append(Some(&TOOLS.get("compShowAttrItem")), Some("win.show-attributes"));
+            menu.append(
+                Some(&TOOLS.get("compShowAttrItem")),
+                Some("win.show-attributes"),
+            );
             match kind {
                 Some(Kind::Ram(_) | Kind::Rom(_)) => {
                     // `MemMenu.configureMenu`
                     menu.append(Some(&STD.get("ramEditMenuItem")), Some("win.edit-contents"));
-                    menu.append(Some(&STD.get("ramClearMenuItem")), Some("win.clear-contents"));
+                    menu.append(
+                        Some(&STD.get("ramClearMenuItem")),
+                        Some("win.clear-contents"),
+                    );
                     menu.append(Some(&STD.get("ramLoadMenuItem")), Some("win.load-image"));
                     menu.append(Some(&STD.get("ramSaveMenuItem")), Some("win.save-image"));
                 }
                 Some(Kind::Subcircuit(a)) => {
                     // `SubcircuitFactory.configureMenu`
                     let item = gio::MenuItem::new(
-                        Some(&logisim_core::library::circuit_strings().fmt("subcircuitViewItem", &[&a.name])),
+                        Some(
+                            &logisim_core::library::circuit_strings()
+                                .fmt("subcircuitViewItem", &[&a.name]),
+                        ),
                         None,
                     );
                     item.set_action_and_target_value(

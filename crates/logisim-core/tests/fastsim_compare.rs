@@ -208,7 +208,12 @@ fn compare(path: &Path, steps: usize, poke: bool) -> Outcome {
                 .iter()
                 .zip(&vb)
                 .filter(|(x, y)| x != y)
-                .take(6)
+                .take(
+                    std::env::var("DIFFS")
+                        .ok()
+                        .and_then(|v| v.parse().ok())
+                        .unwrap_or(6),
+                )
                 .map(|(x, y)| format!("accurate {x} | fast {y}"))
                 .collect();
             out.mismatch = Some((step + 1, diff));
@@ -649,7 +654,7 @@ fn telnet_cpu_fast_matches_accurate() {
         return;
     }
     let mut servers = Vec::new();
-    for port in [8000, 4000] {
+    for port in [19200, 19201] {
         match logisim_core::std::telnet::server(port, 1024) {
             Ok(s) => servers.push(s),
             Err(e) => {
@@ -662,8 +667,18 @@ fn telnet_cpu_fast_matches_accurate() {
         .ok()
         .and_then(|v| v.parse().ok())
         .unwrap_or(if cfg!(debug_assertions) { 2000 } else { 60000 });
-    let every = 50;
-    let mut project = file::read_file(&p).unwrap();
+    let every = std::env::var("EVERY")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(50);
+    let text = std::fs::read_to_string(&p)
+        .unwrap()
+        .replace(
+            "name=\"Telnet\"/>",
+            "name=\"Telnet\">\n<a name=\"port\" val=\"19200\"/>\n</comp>",
+        )
+        .replace("\"port\" val=\"4000\"", "\"port\" val=\"19201\"");
+    let mut project = file::read(&text).unwrap();
     for c in project
         .circuits
         .iter_mut()
@@ -679,13 +694,27 @@ fn telnet_cpu_fast_matches_accurate() {
     let mut a = Simulation::new();
     a.set_options(project.options);
     a.propagate_lib(root, &lib);
+    // `TELNET_IMG`: a headerless byte-per-line program for the 24-bit RAM
+    if let Ok(img) = std::env::var("TELNET_IMG") {
+        let mut raw = b"v2.0 raw\n".to_vec();
+        raw.extend(std::fs::read(img).unwrap());
+        for k in &root.components {
+            if let Kind::Ram(m) = &k.kind {
+                if m.addr_bits.width() == 24 {
+                    let d = logisim_core::std::hexfile::decode(&raw, 24, 8, None).unwrap();
+                    assert!(a.load_mem_image(root, k.id, &d.mem));
+                }
+            }
+        }
+        a.propagate_lib(root, &lib);
+    }
     let mut b = a.snapshot();
     let mut f = FastSim::new(root, &lib, &b).unwrap();
     assert!(f.telnet_pending());
     let mut sa = telnet_save(&servers);
     let mut sf = sa.clone();
     let inputs: &[(usize, &[u8])] = &[
-        (1000, b"hello\r\n"),
+        (1000, b"help\r\n"),
         (steps / 4, b"abc"),
         (steps / 4 + 1, b"def\r\n"),
         (steps / 2, b"The quick brown fox\r\n"),
@@ -714,7 +743,12 @@ fn telnet_cpu_fast_matches_accurate() {
                     .iter()
                     .zip(&vb)
                     .filter(|(x, y)| x != y)
-                    .take(6)
+                    .take(
+                        std::env::var("DIFFS")
+                            .ok()
+                            .and_then(|v| v.parse().ok())
+                            .unwrap_or(6),
+                    )
                     .map(|(x, y)| format!("accurate {x} | fast {y}"))
                     .collect();
                 panic!("half tick {}: {}", step + 1, diff.join("; "));

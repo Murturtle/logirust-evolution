@@ -2104,6 +2104,17 @@ impl Simulation {
                     );
                 }
             }
+            Kind::Fp(k, a) => {
+                let ports = c.comp_ports(comp);
+                let outs = {
+                    let me: &Simulation = self;
+                    let rd = |i: usize| me.value_at(ports[i].loc);
+                    crate::std::fparith::propagate(*k, a, &rd)
+                };
+                for (i, v, d) in outs {
+                    self.set_port(c, comp, i, v, d);
+                }
+            }
             Kind::Arith(k, a) => {
                 let ports = c.comp_ports(comp);
                 let outs = {

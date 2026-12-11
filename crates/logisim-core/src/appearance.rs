@@ -752,14 +752,7 @@ pub fn shape_contains(s: &Shape, q: Location) -> bool {
                         (at(p0.0, ctrl.0, p2.0), at(p0.1, ctrl.1, p2.1))
                     })
                     .unzip();
-                poly_contains(
-                    &xs,
-                    &ys,
-                    false,
-                    assume_filled(sv.paint),
-                    sv.stroke_width,
-                    q,
-                )
+                poly_contains(&xs, &ys, false, assume_filled(sv.paint), sv.stroke_width, q)
             }
             SvgKind::Poly { xs, ys, closed } => {
                 let xs: Vec<f64> = xs.iter().map(|v| f64::from(*v)).collect();

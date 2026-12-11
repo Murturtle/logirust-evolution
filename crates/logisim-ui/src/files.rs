@@ -231,7 +231,11 @@ pub fn install(win: &gtk::ApplicationWindow, editor: &Shared) {
             let error = if ed.borrow().others.is_empty() {
                 Some(state::S_GUI.get("circuitRemoveLastError"))
             } else if ed.borrow().circuit_is_used() {
-                Some(state::S_GUI.get("circuitRemoveUsedError").replace("%s", &name))
+                Some(
+                    state::S_GUI
+                        .get("circuitRemoveUsedError")
+                        .replace("%s", &name),
+                )
             } else {
                 None
             };
@@ -248,7 +252,11 @@ pub fn install(win: &gtk::ApplicationWindow, editor: &Shared) {
             gtk::AlertDialog::builder()
                 .modal(true)
                 .message(state::S_GUI.get("circuitRemoveConfirmTitle"))
-                .detail(state::S_GUI.get("circuitRemoveConfirm").replace("%s", &name))
+                .detail(
+                    state::S_GUI
+                        .get("circuitRemoveConfirm")
+                        .replace("%s", &name),
+                )
                 .buttons(["No", "Yes"])
                 .cancel_button(0)
                 .default_button(0)

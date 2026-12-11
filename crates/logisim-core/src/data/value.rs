@@ -210,11 +210,23 @@ impl Value {
     }
 
     pub fn create_known_f32(value: f32) -> Value {
-        Value::create(32, 0, 0, i64::from(value.to_bits() as i32))
+        // `floatToIntBits`: every NaN is the canonical one
+        let bits = if value.is_nan() {
+            0x7fc0_0000
+        } else {
+            value.to_bits()
+        };
+        Value::create(32, 0, 0, i64::from(bits as i32))
     }
 
     pub fn create_known_f64(value: f64) -> Value {
-        Value::create(64, 0, 0, value.to_bits() as i64)
+        // `doubleToLongBits`
+        let bits = if value.is_nan() {
+            0x7ff8_0000_0000_0000
+        } else {
+            value.to_bits()
+        };
+        Value::create(64, 0, 0, bits as i64)
     }
 
     pub fn create_known_float_bits(bits: BitWidth, value: f64) -> Value {

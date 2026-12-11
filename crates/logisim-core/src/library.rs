@@ -107,6 +107,31 @@ pub static ARITHMETIC: LibraryInfo = LibraryInfo {
     ],
 };
 
+pub static FP_ARITHMETIC: LibraryInfo = LibraryInfo {
+    id: "FPArithmetic",
+    display_key: "fpArithmeticLibrary",
+    tools: &[
+        t("FPConstant", "fpConstantComponent"),
+        t("FPAdder", "fpAdderComponent"),
+        t("FPSubtractor", "fpSubtractorComponent"),
+        t("FPMultiplier", "fpMultiplierComponent"),
+        t("FPDivider", "fpDividerComponent"),
+        t("FPNegator", "fpNegatorComponent"),
+        t("FPExponentiator", "fpExponentiatorComponent"),
+        t("FPLogarithm", "fpLogarithmComponent"),
+        t("FPSquareRoot", "fpSquareRootComponent"),
+        t("FPAbsolute", "fpAbsoluteComponent"),
+        t("FPComparator", "fpComparatorComponent"),
+        t("FPMinMax", "fpMinMaxComponent"),
+        t("FPRound", "fpRoundComponent"),
+        t("FPTrigonometry", "fpTrigonometryComponent"),
+        t("FPClassificator", "fpClassificatorComponent"),
+        t("FPToFP", "fpToFpComponent"),
+        t("FPToInt", "fpToIntComponent"),
+        t("IntToFP", "intToFPComponent"),
+    ],
+};
+
 pub static IO: LibraryInfo = LibraryInfo {
     id: "I/O",
     display_key: "ioLibrary",
@@ -150,6 +175,7 @@ pub static DEFAULT_LIBRARIES: &[&LibraryInfo] = &[
     &GATES,
     &PLEXERS,
     &ARITHMETIC,
+    &FP_ARITHMETIC,
     &MEMORY,
     &IO,
     &IO_EXTRA,

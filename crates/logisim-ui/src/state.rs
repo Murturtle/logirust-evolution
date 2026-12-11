@@ -49,7 +49,10 @@ pub fn tool_for(name: &str) -> Option<Tool> {
             "Power",
             Kind::Power(logisim_core::std::wiring::SupplyAttributes::power()),
         ),
-        "NoConnect" => add("NoConnect", Kind::NoConnect(logisim_core::data::BitWidth::ONE)),
+        "NoConnect" => add(
+            "NoConnect",
+            Kind::NoConnect(logisim_core::data::BitWidth::ONE),
+        ),
         "Ground" => add(
             "Ground",
             Kind::Ground(logisim_core::std::wiring::SupplyAttributes::ground()),
@@ -115,6 +118,18 @@ pub fn tool_for(name: &str) -> Option<Tool> {
             "LedBar",
             Kind::DotMatrix(logisim_core::std::dotmatrix::DotMatrixAttributes::led_bar()),
         ),
+        _ if logisim_core::std::fparith::FpKind::ALL
+            .iter()
+            .any(|k| k.name() == name) =>
+        {
+            let k = logisim_core::std::fparith::FpKind::ALL
+                .into_iter()
+                .find(|k| k.name() == name)?;
+            add(
+                k.name(),
+                Kind::Fp(k, logisim_core::std::fparith::FpAttributes::new(k)),
+            )
+        }
         "Telnet" => add(
             "Telnet",
             Kind::Telnet(logisim_core::std::telnet::TelnetAttributes::default()),
@@ -308,7 +323,7 @@ pub struct EditorState {
     pub mem_poker: Option<crate::memory_ui::MemPoker>,
     /// `Simulator.isAutoTicking` and the measured tick rate (`TickCounter`).
     pub auto_ticking: bool,
-    /// Port extension: auto-tick with the zero-delay `FastSim` engine (see `ticker`).
+    /// Port extension: auto-tick with the precompiled `FastSim` engine (see `ticker`).
     pub fast_mode: bool,
     /// Why fast mode is not being used (shown on the canvas), if it was asked for.
     pub fast_note: Option<String>,
@@ -959,7 +974,11 @@ fn pin_handle_bit(s: &mut EditorState, id: u32, bit: i32, ch: Option<char>) -> b
         .map_or(Value::create_known(a.width, 0), |p| p.intended);
     if cur.width() != a.width.width() {
         // `Pin.getState`: extended to the new width with the default bit
-        let dflt = if a.pull == Some(true) { Value::TRUE } else { Value::FALSE };
+        let dflt = if a.pull == Some(true) {
+            Value::TRUE
+        } else {
+            Value::FALSE
+        };
         cur = cur.extend_width(a.width.width(), dflt);
     }
     let Some(new) = logisim_core::circuit::pin_handle_bit(&a, cur, bit, ch) else {

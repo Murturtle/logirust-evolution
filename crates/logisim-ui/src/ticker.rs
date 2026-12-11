@@ -68,7 +68,7 @@ fn run(
     let lib: Vec<&Circuit> = others.iter().chain(std::iter::once(&circuit)).collect();
     sim.set_options(options);
     sim.propagate_lib(&circuit, &lib); // settle before the first tick
-    // Fast mode (port extension): zero-delay engine; on `Err` the accurate engine carries on.
+                                       // Fast mode (port extension): precompiled engine; on `Err` the accurate engine carries on.
     let mut fast_sim = if fast {
         match logisim_core::fastsim::FastSim::new(&circuit, &lib, &sim) {
             Ok(f) => Some(f),
@@ -320,7 +320,19 @@ mod tests {
             let opts = p.options;
             let h = std::thread::spawn(move || {
                 let sim = Simulation::new();
-                Sendable(run(sh2, sim, c, others, opts, crate::logwin::new_shared(), false).0.snapshot())
+                Sendable(
+                    run(
+                        sh2,
+                        sim,
+                        c,
+                        others,
+                        opts,
+                        crate::logwin::new_shared(),
+                        false,
+                    )
+                    .0
+                    .snapshot(),
+                )
             });
             std::thread::sleep(Duration::from_secs(2)); // warm-up like the Java run
             let t0 = sh.ticks.load(Acquire);
@@ -365,7 +377,17 @@ mod tests {
         let sh2 = sh.clone();
         let (c2, o2) = (circuit.clone(), others.clone());
         let opts = p.options;
-        let h = std::thread::spawn(move || run(sh2, Simulation::new(), c2, o2, opts, crate::logwin::new_shared(), false));
+        let h = std::thread::spawn(move || {
+            run(
+                sh2,
+                Simulation::new(),
+                c2,
+                o2,
+                opts,
+                crate::logwin::new_shared(),
+                false,
+            )
+        });
         std::thread::sleep(Duration::from_millis(1500));
         sh.stop.store(true, Release);
         let Sendable(live) = h.join().unwrap();

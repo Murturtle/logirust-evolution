@@ -14,6 +14,7 @@ use crate::splitter::{Appear, SplitterAttributes};
 use crate::std::arith::{self, ArithAttributes, ArithKind};
 use crate::std::buffers::{BufferAttributes, CtlBufferAttributes};
 use crate::std::counter::{self, CounterAttributes};
+use crate::std::fparith::{FpAttributes, FpKind};
 use crate::std::gates::{GateAttributes, GateKind, NotAttributes, OutputBehavior, XorBehavior};
 use crate::std::io::{self, ButtonAttributes, DipAttributes, LedAttributes, SegmentAttributes};
 use crate::std::memory::{FfKind, FlipFlopAttributes, Trigger};
@@ -659,6 +660,27 @@ fn read_in(
                                 }
                             }
                             Some(Kind::Arith(k, m))
+                        }
+                        (crate::std::fparith::LIB, other)
+                            if FpKind::ALL.iter().any(|k| k.name() == other) =>
+                        {
+                            let k = FpKind::ALL.into_iter().find(|k| k.name() == other).unwrap();
+                            let mut comp = Kind::Fp(k, FpAttributes::new(k));
+                            for name in [
+                                "width",
+                                "fpwidth",
+                                "fpwidthin",
+                                "fpwidthout",
+                                "value",
+                                "multiplyMode",
+                                "mode",
+                                "type",
+                            ] {
+                                if let (Some(v), Kind::Fp(_, m)) = (a.get(name), &mut comp) {
+                                    crate::circuit::set_fp_attr(k, m, name, v)?;
+                                }
+                            }
+                            Some(comp)
                         }
                         ("#Arithmetic", "BitAdder") => {
                             let mut m = arith::BitAdderAttributes::default();
@@ -1899,6 +1921,11 @@ pub fn write(project: &Project) -> String {
             {
                 extra_libs.push("#Base".to_string());
             }
+            if matches!(comp.kind, Kind::Fp(..))
+                && !extra_libs.iter().any(|d| d == crate::std::fparith::LIB)
+            {
+                extra_libs.push(crate::std::fparith::LIB.to_string());
+            }
             if matches!(comp.kind, Kind::Buzzer(_))
                 && !extra_libs
                     .iter()
@@ -2001,6 +2028,12 @@ pub fn write(project: &Project) -> String {
                         .get(crate::std::dotmatrix::EXTRA_LIB)
                         .map_or("", |s| s.as_str()),
                     "Buzzer",
+                ),
+                Kind::Fp(..) => (
+                    lib_numbers
+                        .get(crate::std::fparith::LIB)
+                        .map_or("", |s| s.as_str()),
+                    comp.name(),
                 ),
                 Kind::Arith(..) | Kind::BitAdder(_) | Kind::BitFinder(_) => ("5", comp.name()),
                 Kind::Counter(_) => ("2", "Counter"),
@@ -2686,6 +2719,34 @@ pub fn write(project: &Project) -> String {
                     }
                     if k.trigger != d.trigger {
                         a(&mut attrs, "      ", "trigger", k.trigger.name());
+                    }
+                }
+                Kind::Fp(k, m) => {
+                    let d = FpAttributes::new(*k);
+                    if k.has_int_width() && m.int_width != d.int_width {
+                        a(&mut attrs, "      ", "width", &m.int_width.to_string());
+                    }
+                    if m.fp_width != d.fp_width {
+                        a(&mut attrs, "      ", "fpwidth", &m.fp_width.to_string());
+                    }
+                    if m.width_in != d.width_in {
+                        a(&mut attrs, "      ", "fpwidthin", &m.width_in.to_string());
+                    }
+                    if m.width_out != d.width_out {
+                        a(&mut attrs, "      ", "fpwidthout", &m.width_out.to_string());
+                    }
+                    if let Some((name, _, choices)) = k.mode_attr() {
+                        if m.mode != d.mode {
+                            a(&mut attrs, "      ", name, choices[m.mode].0);
+                        }
+                    }
+                    if m.value.to_bits() != d.value.to_bits() {
+                        a(
+                            &mut attrs,
+                            "      ",
+                            "value",
+                            &crate::java::double_to_string(m.value),
+                        );
                     }
                 }
                 Kind::Arith(k, m) => {
