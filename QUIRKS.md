@@ -286,3 +286,5 @@ Real-Time Clocks refresh every 10 ms of wall
 time like `Simulation::rtc_poll` (one timer for the whole hierarchy instead of one per state).
 Verified by `tests/fastsim_compare.rs` (every settled value after every half tick, RAM, TTY).
 
+- **Telnet echo loses its first byte**: with OUT wired back to IN, the first clock edge after data arrives sends the still-unknown IN (0xff) while deleting the first byte, so "hello" comes back as `ff 65 6c 6c 6f`. Verified against the Java engine over a real socket (`tools/golden/TelnetEcho.java`, `crates/logisim-core/tests/telnet_echo.rs`). Fast mode has no gate delay and echoes the byte correctly (`68 65 6c 6c 6f`), a documented difference.
+- **Click picks the oldest component**: where components overlap, the right-click menu and poke act on the first one added (file order), not the one drawn on top; a left click selects all of them. Subcircuits only count on the drawn shapes of their appearance (`CircuitAppearance.contains`).

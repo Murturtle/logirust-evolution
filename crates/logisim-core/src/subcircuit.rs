@@ -211,6 +211,25 @@ fn paint_svg(g: &mut dyn Graphics, sv: &crate::appearance::SvgShape) {
                 g.draw_line(*x0, *y0, *x1, *y1);
             }
         }
+        SvgKind::Curve { p0, ctrl, p2 } => {
+            let mut p = GeneralPath::new();
+            p.move_to(f64::from(p0.0), f64::from(p0.1));
+            p.quad_to(
+                f64::from(ctrl.0),
+                f64::from(ctrl.1),
+                f64::from(p2.0),
+                f64::from(p2.1),
+            );
+            if fill_on(sv) {
+                g.set_color(sv.fill_color);
+                g.fill_path(&p);
+            }
+            if stroke_on(sv) {
+                g.set_color(sv.stroke_color);
+                g.set_stroke_width(f64::from(sv.stroke_width));
+                g.draw_path(&p);
+            }
+        }
         SvgKind::Poly { xs, ys, closed } => {
             if *closed && fill_on(sv) {
                 g.set_color(sv.fill_color);
@@ -254,4 +273,24 @@ fn paint_svg(g: &mut dyn Graphics, sv: &crate::appearance::SvgShape) {
             g.draw_text(text, *x, base, h, V_BASELINE);
         }
     }
+}
+
+/// `SubcircuitFactory.contains` after the bounds test: the point must also be on a shape of the
+/// appearance (`CircuitAppearance.contains`), so clicks pass through its empty areas. `rel` is
+/// relative to the component's location.
+pub fn contains(a: &SubAttributes, rel: Location) -> bool {
+    let default_facing = a.info.default_facing.unwrap_or(Direction::East);
+    let q = if a.facing == default_facing {
+        rel
+    } else {
+        rel.rotate(a.facing, default_facing, 0, 0)
+    };
+    let q = match a.info.anchor {
+        Some(an) => Location::create(q.x() + an.x(), q.y() + an.y(), false),
+        None => q,
+    };
+    a.info
+        .shapes
+        .iter()
+        .any(|s| crate::appearance::shape_contains(s, q))
 }

@@ -131,6 +131,12 @@ pub enum SvgKind {
         w: i32,
         h: i32,
     },
+    /// `draw.shapes.Curve`: quadratic from `p0` to `p2` with control point `ctrl`.
+    Curve {
+        p0: (i32, i32),
+        ctrl: (i32, i32),
+        p2: (i32, i32),
+    },
     Poly {
         xs: Vec<i32>,
         ys: Vec<i32>,
@@ -665,4 +671,285 @@ impl CustomAppearance {
             shapes: self.shapes.clone(),
         }
     }
+}
+
+/// `CanvasObject.contains(loc, true)` ("assume filled") of the `draw.shapes` behind a [`Shape`].
+/// Stroked closed shapes count their whole interior; empty space between shapes does not.
+pub fn shape_contains(s: &Shape, q: Location) -> bool {
+    match s {
+        Shape::Rect {
+            x,
+            y,
+            w,
+            h,
+            stroke,
+            fill,
+            ..
+        } => {
+            let paint = if *fill {
+                PaintType::Fill
+            } else {
+                PaintType::StrokeFill
+            };
+            area_contains(Area::Rect, paint, *stroke, [*x, *y, *w, *h], q)
+        }
+        Shape::Notch { e0, e1, ct } => {
+            // `Curve(e0, e1, ct)`: the quadratic that passes through `ct`
+            let cx = f64::from(2 * ct.x()) - f64::from(e0.x() + e1.x()) / 2.0;
+            let cy = f64::from(2 * ct.y()) - f64::from(e0.y() + e1.y()) / 2.0;
+            let mut xs = Vec::new();
+            let mut ys = Vec::new();
+            for i in 0..=16 {
+                let t = f64::from(i) / 16.0;
+                let u = 1.0 - t;
+                xs.push(u * u * f64::from(e0.x()) + 2.0 * u * t * cx + t * t * f64::from(e1.x()));
+                ys.push(u * u * f64::from(e0.y()) + 2.0 * u * t * cy + t * t * f64::from(e1.y()));
+            }
+            poly_contains(&xs, &ys, false, PaintType::StrokeFill, 2, q)
+        }
+        Shape::Text {
+            x, y, text, halign, ..
+        } => text_contains((*x, *y), text, 12, *halign, SvgVAlign::Baseline, q),
+        Shape::ClockMark { x, y } => poly_contains(
+            &[f64::from(x + 1), f64::from(x + 8), f64::from(x + 1)],
+            &[f64::from(y - 4), f64::from(*y), f64::from(y + 4)],
+            false,
+            PaintType::StrokeFill,
+            2,
+            q,
+        ),
+        Shape::Svg(sv) => match &sv.kind {
+            SvgKind::Rect { x, y, w, h, rx } => area_contains(
+                rx.map_or(Area::Rect, Area::Round),
+                assume_filled(sv.paint),
+                sv.stroke_width,
+                [*x, *y, *w, *h],
+                q,
+            ),
+            SvgKind::Oval { x, y, w, h } => area_contains(
+                Area::Oval,
+                assume_filled(sv.paint),
+                sv.stroke_width,
+                [*x, *y, *w, *h],
+                q,
+            ),
+            SvgKind::Line { x0, y0, x1, y1 } => {
+                let thresh = 2.max(sv.stroke_width / 2);
+                segment_dist_sq(
+                    (f64::from(*x0), f64::from(*y0)),
+                    (f64::from(*x1), f64::from(*y1)),
+                    q,
+                ) < f64::from(thresh * thresh)
+            }
+            SvgKind::Curve { p0, ctrl, p2 } => {
+                let (xs, ys): (Vec<f64>, Vec<f64>) = (0..=64)
+                    .map(|i| {
+                        let t = f64::from(i) / 64.0;
+                        let (a, b, c) = ((1.0 - t) * (1.0 - t), 2.0 * t * (1.0 - t), t * t);
+                        let at = |u: i32, v: i32, w: i32| {
+                            a * f64::from(u) + b * f64::from(v) + c * f64::from(w)
+                        };
+                        (at(p0.0, ctrl.0, p2.0), at(p0.1, ctrl.1, p2.1))
+                    })
+                    .unzip();
+                poly_contains(
+                    &xs,
+                    &ys,
+                    false,
+                    assume_filled(sv.paint),
+                    sv.stroke_width,
+                    q,
+                )
+            }
+            SvgKind::Poly { xs, ys, closed } => {
+                let xs: Vec<f64> = xs.iter().map(|v| f64::from(*v)).collect();
+                let ys: Vec<f64> = ys.iter().map(|v| f64::from(*v)).collect();
+                poly_contains(
+                    &xs,
+                    &ys,
+                    *closed,
+                    assume_filled(sv.paint),
+                    sv.stroke_width,
+                    q,
+                )
+            }
+            SvgKind::Text {
+                x,
+                y,
+                text,
+                font,
+                halign,
+                valign,
+            } => text_contains((*x, *y), text, font.size, *halign, *valign, q),
+        },
+    }
+}
+
+fn assume_filled(p: PaintType) -> PaintType {
+    if p == PaintType::Stroke {
+        PaintType::StrokeFill
+    } else {
+        p
+    }
+}
+
+#[derive(Clone, Copy)]
+enum Area {
+    Rect,
+    Round(i32),
+    Oval,
+}
+
+/// `Rectangular.contains` with the per-shape area test.
+fn area_contains(area: Area, paint: PaintType, stroke: i32, b: [i32; 4], q: Location) -> bool {
+    let [mut x, mut y, mut w, mut h] = b;
+    if paint == PaintType::StrokeFill {
+        let tol = stroke / 2;
+        (x, y, w, h) = (x - tol, y - tol, w + stroke, h + stroke);
+    }
+    let (qx, qy) = (q.x(), q.y());
+    if !(qx >= x && qx < x + w && qy >= y && qy < y + h) {
+        return false;
+    }
+    let in_ellipse = |cx: f64, cy: f64, ew: f64, eh: f64| {
+        let dx = f64::from(qx) - cx;
+        let dy = f64::from(qy) - cy;
+        (dx * dx) / (ew * ew) + (dy * dy) / (eh * eh) <= 0.25
+    };
+    match area {
+        Area::Rect => true,
+        Area::Oval => in_ellipse(
+            f64::from(x) + 0.5 * f64::from(w),
+            f64::from(y) + 0.5 * f64::from(h),
+            f64::from(w),
+            f64::from(h),
+        ),
+        Area::Round(r) => {
+            let rx = if 2 * r > w { w / 2 } else { r };
+            let ry = if 2 * r > h { h / 2 } else { r };
+            let cx = if qx < x + rx {
+                x + rx
+            } else if qx < x + w - rx {
+                return true;
+            } else {
+                x + w - rx
+            };
+            let cy = if qy < y + ry {
+                y + ry
+            } else if qy < y + h - ry {
+                return true;
+            } else {
+                y + h - ry
+            };
+            in_ellipse(
+                f64::from(cx),
+                f64::from(cy),
+                f64::from(2 * rx),
+                f64::from(2 * ry),
+            )
+        }
+    }
+}
+
+fn segment_dist_sq(a: (f64, f64), b: (f64, f64), q: Location) -> f64 {
+    let (px, py) = (f64::from(q.x()), f64::from(q.y()));
+    let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+    let len = dx * dx + dy * dy;
+    let t = if len == 0.0 {
+        0.0
+    } else {
+        (((px - a.0) * dx + (py - a.1) * dy) / len).clamp(0.0, 1.0)
+    };
+    let (ex, ey) = (a.0 + t * dx - px, a.1 + t * dy - py);
+    ex * ex + ey * ey
+}
+
+/// `Poly.contains`: the outline, plus (unless stroke-only) the path's interior; an open path is
+/// closed implicitly and filled non-zero, as `GeneralPath` does.
+fn poly_contains(
+    xs: &[f64],
+    ys: &[f64],
+    closed: bool,
+    paint: PaintType,
+    stroke: i32,
+    q: Location,
+) -> bool {
+    let n = xs.len();
+    if n == 0 {
+        return false;
+    }
+    let near = |thresh_sq: f64| {
+        let segs = if closed { n } else { n - 1 };
+        (0..segs).any(|i| {
+            let j = (i + 1) % n;
+            segment_dist_sq((xs[i], ys[i]), (xs[j], ys[j]), q) < thresh_sq
+        })
+    };
+    if paint == PaintType::Stroke {
+        let t = 2.max(stroke / 2);
+        return near(f64::from(t * t));
+    }
+    let (px, py) = (f64::from(q.x()), f64::from(q.y()));
+    let mut winding = 0;
+    for i in 0..n {
+        let j = (i + 1) % n;
+        let side = (xs[j] - xs[i]) * (py - ys[i]) - (px - xs[i]) * (ys[j] - ys[i]);
+        if ys[i] <= py && ys[j] > py && side > 0.0 {
+            winding += 1;
+        } else if ys[i] > py && ys[j] <= py && side < 0.0 {
+            winding -= 1;
+        }
+    }
+    winding != 0 || (paint == PaintType::StrokeFill && near(f64::from((stroke * stroke) / 4)))
+}
+
+/// `EditableLabel.contains`.
+// NOTE: interim metrics (core has no fonts): 0.6em per character, ascent = size, descent = size/4.
+fn text_contains(
+    at: (i32, i32),
+    text: &str,
+    size: i32,
+    halign: i32,
+    valign: SvgVAlign,
+    q: Location,
+) -> bool {
+    let width = f64::from(size) * 0.6 * text.chars().count() as f64;
+    let (asc, desc) = (f64::from(size), f64::from(size / 4));
+    let x0 = f64::from(at.0)
+        - match halign {
+            -1 => 0.0,
+            1 => width,
+            _ => width / 2.0,
+        };
+    let base = f64::from(at.1)
+        + match valign {
+            SvgVAlign::Top => asc,
+            SvgVAlign::Middle => (asc - desc) / 2.0,
+            SvgVAlign::Baseline => 0.0,
+            SvgVAlign::Bottom => -desc,
+        };
+    let (qx, qy) = (f64::from(q.x()), f64::from(q.y()));
+    qx >= x0 && qx < x0 + width && qy >= base - asc && qy < base + desc
+}
+
+/// `CurveUtil.getBounds`
+pub fn curve_bounds(p0: (i32, i32), p1: (i32, i32), p2: (i32, i32)) -> Bounds {
+    let axis = |p0: i32, p1: i32, p2: i32| {
+        let (p0, p1, p2) = (f64::from(p0), f64::from(p1), f64::from(p2));
+        let mut min = p0.min(p1.min(p2));
+        let mut max = p0.max(p1.max(p2));
+        if min == p1 || max == p1 {
+            let u = -(p1 - p0) / (p0 - 2.0 * p1 + p2);
+            let u = (1.0 - u) * (1.0 - u) * p0 + 2.0 * u * (1.0 - u) * p1 + u * u * p2;
+            if min == p1 {
+                min = u;
+            } else {
+                max = u;
+            }
+        }
+        (min as i32, max.ceil() as i32)
+    };
+    let (x0, x1) = axis(p0.0, p1.0, p2.0);
+    let (y0, y1) = axis(p0.1, p1.1, p2.1);
+    Bounds::create(x0, y0, x1 - x0, y1 - y0)
 }

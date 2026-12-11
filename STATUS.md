@@ -189,7 +189,7 @@ Ask the user for the actual `.circ` to see which libraries it really loads.
   anchor/port positions the way `AppearanceSvgReader.getLocation` does (centre of the element's box). The game runs
   identically to Java for 600 steps (clock, tick count, matrix contents: `golden_pong`), the main circuit renders
   within 0.8% differing pixels of the original painter (`pong_game` conformance), subcircuits within 1-3% (text
-  anti-aliasing). Not ported: appearance `path` shapes (curves), `Text` shape bounds, `DotMatrixShape`.
+  anti-aliasing). Not ported: `Text` shape bounds, `DotMatrixShape`.
 
 - Moving with connections (`connector.rs`, port of `tools.move`: `MoveGesture`, `Connector`, `SearchNode`,
   `AvoidanceMap`, `ConnectionData`): dragging a selection with the Edit tool now shortens, extends or re-routes the
@@ -329,3 +329,11 @@ Simulate > Fast mode (approximate timing) runs auto-tick on `FastSim` (zero dela
 Poke tool on RAM/ROM (`MemPoker`, memory_ui.rs): click a cell to edit it with hex digits, space/Enter/Backspace/arrows move, Delete clears the cell, R clears the memory; a click outside the cells scrolls the view (address poker). Red box like Java. Test `poke_tool_edits_ram_cells`. Not yet compared with Java's window pixel by pixel. Still missing: the format dialog's Decoded/Original/Preview tabs, Dual Port RAM, memory startup unknown/random, chip select.
 
 Fast mode warning: when fast mode is ticked but the circuit has parts it cannot run (POR, and anything FastSim refuses), a two-line box on the canvas says so and names the part; the normal engine keeps running (ticker.rs fast_note, canvas.rs).
+
+## 2026-12-10
+- Clicking: subcircuits are hit only on the shapes of their appearance (`CircuitAppearance.contains`), and overlapping
+  components resolve to the first added, as in Java (it used to be the last, so a large appearance swallowed clicks).
+  A left click selects everything under the cursor. Checked point by point against Java (`tests/hit.rs`,
+  `tools/golden/GoldenHit.java`). Text shapes use estimated font metrics (interim).
+- Custom appearances now read and draw `path` curves (their bounds were missing before).
+- Telnet checked end to end over real sockets against Java (`tests/telnet_echo.rs`).

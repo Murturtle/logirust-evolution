@@ -36,3 +36,6 @@ Say that Windows is untested unless someone has run it.
 ## Reference speeds (plain release, i9-14900K, 8 December 2026)
 cpu 61 kHz, pong 97 kHz, 3 parts 1961, 50 counters 128, 801 parts 27, 4001 parts 3.6.
 A drop of more than 10% needs an explanation.
+
+## Telnet end to end
+`crates/logisim-core/tests/telnet_echo.rs` runs three wired echo circuits (`tests/telnet/`) over real sockets and compares the accurate engine byte for byte with Java (`tests/telnet/expected.txt`, from `tools/golden/TelnetEcho.java`). Fast mode is checked for sanity only.

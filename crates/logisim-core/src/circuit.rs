@@ -739,6 +739,9 @@ impl Component {
                 transistor::contains(a, rel, self.bounds().contains(loc))
             }
             Kind::Plexer(k, a) => plexers::contains(*k, a, rel),
+            Kind::Subcircuit(a) => {
+                self.bounds().contains(loc) && crate::subcircuit::contains(a, rel)
+            }
             _ => self.bounds().contains(loc),
         }
     }
@@ -1110,9 +1113,10 @@ impl Circuit {
         Ok(())
     }
 
-    /// Topmost component containing `loc`.
+    /// First component containing `loc`, as `getAllContaining(loc).iterator().next()` picks it.
+    /// QUIRK (kept): that is the earliest added one, not the one drawn on top.
     pub fn component_at(&self, loc: Location) -> Option<&Component> {
-        self.components.iter().rev().find(|c| c.contains(loc))
+        self.components.iter().find(|c| c.contains(loc))
     }
 
     pub fn wire_by_id(&self, id: u32) -> Option<&Wire> {

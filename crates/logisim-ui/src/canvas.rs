@@ -843,7 +843,20 @@ pub(crate) fn press(editor: &Shared, x: i32, y: i32) {
         }
         Tool::Edit => {
             let mut s = editor.borrow_mut();
-            let hit_comp = s.circuit.component_at(at).map(|c| c.id);
+            let clicked: Vec<Item> = s
+                .circuit
+                .components
+                .iter()
+                .filter(|c| c.contains(at))
+                .map(|c| Item::Comp(c.id))
+                .chain(
+                    s.circuit
+                        .wires
+                        .iter()
+                        .filter(|w| w.contains(at))
+                        .map(|w| Item::Wire(w.id)),
+                )
+                .collect();
             let near_point =
                 at.manhattan_distance_to(snapped) <= 6 && is_port_or_end(&s.circuit, snapped);
             if near_point {
@@ -858,19 +871,13 @@ pub(crate) fn press(editor: &Shared, x: i32, y: i32) {
                     shortening: None,
                 });
                 s.drag_now = Some((x, y));
-            } else if let Some(id) = hit_comp {
-                if !s.selection.contains(&Item::Comp(id)) {
+            } else if !clicked.is_empty() {
+                // `SelectTool.mousePressed`: everything under the cursor joins the selection
+                if !clicked.iter().any(|i| s.selection.contains(i)) {
                     s.selection.clear();
-                    s.selection.insert(Item::Comp(id));
                 }
-                s.drag = Some(Drag::Move {
-                    start: snapped,
-                    applied: (0, 0),
-                });
-            } else if let Some(w) = s.circuit.wire_at(at).map(|w| w.id) {
-                if !s.selection.contains(&Item::Wire(w)) {
-                    s.selection.clear();
-                    s.selection.insert(Item::Wire(w));
+                for item in clicked {
+                    s.selection.insert(item);
                 }
                 s.drag = Some(Drag::Move {
                     start: snapped,

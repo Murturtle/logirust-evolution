@@ -1784,6 +1784,31 @@ fn parse_appear(n: roxmltree::Node, xml: &str) -> CustomAppearance {
                     fill_color,
                 }));
             }
+            "path" => {
+                // `SvgReader.createPath`: only "M x y Q x y x y" is supported
+                let d = e.attribute("d").unwrap_or("");
+                let rel = d.contains('q');
+                let n: Vec<i32> = d
+                    .split(|c: char| !(c.is_ascii_digit() || c == '-'))
+                    .filter_map(|t| t.parse().ok())
+                    .collect();
+                if let [x0, y0, mut x1, mut y1, mut x2, mut y2] = n[..] {
+                    if rel {
+                        (x1, y1, x2, y2) = (x1 + x0, y1 + y0, x2 + x0, y2 + y0);
+                    }
+                    let (p0, ctrl, p2) = ((x0, y0), (x1, y1), (x2, y2));
+                    out.shape_bounds
+                        .push(crate::appearance::curve_bounds(p0, ctrl, p2));
+                    let (paint, stroke_width, stroke_color, fill_color) = svg_paint(e, true);
+                    out.shapes.push(Shape::Svg(SvgShape {
+                        kind: SvgKind::Curve { p0, ctrl, p2 },
+                        paint,
+                        stroke_width,
+                        stroke_color,
+                        fill_color,
+                    }));
+                }
+            }
             "polyline" | "polygon" => {
                 let pts: Vec<Location> = e
                     .attribute("points")

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="4.1.0" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#I/O" name="4"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="4" loc="(400,200)" name="Telnet">
+      <a name="port" val="18603"/>
+      <a name="telnetMode" val="true"/>
+    </comp>
+    <comp lib="0" loc="(300,220)" name="Clock"/>
+    <wire from="(300,220)" to="(370,220)"/>
+    <wire from="(410,210)" to="(430,210)"/>
+    <wire from="(430,210)" to="(430,150)"/>
+    <wire from="(430,150)" to="(350,150)"/>
+    <wire from="(350,150)" to="(350,210)"/>
+    <wire from="(350,210)" to="(370,210)"/>
+    <wire from="(410,220)" to="(450,220)"/>
+    <wire from="(450,220)" to="(450,230)"/>
+    <wire from="(450,230)" to="(450,300)"/>
+    <wire from="(450,300)" to="(330,300)"/>
+    <wire from="(330,300)" to="(330,230)"/>
+    <wire from="(330,230)" to="(370,230)"/>
+    <wire from="(450,230)" to="(410,230)"/>
+  </circuit>
+</project>
