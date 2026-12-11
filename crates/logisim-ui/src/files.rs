@@ -71,6 +71,7 @@ pub fn open_path(editor: &Shared, path: &Path) -> Result<Vec<String>, String> {
         s.redo.clear();
         s.reclaim_sim();
         s.sim = logisim_core::sim::Simulation::new();
+        s.states.clear();
         s.sim_reset();
         s.selection.clear();
         s.path = Some(path.to_path_buf());
@@ -334,6 +335,7 @@ pub fn install(win: &gtk::ApplicationWindow, editor: &Shared) {
                 s.view.clear();
                 s.reclaim_sim();
                 s.sim = logisim_core::sim::Simulation::new();
+                s.states.clear();
                 s.sim_reset();
                 s.selection.clear();
                 s.path = None;

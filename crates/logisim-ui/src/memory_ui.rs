@@ -303,6 +303,9 @@ struct HexView {
     header_w: f64,
     cell_w: f64,
     visible_h: f64,
+    /// Pixels scrolled down. Only the visible rows are drawn: a widget as tall as a large
+    /// memory (millions of pixels) cannot be rendered.
+    top: f64,
 }
 
 impl HexView {
@@ -365,11 +368,11 @@ impl HexView {
     }
 
     fn to_y(&self, addr: i64) -> f64 {
-        (addr / self.cols) as f64 * self.cell_h
+        (addr / self.cols) as f64 * self.cell_h - self.top
     }
 
     fn to_address(&self, x: f64, y: f64) -> i64 {
-        let base = (y / self.cell_h).floor() as i64 * self.cols;
+        let base = ((y + self.top) / self.cell_h).floor() as i64 * self.cols;
         let mut offs = ((x - self.base_x) / (self.cell_w + ((self.space_w + 2.0) / 4.0).floor()))
             .floor() as i64;
         offs = offs.clamp(0, self.cols - 1);
@@ -527,12 +530,11 @@ impl HexView {
         }
     }
 
-    fn scroll_to_cursor(&self, sw: &gtk::ScrolledWindow) {
+    fn scroll_to_cursor(&self, adj: &gtk::Adjustment) {
         if self.cursor < 0 {
             return;
         }
-        let y = self.to_y(self.cursor);
-        let adj = sw.vadjustment();
+        let y = (self.cursor / self.cols) as f64 * self.cell_h;
         if y < adj.value() {
             adj.set_value(y);
         } else if y + self.cell_h > adj.value() + adj.page_size() {
@@ -541,29 +543,23 @@ impl HexView {
     }
 }
 
-fn draw_view(v: &mut HexView, area: &gtk::DrawingArea, cr: &gtk::cairo::Context, w: i32, h: i32) {
+fn draw_view(v: &mut HexView, focus: bool, cr: &gtk::cairo::Context, w: i32, h: i32) {
     cr.set_source_rgb(1.0, 1.0, 1.0);
     let _ = cr.paint();
     v.measure(cr, f64::from(w));
-    // the content grows with the memory (`Measures.computeCellSize`)
-    let want_h = (v.rows() as f64 * v.cell_h) as i32;
-    if area.content_height() != want_h {
-        area.set_content_height(want_h);
-    }
-    let _ = h;
-    let (clip_y0, clip_y1) = cr
-        .clip_extents()
-        .map(|(_, y0, _, y1)| (y0, y1))
-        .unwrap_or((0.0, f64::from(h)));
-    let first_row = ((clip_y0 / v.cell_h).floor() as i64).max(0);
-    let last_row = ((clip_y1 / v.cell_h).ceil() as i64).min(v.rows() - 1);
+    let total = v.rows() as f64 * v.cell_h;
+    v.top = v.top.min(total - f64::from(h)).max(0.0);
+    let first_row = ((v.top / v.cell_h).floor() as i64).max(0);
+    let last_row = (((v.top + f64::from(h)) / v.cell_h).ceil() as i64).min(v.rows() - 1);
     // selection highlight (`Highlighter.paint`)
     if let Some((a, b)) = v.selection() {
         if a < b {
             cr.set_source_rgb(SELECT_COLOR.0, SELECT_COLOR.1, SELECT_COLOR.2);
             let line_start = v.base_x + v.space_w;
             let line_w = ((v.cols - 1) / 4) as f64 * v.space_w + v.cols as f64 * v.cell_w;
-            let (y0, y1) = (v.to_y(a), v.to_y(b));
+            // a selection can span far more than the window: keep the coordinates small
+            let near = |y: f64| y.clamp(-2.0 * v.cell_h, f64::from(h) + 2.0 * v.cell_h);
+            let (y0, y1) = (near(v.to_y(a)), near(v.to_y(b)));
             if (y0 - y1).abs() < 0.5 {
                 cr.rectangle(v.to_x(a), y0, v.to_x(b) - v.to_x(a) + v.cell_w, v.cell_h);
             } else {
@@ -582,7 +578,7 @@ fn draw_view(v: &mut HexView, area: &gtk::DrawingArea, cr: &gtk::cairo::Context,
     let (hc, cc) = (v.header_chars as usize, v.cell_chars as usize);
     for row in first_row..=last_row {
         let a = row * v.cols;
-        let y = row as f64 * v.cell_h + asc;
+        let y = row as f64 * v.cell_h - v.top + asc;
         let label = format!("{a:0hc$x}");
         let label = if label.len() > hc {
             label[label.len() - hc..].to_string()
@@ -622,7 +618,7 @@ fn draw_view(v: &mut HexView, area: &gtk::DrawingArea, cr: &gtk::cairo::Context,
         }
     }
     // the caret (`Caret.paintForeground`)
-    if v.cursor >= 0 && area.has_focus() {
+    if v.cursor >= 0 && focus && (first_row..=last_row).contains(&(v.cursor / v.cols)) {
         cr.set_line_width(2.0);
         cr.rectangle(
             v.to_x(v.cursor) + 1.0,
@@ -656,6 +652,7 @@ pub fn edit_contents(win: &gtk::ApplicationWindow, ed: &Shared, id: u32) {
         header_w: 0.0,
         cell_w: 0.0,
         visible_h: 400.0,
+        top: 0.0,
     }));
     let w = gtk::Window::new();
     w.set_title(Some("Hex Editor"));
@@ -665,27 +662,52 @@ pub fn edit_contents(win: &gtk::ApplicationWindow, ed: &Shared, id: u32) {
     area.set_focusable(true);
     area.set_hexpand(true);
     area.set_content_width(300);
-    area.set_content_height(400);
-    let sw = gtk::ScrolledWindow::new();
+    area.set_content_height(200);
+    area.set_vexpand(true);
+    let adj = gtk::Adjustment::new(0.0, 0.0, 200.0, 16.0, 200.0, 200.0);
+    let scrollbar = gtk::Scrollbar::new(gtk::Orientation::Vertical, Some(&adj));
+    let sw = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     sw.set_vexpand(true);
-    sw.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Always);
-    sw.set_child(Some(&area));
+    sw.append(&area);
+    sw.append(&scrollbar);
     {
-        let view = view.clone();
+        let (view, adj) = (view.clone(), adj.clone());
         area.set_draw_func(move |a, cr, w, h| {
-            draw_view(&mut view.borrow_mut(), a, cr, w, h);
+            let mut v = view.borrow_mut();
+            v.top = adj.value();
+            draw_view(&mut v, a.has_focus(), cr, w, h);
+            let total = v.rows() as f64 * v.cell_h;
+            let (top, step, page) = (v.top, v.cell_h, f64::from(h));
+            if adj.upper() != total || adj.page_size() != page {
+                let adj = adj.clone();
+                glib::idle_add_local_once(move || adj.configure(top, 0.0, total, step, page, page));
+            }
         });
     }
+    {
+        let area = area.clone();
+        adj.connect_value_changed(move |_| area.queue_draw());
+    }
+    let wheel = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);
+    {
+        let (view, adj) = (view.clone(), adj.clone());
+        wheel.connect_scroll(move |_, _, dy| {
+            let row = view.borrow().cell_h;
+            adj.set_value(adj.value() + dy * 3.0 * row);
+            glib::Propagation::Stop
+        });
+    }
+    area.add_controller(wheel);
     // keyboard (`Caret.Listener.keyPressed` / `keyTyped`)
     let keys = gtk::EventControllerKey::new();
     {
-        let (view, area, sw) = (view.clone(), area.clone(), sw.clone());
+        let (view, area, adj) = (view.clone(), area.clone(), adj.clone());
         keys.connect_key_pressed(move |_, key, _, mods| {
             use gtk::gdk::Key;
             let shift = mods.contains(gtk::gdk::ModifierType::SHIFT_MASK);
             let ctrl = mods.contains(gtk::gdk::ModifierType::CONTROL_MASK);
             let mut v = view.borrow_mut();
-            v.visible_h = f64::from(sw.height());
+            v.visible_h = f64::from(area.height());
             let handled = match key {
                 Key::Up
                 | Key::Down
@@ -765,7 +787,7 @@ pub fn edit_contents(win: &gtk::ApplicationWindow, ed: &Shared, id: u32) {
                 }
             };
             if handled {
-                v.scroll_to_cursor(&sw);
+                v.scroll_to_cursor(&adj);
                 area.queue_draw();
                 glib::Propagation::Stop
             } else {
@@ -844,12 +866,12 @@ pub fn edit_contents(win: &gtk::ApplicationWindow, ed: &Shared, id: u32) {
         save.connect_clicked(move |_| save_image(&win, &ed, id));
     }
     let do_go = {
-        let (view, area, entry, w, sw) = (
+        let (view, area, entry, w, adj) = (
             view.clone(),
             area.clone(),
             addr_entry.clone(),
             w.clone(),
-            sw.clone(),
+            adj.clone(),
         );
         Rc::new(move || {
             // `HexFrame.parseAddress`
@@ -864,7 +886,7 @@ pub fn edit_contents(win: &gtk::ApplicationWindow, ed: &Shared, id: u32) {
                 Ok(a) if (0..=last).contains(&a) => {
                     let mut v = view.borrow_mut();
                     v.set_dot(a, false);
-                    v.scroll_to_cursor(&sw);
+                    v.scroll_to_cursor(&adj);
                     area.grab_focus();
                     area.queue_draw();
                 }
@@ -896,15 +918,25 @@ pub fn edit_contents(win: &gtk::ApplicationWindow, ed: &Shared, id: u32) {
     {
         let (view, area, ed) = (view.clone(), area.clone(), ed.clone());
         let w2 = w.clone();
+        let circuit = ed.borrow().circuit.name.clone();
         glib::timeout_add_local(std::time::Duration::from_millis(250), move || {
             if !w2.is_visible() {
                 return glib::ControlFlow::Break;
             }
             if let Ok(s) = ed.try_borrow() {
+                if s.circuit.name != circuit {
+                    // its memory is no longer on screen; edits would go nowhere
+                    w2.close();
+                    return glib::ControlFlow::Break;
+                }
                 if let Some(Kind::Ram(_)) = s.circuit.component(id).map(|c| &c.kind) {
                     if let Some(m) = s.sim.ram_contents(id) {
                         let mut v = view.borrow_mut();
-                        if v.mem.last_offset() != m.last_offset() || !same(&v.mem, m) {
+                        let first = (v.top / v.cell_h) as i64 * v.cols;
+                        let shown = ((v.visible_h / v.cell_h) as i64 + 4) * v.cols * 2;
+                        if v.mem.last_offset() != m.last_offset()
+                            || !same(&v.mem, m, first, first + shown)
+                        {
                             v.mem = m.clone();
                             area.queue_draw();
                         }
@@ -918,9 +950,52 @@ pub fn edit_contents(win: &gtk::ApplicationWindow, ed: &Shared, id: u32) {
     area.grab_focus();
 }
 
-fn same(a: &MemContents, b: &MemContents) -> bool {
-    let n = a.last_offset().min(b.last_offset());
-    (0..=n).all(|i| a.get(i) == b.get(i))
+fn same(a: &MemContents, b: &MemContents, from: i64, to: i64) -> bool {
+    let n = a.last_offset().min(b.last_offset()).min(to);
+    (from..=n).all(|i| a.get(i) == b.get(i))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The end of a 24-bit memory (about 16 million pixels down) still draws its bytes.
+    #[test]
+    fn large_memory_shows_its_bytes() {
+        let mut mem = MemContents::create(24, 8);
+        let last = mem.last_offset();
+        for i in 0..64 {
+            mem.set(last - i, 0xa5);
+        }
+        let mut v = HexView {
+            ed: state::EditorState::new(),
+            id: 0,
+            mem,
+            cursor: last,
+            mark: last - 20,
+            header_chars: 4,
+            cell_chars: 2,
+            char_w: 8.0,
+            space_w: 6.0,
+            cell_h: 16.0,
+            cols: 16,
+            base_x: 0.0,
+            header_w: 0.0,
+            cell_w: 0.0,
+            visible_h: 400.0,
+            top: 1.0e9,
+        };
+        let surface =
+            gtk::cairo::ImageSurface::create(gtk::cairo::Format::ARgb32, 560, 400).unwrap();
+        let cr = gtk::cairo::Context::new(&surface).unwrap();
+        draw_view(&mut v, true, &cr, 560, 400);
+        assert!(v.top > 1.0e6, "scrolled to the end");
+        let y = v.to_y(last);
+        assert!((0.0..400.0).contains(&y), "last row is visible: {y}");
+        assert_eq!(v.to_address(v.to_x(last) + 2.0, y + 2.0), last);
+        let mut png = std::fs::File::create("/tmp/claude-1000/hex_end.png").unwrap();
+        surface.write_to_png(&mut png).unwrap();
+    }
 }
 
 // ---- Poke tool on RAM/ROM (`std.memory.MemPoker`) ----

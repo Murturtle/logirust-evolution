@@ -234,6 +234,13 @@ fn install_actions(app: &gtk::Application, win: &gtk::ApplicationWindow, editor:
     }
     win.add_action(&fast);
 
+    let assembly = gio::SimpleAction::new("assembly-viewer", None);
+    {
+        let (editor, win2) = (editor.clone(), win.clone());
+        assembly.connect_activate(move |_, _| crate::assembly_ui::show(&win2, &editor));
+    }
+    win.add_action(&assembly);
+
     // Auto-tick (Simulate > Auto-Tick Enabled) at the circuit's tick frequency
     // (`Simulator.SimThread`: one half cycle per 1/f seconds; when the machine cannot keep up
     // it ticks as fast as it can, like the Java thread falling behind).

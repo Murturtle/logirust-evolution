@@ -342,3 +342,7 @@ Fast mode warning: when fast mode is ticked but the circuit has parts it cannot 
   `TELNET_IMG=<program> cargo test --release -p logisim-core --test fastsim_compare telnet_cpu -- --ignored`).
 - Floating Point Arithmetic library (`#FPArithmetic`, 18 components, `std/fparith.rs`): values and delays match Java on
   10,904 vectors, pins and bounds and save/load too (`tests/fp.rs`, `tools/golden/GoldenFp.java`). No VHDL.
+- 2026-12-10: each circuit keeps its simulation state (RAM, registers) while another one is edited. The hex editor draws
+  only the visible rows, so large memories show their bytes; it closes when you switch circuits. Added Simulate >
+  Assembly viewer (`gui.menu.AssemblyWindow`: `.lss` listing, highlights the line at a labeled register's value);
+  "Set on top" is not ported.

@@ -1648,6 +1648,31 @@ mod popup_tests {
     }
 
     #[test]
+    fn ram_survives_switching_circuits() {
+        let ed = state::EditorState::new();
+        let ram = {
+            let mut s = ed.borrow_mut();
+            let a = logisim_core::std::ram::MemAttributes::new_ram();
+            s.circuit
+                .add_component(Location::create(100, 100, false), Kind::Ram(a))
+        };
+        state::notify(&ed);
+        crate::memory_ui::edit_contents_with(&ed, ram, |m| m.set(7, 0x42));
+        let read = |ed: &Shared| crate::memory_ui::read_contents(ed, ram).unwrap().get(7);
+        let main = ed.borrow().circuit.name.clone();
+        assert_eq!(read(&ed), 0x42);
+        assert!(ed.borrow_mut().add_circuit("other"));
+        state::notify(&ed);
+        assert!(ed.borrow_mut().switch_circuit(&main));
+        state::notify(&ed);
+        assert_eq!(read(&ed), 0x42);
+        assert!(ed.borrow_mut().switch_circuit("other"));
+        assert!(ed.borrow_mut().remove_circuit());
+        state::notify(&ed);
+        assert_eq!(read(&ed), 0x42);
+    }
+
+    #[test]
     fn poke_tool_edits_ram_cells() {
         use crate::memory_ui::{poke_key, MemKey};
         let ed = state::EditorState::new();

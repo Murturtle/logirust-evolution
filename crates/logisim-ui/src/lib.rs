@@ -1,6 +1,7 @@
 //! GTK4 widgets and panels. Port of com.cburch.logisim.gui.*.
 #![allow(deprecated)] // GtkTreeView & friends: the original explorer is a JTree; same shape.
 
+mod assembly_ui;
 mod attr_table;
 mod canvas;
 mod explorer;

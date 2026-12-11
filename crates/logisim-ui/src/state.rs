@@ -313,6 +313,9 @@ pub struct EditorState {
     /// The project's `<options>` (simulation limit, gate-undefined behaviour).
     pub options: logisim_core::sim::SimOptions,
     pub sim: Simulation,
+    /// `Project.stateMap`: the simulation state of every circuit that was edited before, so
+    /// RAM, registers and the rest are still there after switching circuits.
+    pub states: std::collections::HashMap<String, Simulation>,
     pub tool: Tool,
     pub selection: HashSet<Item>,
     pub mouse: Option<Location>,
@@ -362,6 +365,7 @@ impl EditorState {
             view: Vec::new(),
             options: Default::default(),
             sim: Simulation::new(),
+            states: Default::default(),
             tool: Tool::Edit,
             selection: HashSet::new(),
             mouse: None,
@@ -648,6 +652,18 @@ impl EditorState {
         self.others = cs;
     }
 
+    /// `Project.setCurrentCircuit`: puts away the state of the circuit `old` and takes up the one
+    /// of the circuit now edited.
+    fn swap_state(&mut self, old: String) {
+        self.reclaim_sim();
+        let new = self
+            .states
+            .remove(&self.circuit.name)
+            .unwrap_or_default();
+        let prev = std::mem::replace(&mut self.sim, new);
+        self.states.insert(old, prev);
+    }
+
     /// Edits the circuit called `name` (`Project.setCurrentCircuit`).
     pub fn switch_circuit(&mut self, name: &str) -> bool {
         if self.circuit.name == name {
@@ -658,6 +674,7 @@ impl EditorState {
         let Some(i) = all.iter().position(|c| c.name == name) else {
             return false;
         };
+        let old = self.circuit.name.clone();
         self.circuit = all.remove(i);
         self.others = all;
         self.cur_index = i;
@@ -665,8 +682,7 @@ impl EditorState {
         self.view.clear();
         self.undo.clear();
         self.redo.clear();
-        self.reclaim_sim();
-        self.sim = Simulation::new();
+        self.swap_state(old);
         self.clear_tick_counter();
         true
     }
@@ -731,7 +747,11 @@ impl EditorState {
         self.undo.clear();
         self.redo.clear();
         self.reclaim_sim();
-        self.sim = Simulation::new();
+        self.states.remove(&removed);
+        self.sim = self
+            .states
+            .remove(&self.circuit.name)
+            .unwrap_or_default();
         self.dirty = true;
         true
     }
@@ -748,6 +768,7 @@ impl EditorState {
         c.attrs.fixed_size = true;
         all.push(c);
         let i = all.len() - 1;
+        let old = self.circuit.name.clone();
         self.circuit = all.remove(i);
         self.others = all;
         self.cur_index = i;
@@ -755,8 +776,7 @@ impl EditorState {
         self.view.clear();
         self.undo.clear();
         self.redo.clear();
-        self.reclaim_sim();
-        self.sim = Simulation::new();
+        self.swap_state(old);
         self.dirty = true;
         true
     }

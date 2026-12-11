@@ -124,6 +124,7 @@ fn structure() -> Vec<(&'static str, Vec<E>)> {
                 Item("simulateTickItem", "tick-enable", Some("<Primary>k")),
                 Sub("simulateTickFreqMenu", vec![FreqItems]),
                 Extra("Fast mode", "fast-mode"),
+                Extra("Assembly viewer", "assembly-viewer"),
                 Sep,
                 Item("ramEditMenuItem", "edit-contents", None),
                 Item("ramClearMenuItem", "clear-contents", None),
