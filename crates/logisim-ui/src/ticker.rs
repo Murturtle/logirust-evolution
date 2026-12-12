@@ -50,12 +50,14 @@ fn fingerprint(s: &EditorState) -> u64 {
         o.name.hash(&mut h);
     }
     s.fast_mode.hash(&mut h);
+    s.native_mode.hash(&mut h);
     s.cur_index.hash(&mut h);
     s.undo.len().hash(&mut h);
     s.redo.len().hash(&mut h);
     h.finish()
 }
 
+#[allow(clippy::too_many_arguments)]
 fn run(
     sh: Arc<Shared_>,
     mut sim: Simulation,
@@ -64,14 +66,40 @@ fn run(
     options: logisim_core::sim::SimOptions,
     log: crate::logwin::LogShared,
     fast: bool,
+    native: bool,
 ) -> Sendable<Simulation> {
     let lib: Vec<&Circuit> = others.iter().chain(std::iter::once(&circuit)).collect();
     sim.set_options(options);
     sim.propagate_lib(&circuit, &lib); // settle before the first tick
                                        // Fast mode (port extension): precompiled engine; on `Err` the accurate engine carries on.
-    let mut fast_sim = if fast {
+    let mut fast_sim = if fast || native {
         match logisim_core::fastsim::FastSim::new(&circuit, &lib, &sim) {
-            Ok(f) => Some(f),
+            Ok(mut f) => {
+                // Native compiled mode: compiled here, on the simulation thread (once per process)
+                if native {
+                    match f.enable_native() {
+                        Ok(()) => {
+                            if let Some((ops, bytes, ms)) = f.native_info() {
+                                if ms > 0.0 {
+                                    eprintln!(
+                                        "Native mode: {ops} components compiled ({} kB of C) \
+                                         in {ms:.0} ms",
+                                        bytes / 1024
+                                    );
+                                }
+                            }
+                        }
+                        Err(e) => {
+                            eprintln!("Native mode not used: {}", e.0);
+                            *sh.fast_note.lock().unwrap() = Some(format!(
+                                "Native mode is NOT active: running fast mode\n{}",
+                                e.0
+                            ));
+                        }
+                    }
+                }
+                Some(f)
+            }
             Err(e) => {
                 eprintln!("Fast mode not used: {}", e.0);
                 *sh.fast_note.lock().unwrap() = Some(e.0);
@@ -182,7 +210,7 @@ impl EditorState {
 /// feeds the tick counter. Returns true when the view changed.
 pub fn frame(state: &Shared) -> bool {
     let mut s = state.borrow_mut();
-    if (!s.auto_ticking || !s.fast_mode) && s.fast_note.is_some() {
+    if (!s.auto_ticking || !(s.fast_mode || s.native_mode)) && s.fast_note.is_some() {
         s.fast_note = None;
     }
     if !s.auto_ticking {
@@ -229,13 +257,14 @@ pub fn frame(state: &Shared) -> bool {
         let options = s.options;
         let log = s.log.clone();
         let fast = s.fast_mode;
+        let native = s.native_mode;
         let sh2 = sh.clone();
         let handle = std::thread::Builder::new()
             .name("logisim-sim".into())
             .spawn(move || {
                 let p = payload;
                 let (sim, circuit, others) = p.0;
-                run(sh2, sim, circuit, others, options, log, fast)
+                run(sh2, sim, circuit, others, options, log, fast, native)
             })
             .expect("spawn simulation thread");
         s.worker = Some(Worker {
@@ -247,7 +276,7 @@ pub fn frame(state: &Shared) -> bool {
         return false;
     }
     let mut changed = false;
-    let note = if s.fast_mode {
+    let note = if s.fast_mode || s.native_mode {
         s.worker
             .as_ref()
             .and_then(|w| w.shared.fast_note.lock().unwrap().clone())
@@ -329,6 +358,7 @@ mod tests {
                         opts,
                         crate::logwin::new_shared(),
                         false,
+                        false,
                     )
                     .0
                     .snapshot(),
@@ -385,6 +415,7 @@ mod tests {
                 o2,
                 opts,
                 crate::logwin::new_shared(),
+                false,
                 false,
             )
         });

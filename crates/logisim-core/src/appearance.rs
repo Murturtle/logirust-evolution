@@ -561,6 +561,9 @@ pub struct SubInfo {
     pub bounds: Option<Bounds>,
     pub ports: Vec<(Location, PortType, BitWidth)>,
     pub pins: Vec<u32>,
+    /// `Port.getToolTip()` per port: the pin's label when it is not empty
+    /// (`SubcircuitFactory.computePorts`).
+    pub tips: Vec<Option<String>>,
     pub default_facing: Option<Direction>,
     /// Shapes (pre-anchor coordinates) and the anchor, for painting.
     pub shapes: Vec<Shape>,
@@ -603,6 +606,7 @@ pub fn sub_info(c: &Circuit, facing: Direction) -> SubInfo {
         bounds: Some(rel),
         ports: Vec::new(),
         pins: Vec::new(),
+        tips: Vec::new(),
         default_facing: Some(default_facing),
         shapes: layout.shapes.clone(),
         anchor: Some(anchor),
@@ -619,6 +623,8 @@ pub fn sub_info(c: &Circuit, facing: Direction) -> SubInfo {
                 p.width,
             ));
             out.pins.push(id);
+            out.tips
+                .push((!p.label.is_empty()).then(|| p.label.clone()));
         }
     }
     out

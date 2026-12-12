@@ -25,7 +25,7 @@ fn alert(parent: &impl IsA<gtk::Window>, title: &str, detail: &str) {
 pub fn selected_memory(ed: &Shared) -> Option<u32> {
     let s = ed.borrow();
     let mems: Vec<u32> = s
-        .circuit
+        .vc()
         .components
         .iter()
         .filter(|c| matches!(c.kind, Kind::Ram(_) | Kind::Rom(_)))
@@ -40,7 +40,7 @@ pub fn selected_memory(ed: &Shared) -> Option<u32> {
 
 /// (is ROM, address bits, data bits) of memory `id`.
 fn dims(s: &EditorState, id: u32) -> Option<(bool, i32, i32)> {
-    match s.circuit.component(id).map(|c| &c.kind) {
+    match s.vc().component(id).map(|c| &c.kind) {
         Some(Kind::Ram(a)) => Some((false, a.addr_bits.width(), a.data_bits.width())),
         Some(Kind::Rom(a)) => Some((true, a.addr_bits.width(), a.data_bits.width())),
         _ => None,
@@ -50,11 +50,11 @@ fn dims(s: &EditorState, id: u32) -> Option<(bool, i32, i32)> {
 /// The current contents (`Mem.getContents`).
 pub fn read_contents(ed: &Shared, id: u32) -> Option<MemContents> {
     let mut s = ed.borrow_mut();
-    match s.circuit.component(id).map(|c| &c.kind) {
+    match s.vc().component(id).map(|c| &c.kind) {
         Some(Kind::Rom(a)) => Some(a.contents.clone()),
         Some(Kind::Ram(_)) => {
             s.sim_propagate();
-            let EditorState { circuit, sim, .. } = &mut *s;
+            let (circuit, sim) = s.view_parts();
             sim.ram_contents_or_new(circuit, id)
         }
         _ => None,
@@ -65,17 +65,24 @@ pub fn read_contents(ed: &Shared, id: u32) -> Option<MemContents> {
 pub fn edit_contents_with(ed: &Shared, id: u32, f: impl FnOnce(&mut MemContents)) {
     {
         let mut s = ed.borrow_mut();
-        let is_rom = matches!(s.circuit.component(id).map(|c| &c.kind), Some(Kind::Rom(_)));
+        let is_rom = matches!(s.vc().component(id).map(|c| &c.kind), Some(Kind::Rom(_)));
         if is_rom {
             s.dirty = true;
-            if let Some(c) = s.circuit.components.iter_mut().find(|c| c.id == id) {
+            let name = s.vc().name.clone();
+            let EditorState {
+                circuit, others, ..
+            } = &mut *s;
+            let target = std::iter::once(circuit)
+                .chain(others.iter_mut())
+                .find(|c| c.name == name);
+            if let Some(c) = target.and_then(|t| t.components.iter_mut().find(|c| c.id == id)) {
                 if let Kind::Rom(a) = &mut c.kind {
                     f(&mut a.contents);
                 }
             }
         } else {
             s.sim_propagate();
-            let EditorState { circuit, sim, .. } = &mut *s;
+            let (circuit, sim) = s.view_parts();
             sim.edit_ram(circuit, id, f);
         }
     }
@@ -918,19 +925,22 @@ pub fn edit_contents(win: &gtk::ApplicationWindow, ed: &Shared, id: u32) {
     {
         let (view, area, ed) = (view.clone(), area.clone(), ed.clone());
         let w2 = w.clone();
-        let circuit = ed.borrow().circuit.name.clone();
+        let shown_in = {
+            let s = ed.borrow();
+            (s.circuit.name.clone(), s.view.clone())
+        };
         glib::timeout_add_local(std::time::Duration::from_millis(250), move || {
             if !w2.is_visible() {
                 return glib::ControlFlow::Break;
             }
             if let Ok(s) = ed.try_borrow() {
-                if s.circuit.name != circuit {
+                if (&s.circuit.name, &s.view) != (&shown_in.0, &shown_in.1) {
                     // its memory is no longer on screen; edits would go nowhere
                     w2.close();
                     return glib::ControlFlow::Break;
                 }
-                if let Some(Kind::Ram(_)) = s.circuit.component(id).map(|c| &c.kind) {
-                    if let Some(m) = s.sim.ram_contents(id) {
+                if let Some(Kind::Ram(_)) = s.vc().component(id).map(|c| &c.kind) {
+                    if let Some(m) = s.vsim().ram_contents(id) {
                         let mut v = view.borrow_mut();
                         let first = (v.top / v.cell_h) as i64 * v.cols;
                         let shown = ((v.visible_h / v.cell_h) as i64 + 4) * v.cols * 2;
@@ -1032,13 +1042,13 @@ fn log_len(s: &EditorState, id: u32) -> Option<i32> {
 /// `MemPoker.init`: a click of the Poke tool on a RAM/ROM at `at`.
 pub fn poke_init(s: &mut EditorState, id: u32, at: logisim_core::data::Location) {
     s.sim_propagate();
-    let Some(bds) = s.circuit.component(id).map(|c| c.bounds()) else {
+    let Some(bds) = s.vc().component(id).map(|c| c.bounds()) else {
         return;
     };
     let Some(len) = log_len(s, id) else {
         return;
     };
-    let Some(st) = s.sim.mem_state_mut(id) else {
+    let Some(st) = s.view_parts().1.mem_state_mut(id) else {
         return;
     };
     let addr = st.address_at(at.x() - bds.x(), at.y() - bds.y(), len);
@@ -1055,16 +1065,16 @@ pub fn poke_init(s: &mut EditorState, id: u32, at: logisim_core::data::Location)
 }
 
 fn contents_get(s: &EditorState, id: u32, addr: i64) -> i64 {
-    match s.circuit.component(id).map(|c| &c.kind) {
+    match s.vc().component(id).map(|c| &c.kind) {
         Some(Kind::Rom(a)) => a.contents.get(addr),
-        _ => s.sim.ram_contents(id).map_or(0, |m| m.get(addr)),
+        _ => s.vsim().ram_contents(id).map_or(0, |m| m.get(addr)),
     }
 }
 
 /// `DataPoker.stopEditing`: the poked memory forgets its cursor.
 pub fn poke_stop(s: &mut EditorState) {
     if let Some(p) = s.mem_poker.take() {
-        if let Some(st) = s.sim.mem_state_mut(p.id) {
+        if let Some(st) = s.view_parts().1.mem_state_mut(p.id) {
             st.set_cursor(-1, 64);
         }
     }
@@ -1073,8 +1083,8 @@ pub fn poke_stop(s: &mut EditorState) {
 /// The red box `MemPoker.paint` draws (absolute coordinates).
 pub fn poker_box(s: &EditorState) -> Option<logisim_core::data::Bounds> {
     let p = s.mem_poker?;
-    let bds = s.circuit.component(p.id)?.bounds();
-    let st = s.sim.mem_state(p.id)?;
+    let bds = s.vc().component(p.id)?.bounds();
+    let st = s.vsim().mem_state(p.id)?;
     let b = match p.data {
         None => st.addr_bounds(bds),
         Some(_) => st.data_bounds(st.cursor(), bds, log_len(s, p.id)?),
@@ -1093,7 +1103,7 @@ pub fn poke_key(ed: &Shared, key: MemKey) -> bool {
         let Some(len) = log_len(&s, p.id) else {
             return false;
         };
-        let Some(st) = s.sim.mem_state(p.id) else {
+        let Some(st) = s.vsim().mem_state(p.id) else {
             return false;
         };
         (
@@ -1110,7 +1120,7 @@ pub fn poke_key(ed: &Shared, key: MemKey) -> bool {
     let last_address = (1i64 << len) - 1;
     let set_scroll = |to: i64| {
         let mut s = ed.borrow_mut();
-        if let Some(st) = s.sim.mem_state_mut(p.id) {
+        if let Some(st) = s.view_parts().1.mem_state_mut(p.id) {
             st.set_scroll(to);
         }
     };
@@ -1151,7 +1161,7 @@ pub fn poke_key(ed: &Shared, key: MemKey) -> bool {
                 if ((to as u64) >> (len as u32 & 63)) != 0 {
                     return;
                 }
-                if let Some(st) = s.sim.mem_state_mut(p.id) {
+                if let Some(st) = s.view_parts().1.mem_state_mut(p.id) {
                     st.set_cursor(to, len);
                     st.show_address(to);
                 }

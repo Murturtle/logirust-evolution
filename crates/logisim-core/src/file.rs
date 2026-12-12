@@ -826,7 +826,7 @@ fn read_in(
                                 k.facing = Direction::parse(v).map_err(|e| e.to_string())?;
                             }
                             if let Some(v) = a.get("select") {
-                                k.select = BitWidth::parse_attribute(v, 1, 5)
+                                k.select = BitWidth::parse_attribute(v, 1, 8)
                                     .map_err(|e| e.to_string())?;
                             }
                             if let Some(v) = a.get("disabled") {
@@ -977,6 +977,67 @@ fn read_in(
                                 k.background = c;
                             }
                             Some(Kind::Tty(k))
+                        }
+                        ("#I/O", "RGB Video" | "Buffered RGB Video") => {
+                            // `XmlReader.initAttributeSet` walks `VideoAttributes.getAttributes()`
+                            // in order; a missing attribute is set to its default (the factory's
+                            // `isAllDefaultValues` is false). Invalid values are skipped (Java
+                            // reports them and drops the component).
+                            use crate::std::video::{self, ColorModel, VideoAttributes};
+                            let mut m = VideoAttributes::new(name == video::BUFFERED_NAME);
+                            let d = VideoAttributes::default();
+                            match a.get("cursor").copied() {
+                                Some(video::BLINK_YES) => m.blink = true,
+                                Some(video::BLINK_NO) => m.blink = false,
+                                Some(_) => {}
+                                None => m.blink = d.blink,
+                            }
+                            match a.get("reset").copied() {
+                                Some(video::RESET_ASYNC) => m.reset_sync = false,
+                                Some(video::RESET_SYNC) => m.reset_sync = true,
+                                Some(_) => {}
+                                None => m.reset_sync = d.reset_sync,
+                            }
+                            match a.get("color") {
+                                Some(v) => {
+                                    if let Some(c) = ColorModel::parse(v) {
+                                        m.color = c;
+                                    }
+                                }
+                                None => m.color = d.color,
+                            }
+                            match a.get("resolution") {
+                                Some(v) => {
+                                    if let Some(i) = video::resolution_parse(v) {
+                                        m.set_resolution(i);
+                                    }
+                                }
+                                None => m.set_resolution(d.resolution),
+                            }
+                            let int = |n: &str, lo: i64, hi: i64| -> Option<Option<i32>> {
+                                a.get(n).map(|v| {
+                                    crate::java::parse_long(v)
+                                        .ok()
+                                        .filter(|v| (lo..=hi).contains(v))
+                                        .map(|v| v as i32)
+                                })
+                            };
+                            match int("width", 2, 4096) {
+                                Some(Some(v)) => m.set_width(v),
+                                Some(None) => {}
+                                None => m.set_width(d.width),
+                            }
+                            match int("height", 2, 4096) {
+                                Some(Some(v)) => m.set_height(v),
+                                Some(None) => {}
+                                None => m.set_height(d.height),
+                            }
+                            match int("scale", 1, 8) {
+                                Some(Some(v)) => m.scale = v,
+                                Some(None) => {}
+                                None => m.scale = d.scale,
+                            }
+                            Some(Kind::Video(m))
                         }
                         ("#I/O", "Keyboard") => {
                             let mut k = crate::std::tty::KeyboardAttributes::default();
@@ -2019,6 +2080,7 @@ pub fn write(project: &Project) -> String {
                 | Kind::HexDigit(_)
                 | Kind::Tty(_)
                 | Kind::Keyboard(_)
+                | Kind::Video(_)
                 | Kind::DotMatrix(_)
                 | Kind::Joystick(_) => ("4", comp.name()),
                 Kind::Text(_) => (lib_numbers.get("#Base").map_or("", |s| s.as_str()), "Text"),
@@ -2710,6 +2772,30 @@ pub fn write(project: &Project) -> String {
                             "bg",
                             &io::color_to_string(k.background),
                         );
+                    }
+                }
+                Kind::Video(k) => {
+                    // `XmlWriter.addAttributeSetContent` writes the non-default values
+                    // (`resolution` is never saved: `isToSave`), and `XmlWriter.sort` then
+                    // orders the `<a>` elements by name.
+                    let d = crate::std::video::VideoAttributes::default();
+                    if k.color != d.color {
+                        a(&mut attrs, "      ", "color", k.color.name());
+                    }
+                    if k.blink != d.blink {
+                        a(&mut attrs, "      ", "cursor", crate::std::video::BLINK_NO);
+                    }
+                    if k.height != d.height {
+                        a(&mut attrs, "      ", "height", &k.height.to_string());
+                    }
+                    if k.reset_sync != d.reset_sync {
+                        a(&mut attrs, "      ", "reset", crate::std::video::RESET_SYNC);
+                    }
+                    if k.scale != d.scale {
+                        a(&mut attrs, "      ", "scale", &k.scale.to_string());
+                    }
+                    if k.width != d.width {
+                        a(&mut attrs, "      ", "width", &k.width.to_string());
                     }
                 }
                 Kind::Keyboard(k) => {

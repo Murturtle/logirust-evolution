@@ -264,7 +264,8 @@ pub fn bit_thread(a: &SplitterAttributes) -> Vec<i32> {
 
 /// `Splitter.contains(Location)` (loc relative to the splitter, after the bounds test).
 pub fn contains(a: &SplitterAttributes, rel: Location) -> bool {
-    if !offset_bounds(a).contains(rel) {
+    // `super.contains` = `AbstractComponent.contains`: `bds.contains(pt, 1)`
+    if !offset_bounds(a).contains_err(rel, 1) {
         return false;
     }
     let origin = Location::create(0, 0, false);

@@ -134,6 +134,10 @@ impl MainWindow {
                         // dev aid: LOGISIM_FAST=1 turns fast mode on first
                         gtk::prelude::ActionGroupExt::activate_action(&win, "fast-mode", None);
                     }
+                    if std::env::var_os("LOGISIM_NATIVE").is_some() {
+                        // dev aid: LOGISIM_NATIVE=1 turns native compiled mode on first
+                        gtk::prelude::ActionGroupExt::activate_action(&win, "native-mode", None);
+                    }
                     gtk::prelude::ActionGroupExt::activate_action(&win, "tick-enable", None);
                 }
             });
@@ -233,6 +237,20 @@ fn install_actions(app: &gtk::Application, win: &gtk::ApplicationWindow, editor:
         });
     }
     win.add_action(&fast);
+
+    // Port extension: Simulate > Native compiled mode. Auto-tick then runs fast mode compiled to
+    // machine code with the system C compiler (on the simulation thread, once per
+    // process). Without a compiler it falls back to fast mode and says why.
+    let native = gio::SimpleAction::new_stateful("native-mode", None, &false.to_variant());
+    {
+        let editor = editor.clone();
+        native.connect_activate(move |a, _| {
+            let on = !a.state().and_then(|v| v.get::<bool>()).unwrap_or(false);
+            a.set_state(&on.to_variant());
+            editor.borrow_mut().native_mode = on;
+        });
+    }
+    win.add_action(&native);
 
     let assembly = gio::SimpleAction::new("assembly-viewer", None);
     {
@@ -473,8 +491,13 @@ fn install_actions(app: &gtk::Application, win: &gtk::ApplicationWindow, editor:
     crate::prefs::apply_value_chars();
     let quit = gio::SimpleAction::new("quit", None);
     {
-        let app = app.clone();
-        quit.connect_activate(move |_, _| app.quit());
+        // `ProjectActions.doQuit`
+        let (app, ed, w) = (app.clone(), editor.clone(), win.clone());
+        quit.connect_activate(move |_, _| {
+            let app = app.clone();
+            let title = logisim_core::i18n::Strings::new("proj/proj").get("confirmQuitTitle");
+            crate::files::confirm_close(&w, &ed, &title, Box::new(move || app.quit()));
+        });
     }
     win.add_action(&quit);
 }

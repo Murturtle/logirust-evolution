@@ -811,6 +811,7 @@ pub fn paint_icon(g: &mut dyn Graphics, tool: &str, output_pin: bool) -> bool {
         "Counter" => counter_icon(g),
         "TTY" => tty_icon(g),
         "DotMatrix" => dot_matrix_icon(g),
+        "RGB Video" | "Buffered RGB Video" => crate::std::video::paint_icon(g),
         "LedBar" => led_bar_icon(g),
         "Joystick" => joystick_icon(g),
         "Buzzer" => buzzer_icon(g),

@@ -144,12 +144,51 @@ pub(crate) struct Bus {
 #[derive(Clone, Debug)]
 pub(crate) struct WireState {
     pub(crate) version: u64,
+    /// [`ends_fingerprint`] of the circuit this state was built for.
+    pub(crate) ends: u64,
     pub(crate) buses: Vec<Bus>,
     pub(crate) threads: Vec<Thread>,
     pub(crate) order: Vec<usize>,
     pub(crate) slot_of: Vec<usize>,
     pub(crate) bus_at: crate::fxmap::FastMap<Location, usize>,
     pub(crate) num_dirty: usize,
+}
+
+/// Everything whose change makes Java build a new `CircuitWires.State`: every component with its
+/// ends (location, width, type), every wire, tunnel labels, pull types and splitter bit maps.
+fn ends_fingerprint(c: &Circuit) -> u64 {
+    let mut h = 0xcbf2_9ce4_8422_2325u64;
+    let mut mix = |v: u64| {
+        h = (h ^ v).wrapping_mul(0x100_0000_01b3);
+    };
+    for comp in &c.components {
+        mix(u64::from(comp.id));
+        for (p, w) in c.comp_ports(comp).iter().zip(comp.port_widths()) {
+            mix(p.loc.x() as u32 as u64 | (u64::from(p.loc.y() as u32) << 32));
+            mix(w.width() as u32 as u64 | ((p.ty as u64) << 32));
+        }
+        match &comp.kind {
+            Kind::Tunnel(a) => {
+                for b in a.label.bytes() {
+                    mix(u64::from(b));
+                }
+            }
+            // Java rebuilds the state when a splitter's bit mapping changes (checked against the
+            // jar: a remap with unchanged ends gets a new `State`; a Constant's value does not).
+            Kind::Pull(_) | Kind::Splitter(_) => {
+                for b in format!("{:?}", comp.kind).bytes() {
+                    mix(u64::from(b));
+                }
+            }
+            _ => {}
+        }
+        mix(u64::MAX);
+    }
+    for w in &c.wires {
+        mix(w.e0.x() as u32 as u64 | (u64::from(w.e0.y() as u32) << 32));
+        mix(w.e1.x() as u32 as u64 | (u64::from(w.e1.y() as u32) << 32));
+    }
+    h
 }
 
 fn find(parent: &mut [usize], mut x: usize) -> usize {
@@ -164,6 +203,16 @@ impl WireState {
     /// `new State(connectivity, prev)`: builds buses from the circuit and carries over the
     /// driven values of non-sink connections from `prev`.
     fn new(c: &Circuit, prev: Option<&WireState>) -> WireState {
+        let ends = ends_fingerprint(c);
+        if let Some(prev) = prev.filter(|p| p.ends == ends) {
+            // Java builds a new `State` only after `voidConnectivity` (a component or wire
+            // added or removed, an end replaced by a different one, a tunnel label or pull
+            // type changed). Other edits (e.g. an attribute that leaves every end as it was)
+            // keep the state with its values, pins' driven values included.
+            let mut w = prev.clone();
+            w.version = c.version();
+            return w;
+        }
         let mut index: HashMap<Location, usize> = HashMap::new();
         let mut points: Vec<Location> = Vec::new();
         let mut parent: Vec<usize> = Vec::new();
@@ -493,6 +542,7 @@ impl WireState {
         let n = buses.len();
         WireState {
             version: c.version(),
+            ends,
             buses,
             threads,
             order: (0..n).collect(),
@@ -679,6 +729,9 @@ pub struct Simulation {
     /// `DotMatrixBase.State` and the Joystick stick position per component.
     pub(crate) mats: crate::fxmap::FastMap<u32, crate::std::dotmatrix::MatrixState>,
     pub(crate) sticks: crate::fxmap::FastMap<u32, (i32, i32)>,
+    /// `Video.State` per RGB Video / Buffered RGB Video component (cheap to clone: the images
+    /// are copy-on-write bands).
+    pub(crate) videos: crate::fxmap::FastMap<u32, crate::std::video::VideoState>,
     pub(crate) dirty_components: Vec<u32>,
     pub(crate) dirty_points: Vec<Event>,
     /// Components seen at the last sync (to mark new ones dirty, drop data of removed ones).
@@ -750,6 +803,7 @@ impl Simulation {
             buzz: Default::default(),
             mats: Default::default(),
             sticks: Default::default(),
+            videos: Default::default(),
             io: Default::default(),
             dirty_components: Vec::new(),
             dirty_points: Vec::new(),
@@ -837,6 +891,7 @@ impl Simulation {
             buzz: self.buzz.clone(),
             mats: self.mats.clone(),
             sticks: self.sticks.clone(),
+            videos: self.videos.clone(),
             io: self.io.clone(),
             dirty_components: self.dirty_components.clone(),
             dirty_points: self.dirty_points.clone(),
@@ -855,6 +910,11 @@ impl Simulation {
 
     pub fn child(&self, comp_id: u32) -> Option<&Simulation> {
         self.children.get(&comp_id).map(|b| &**b)
+    }
+
+    /// The substate of a subcircuit instance, to poke what is in it.
+    pub fn child_mut(&mut self, comp_id: u32) -> Option<&mut Simulation> {
+        self.children.get_mut(&comp_id).map(|b| &mut **b)
     }
 
     /// `CircuitState.markComponentAsDirty`
@@ -896,6 +956,7 @@ impl Simulation {
         self.buzz.retain(|id, _| set.contains(id));
         self.mats.retain(|id, _| set.contains(id));
         self.sticks.retain(|id, _| set.contains(id));
+        self.videos.retain(|id, _| set.contains(id));
         self.children.retain(|id, _| set.contains(id));
         self.io.retain(|id, _| set.contains(id));
         self.dirty_components.retain(|id| set.contains(id));
@@ -1173,6 +1234,7 @@ impl Simulation {
         self.buzz.clear();
         self.mats.clear();
         self.sticks.clear();
+        self.videos.clear();
         // `CircuitState.reset`: a RAM keeps its state (volatile contents are cleared), every
         // other component's data (a ROM's included) is dropped.
         self.mems.retain(|id, st| {
@@ -1447,6 +1509,16 @@ impl Simulation {
 
     pub fn tty_state(&self, id: u32) -> Option<&crate::std::tty::TtyState> {
         self.ttys.get(&id)
+    }
+
+    /// The RGB Video state (`Video.State`), once the component has been propagated.
+    pub fn video_state(&self, id: u32) -> Option<&crate::std::video::VideoState> {
+        self.videos.get(&id)
+    }
+
+    /// The RGB Video state, writable (benchmarks and tests poke pictures directly).
+    pub fn video_state_mut(&mut self, id: u32) -> Option<&mut crate::std::video::VideoState> {
+        self.videos.get_mut(&id)
     }
 
     pub fn keyboard_data(
@@ -2058,6 +2130,19 @@ impl Simulation {
                     crate::std::tty::tty_propagate(a, &mut st, &rd);
                 }
                 self.ttys.insert(comp.id, st);
+            }
+            Kind::Video(a) => {
+                let ports = c.comp_ports(comp);
+                let mut st = self
+                    .videos
+                    .remove(&comp.id)
+                    .unwrap_or_else(|| crate::std::video::VideoState::for_attrs(a));
+                {
+                    let me: &Simulation = self;
+                    let rd = |i: usize| me.value_at(ports[i].loc);
+                    crate::std::video::propagate(a, &mut st, &rd);
+                }
+                self.videos.insert(comp.id, st);
             }
             Kind::Keyboard(a) => {
                 let ports = c.comp_ports(comp);

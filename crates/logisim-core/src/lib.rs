@@ -24,4 +24,5 @@ pub mod sim;
 pub mod splitter;
 pub mod std;
 pub mod subcircuit;
+pub mod tooltip;
 pub mod version;

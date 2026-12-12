@@ -25,6 +25,7 @@ const HEADER: &str = "<?xml version=\"1.0\"?>\n\
 <lib desc=\"#Gates\" name=\"1\"/>\n\
 <lib desc=\"#Memory\" name=\"2\"/>\n\
 <lib desc=\"#Plexers\" name=\"3\"/>\n\
+<lib desc=\"#I/O\" name=\"4\"/>\n\
 <lib desc=\"#Arithmetic\" name=\"5\"/>\n\
 <main name=\"main\"/>\n\
 <circuit name=\"main\">\n";
@@ -240,6 +241,29 @@ fn observe(sim: &Simulation, c: &Circuit, lib: &[&Circuit], path: &str, out: &mu
                 });
                 push!(format!("ram {}", k.loc), format!("{digest:?}"));
             }
+            Kind::Video(_) => {
+                // image digest (front, then back for Buffered RGB Video) and cursor state
+                let d = sim.video_state(k.id).map(|v| {
+                    let mut h = 0xcbf29ce484222325u64;
+                    for img in std::iter::once(&v.img).chain(v.back.as_ref()) {
+                        for y in 0..img.height() {
+                            for x in 0..img.width() {
+                                h = (h ^ u64::from(img.get(x, y))).wrapping_mul(0x100000001b3);
+                            }
+                        }
+                    }
+                    format!(
+                        "{}x{} {h:x} {:?} {},{},{}",
+                        v.img.width(),
+                        v.img.height(),
+                        v.last_clock,
+                        v.last_x,
+                        v.last_y,
+                        v.color
+                    )
+                });
+                push!(format!("state video {}", k.loc), format!("{d:?}"));
+            }
             Kind::Tty(_) => {
                 let text = sim.tty_state(k.id).map(|t| {
                     let rows: Vec<String> = (0..t.nr_rows()).map(|r| t.row_string(r)).collect();
@@ -308,7 +332,7 @@ struct Res {
 }
 
 /// One input mode: both engines run side by side for `steps` half ticks.
-fn run(xml: &str, mode: u32, seed: u64, steps: usize) -> Res {
+fn run(xml: &str, mode: u32, seed: u64, steps: usize, native: bool) -> Res {
     let project = file::read(xml).unwrap();
     let lib = project.all_circuits();
     let root = *lib
@@ -331,6 +355,9 @@ fn run(xml: &str, mode: u32, seed: u64, steps: usize) -> Res {
             return out;
         }
     };
+    if native {
+        f.enable_native().unwrap_or_else(|e| panic!("{}", e.0));
+    }
     let inputs: Vec<(u32, i32)> = root
         .components
         .iter()
@@ -385,6 +412,9 @@ fn run(xml: &str, mode: u32, seed: u64, steps: usize) -> Res {
                 return out;
             }
             f = FastSim::new(root, &lib, &b).unwrap();
+            if native {
+                f.enable_native().unwrap_or_else(|e| panic!("{}", e.0));
+            }
             continue;
         }
         f.store(&mut b);
@@ -606,6 +636,16 @@ fn cases() -> Vec<Case> {
             format!("width=8 shift={sh}"),
             vec![Inst::new("5", "Shifter").attr("width", 8).attr("shift", sh)],
         );
+    }
+    // widths that are not a power of two (shift counts up to twice the width) and 1, 64 bits
+    for w in [1, 5, 64] {
+        for sh in ["ll", "lr", "ar", "rl", "rr"] {
+            add(
+                "Shifter",
+                format!("width={w} shift={sh}"),
+                vec![Inst::new("5", "Shifter").attr("width", w).attr("shift", sh)],
+            );
+        }
     }
     for (w, n) in [(1, 2), (8, 3), (8, 5)] {
         add(
@@ -829,6 +869,32 @@ fn cases() -> Vec<Case> {
             .attr("addrWidth", 3)
             .attr("dataWidth", 1)],
     );
+    // RGB Video / Buffered RGB Video (port extension): every colour model, both reset modes,
+    // small sizes so random X/Y land inside (and outside: width 5 needs 3 X bits).
+    for name in ["RGB Video", "Buffered RGB Video"] {
+        for color in logisim_core::std::video::ColorModel::ALL {
+            for reset in ["Asynchronous", "Synchronous"] {
+                add(
+                    name,
+                    format!("color={} reset={reset}", color.name()),
+                    vec![
+                        Inst::new("4", name)
+                            .attr("color", color.name())
+                            .attr("reset", reset)
+                            .attr("width", 5)
+                            .attr("height", 4)
+                            .clocked(1),
+                        Inst::new("0", "Clock").all("clk"),
+                    ],
+                );
+            }
+        }
+        add(
+            name,
+            "128x128 cursor=No Cursor unclocked".to_string(),
+            vec![Inst::new("4", name).attr("cursor", "No Cursor")],
+        );
+    }
     v
 }
 
@@ -841,10 +907,46 @@ fn panic_text(e: Box<dyn std::any::Any + Send>) -> String {
 
 #[test]
 fn fastsim_components() {
+    components(false);
+}
+
+/// Native compiled mode on the same cases: it must agree wherever fast mode agrees.
+#[test]
+fn fastsim_components_native() {
+    {
+        let c = Circuit::new("main");
+        let lib = [&c];
+        let mut sim = Simulation::new();
+        sim.propagate_lib(&c, &lib);
+        if let Err(e) = FastSim::new(&c, &lib, &sim).unwrap().enable_native() {
+            eprintln!("skipping native mode: {}", e.0);
+            return;
+        }
+    }
+    let fast = components(false);
+    let native = components(true);
+    // Random may seed itself from the clock (seed 0), so its runs are not repeatable
+    let bad: Vec<String> = fast
+        .iter()
+        .zip(&native)
+        .filter(|(f, n)| f.1 != n.1 && !f.0.starts_with("Random |"))
+        .map(|(f, n)| format!("{} | fast: {} | native: {}", f.0, f.2, n.2))
+        .collect();
+    println!(
+        "native: {} cases, {} differ from fast mode",
+        native.len(),
+        bad.len()
+    );
+    assert!(bad.is_empty(), "{}", bad.join("\n"));
+}
+
+/// Runs every case; per case (name and config, verdict kind, verdict).
+fn components(native: bool) -> Vec<(String, usize, String)> {
     let steps = if cfg!(debug_assertions) { 60 } else { 150 };
     // per component: [agree, differ, unsupported, panic]
     let mut summary: BTreeMap<&'static str, [usize; 4]> = BTreeMap::new();
     let mut lines = Vec::new();
+    let mut res = Vec::new();
     for case in cases() {
         let xml = build(&case.insts);
         let base = fnv(case.comp) ^ fnv(&case.config).rotate_left(17);
@@ -854,7 +956,7 @@ fn fastsim_components() {
         // mode 0..5 = zeros, ones, random, random with X, alternating, floating (no pokes)
         for mode in 0..6u32 {
             let seed = base ^ u64::from(mode).wrapping_mul(0x9e37_79b9_7f4a_7c15);
-            match catch_unwind(AssertUnwindSafe(|| run(&xml, mode, seed, steps))) {
+            match catch_unwind(AssertUnwindSafe(|| run(&xml, mode, seed, steps, native))) {
                 Err(e) => {
                     kind = 3;
                     verdict = format!("PANIC (input mode {mode}): {}", panic_text(e));
@@ -902,14 +1004,18 @@ fn fastsim_components() {
         }
         summary.entry(case.comp).or_insert([0; 4])[kind] += 1;
         lines.push(format!("{} | {} | {}", case.comp, case.config, verdict));
+        res.push((format!("{} | {}", case.comp, case.config), kind, verdict));
     }
-    for l in &lines {
-        println!("{l}");
+    if !native {
+        for l in &lines {
+            println!("{l}");
+        }
+        println!("\ncomponent | agree | differs | unsupported | panic");
+        for (c, n) in &summary {
+            println!("{c} | {} | {} | {} | {}", n[0], n[1], n[2], n[3]);
+        }
     }
-    println!("\ncomponent | agree | differs | unsupported | panic");
-    for (c, n) in &summary {
-        println!("{c} | {} | {} | {} | {}", n[0], n[1], n[2], n[3]);
-    }
+    res
 }
 
 /// Probe: two inputs of an AND gate poked before one propagate. Variant `ui2` pokes both through

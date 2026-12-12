@@ -8,6 +8,7 @@
   shifter), Memory (flip-flops, Register, Counter, RAM, ROM), Input/Output (LED, Button, DIP switch, 7-segment, hex digit), subcircuits
   (any depth; explorer: click = add, double-click = edit, Poke on an instance = view its state, Simulate > Go Out/Into
   State). Everything else is loaded as an inert gray box and written back unchanged (it does not simulate).
+- Closing, quitting, New and Open ask Save / Discard / Cancel when there are unsaved changes (`files::confirm_close`, `Frame.confirmClose`).
 - RAM/ROM images: Simulate > Load Image... / Save Image... (`v2.0 raw`, `v3.0 hex words plain|addressed`);
   ROM `contents` stored in the file are honoured. Clock: Simulate > Tick Half/Full or auto-tick.
 - Project options `simlimit` / `gateUndefined` are honoured. Not honoured: `simrand`, custom-shape circuit
@@ -87,7 +88,7 @@ Launch: `cargo run -p logisim` (options: `--open file.circ`, `--demo`, `--screen
   7-segment (separate and bus input) and hex digit displays are ported (render conformance `segment_displays`).
   TTY and Keyboard (`std/tty.rs`, incl. the Keyboard poker: typing, Delete/arrows/Home/End; sim goldens
   `tests/golden/tty`, 150 circuits, TTY rows/cursor compared through `tty=` entries; `tty_sample` test and
-  `samples/tty.circ`). Not ported: TTY-to-stdout/TCL hooks, dynamic `TtyShape`, LED bar, RGB LED, matrix keypad, video, port IO, real-time clock, Telnet; the base-library Text component.
+  `samples/tty.circ`). Not ported: TTY-to-stdout/TCL hooks, dynamic `TtyShape`, LED bar, RGB LED, matrix keypad, port IO, real-time clock, Telnet; the base-library Text component.
 
 - `std/arith` (Adder, Subtractor, Multiplier, Divider, Negator, Comparator, Shifter): sim goldens
   `tests/golden/arith` (260 circuits, 3,900 steps, widths up to 64 including the BigInteger paths and
@@ -346,3 +347,64 @@ Fast mode warning: when fast mode is ticked but the circuit has parts it cannot 
   only the visible rows, so large memories show their bytes; it closes when you switch circuits. Added Simulate >
   Assembly viewer (`gui.menu.AssemblyWindow`: `.lss` listing, highlights the line at a labeled register's value);
   "Set on top" is not ported.
+
+## Native compiled mode (11 December 2026)
+
+Simulate > Native compiled mode: fast mode with its propagate loop, nets, splitter threads, event
+wheel and the common components (pins, ports, clocks, gates, NOT/buffers, controlled buffers,
+muxes, decoders/demultiplexers, bit extenders, registers, flip-flops, adders, subtractors,
+shifters, defined comparator cases) in C
+(`fastsim/native.rs`, `native_rt.c`, `native_nets.c`, `native_ops.c`, `native_loop.c`); other
+components call back into `eval_op`. Compiled once per process with the system C compiler
+(~0.6 s), on the simulation worker thread; falls back to fast mode with the canvas note if that
+fails. 2026-12-11 on this machine, idle (no program): CPU with Telnet ~220 kHz fast, ~410 kHz
+native; the large CPU benchmark circuit (not included) ~330 kHz fast, ~570 kHz native. Running the test program (`CPU_IMG`, see
+TESTING.md): ~63 kHz native with Telnet, ~166 kHz the large CPU benchmark circuit (not included). Tried and dropped (no gain): C
+generated per circuit with constant tables, gcc PGO on the C, `-fstrict-aliasing`. Verified in tests/fastsim_compare.rs (`native_*`: samples and
+goldens, pong, CPU, Telnet tick by tick and over a socket, CPU+Telnet lockstep with
+`TELNET_IMG`) and tests/telnet_echo.rs (`echo_matches_java_in_native_mode`). Engine changes for
+both modes: timing wheel instead of a BTreeMap, no allocation per gate/mux/adder evaluation.
+
+## RGB Video and Buffered RGB Video (11 December 2026)
+
+- **RGB Video** (`std.io.Video` -> `std/video.rs`) ported: all attributes (cursor, reset, 10 colour models,
+  resolution presets/Custom, width, height, scale), ends RST/CLK/WE/X/Y/DATA, propagate (edge write, sync/async
+  reset), drawing (scaled picture, cursor, pins, clock), tool tips, icon, load/save, toolbox, attribute table.
+  Golden-verified from the jar (`tools/golden/GoldenVideo.java` -> `tests/golden/video/`): colour models over every
+  pixel value, geometry/visible attributes/tool tips of 48 random videos, the Java writer's output, and 120 random
+  circuits x 90 steps of simulation including attribute edits (`golden_sim.rs` `golden_video`). Render compared with
+  Java (`render_conformance.rs` `video`, 0.04 % pixels differ).
+- **Buffered RGB Video**: PORT EXTENSION (PLAN-UI.md section 8). `.circ` files that use it **do not open in Logisim
+  Evolution**. Unit tests: `tests/buffered_video.rs`.
+- Both run in fast mode and native mode (native calls back into the Rust kernel); `fastsim_components` has 42 Video
+  cases and `fastsim_compare` covers the 120 golden circuits; all agree with the accurate engine.
+- Drawing: the picture lives in `gfx::PixelImage` (copy-on-write 16-row bands), the Cairo backend keeps a surface
+  per picture and re-uploads only changed bands. 1024x768 at scale 1 (`video_render.rs` bench, release): about
+  125 us per redraw when unchanged or one pixel changed, 0.3-0.35 ms when every band changed, 1.5 ms on first
+  paint; a simulation snapshot costs about 1 us.
+- Engine fix found on the way: attribute edits keep the wire state like Java (QUIRKS.md "Engine: attribute edits keep
+  the wire state").
+- Samples: `samples/video_demo.circ`, `samples/buffered_video_demo.circ` (counters drive X/Y/DATA; the buffered one
+  swaps at the end of each frame).
+
+## Canvas tool tips (11 December 2026)
+
+- Hovering a component shows its tool tip like Java (`Canvas.getToolTipText`, preference "Show Component Tips",
+  `componentTips`, default on): the pointer is unzoomed (`Math.round(x / zoom)`), snapped to the grid, and the
+  first component containing it whose `ToolTipMaker` gives a non-null tip wins. Works under zoom/scroll and while
+  viewing a substate (the viewed circuit is used). Model in `logisim-core/src/tooltip.rs` (`Circuit::tool_tip`,
+  every `Port.setToolTip` of the ported factories, `SubcircuitFactory` pin labels and circuit-name default,
+  `Splitter.getToolTip`, `Video.getToolTip`); UI in `canvas.rs` (`tool_tip_at`, `connect_query_tooltip`).
+- Golden: `tools/golden/GoldenTips.java` -> `tests/golden/tips/` (1,745 circuits: every ported factory with each
+  attribute varied alone over sampled values plus 6 random combinations each, splitter bit maps x 4 facings,
+  subcircuits of both default appearances x 4 facings with labelled/unlabelled pins, overlapping pairs; 11,080
+  queries at every end, every snapped end and the bounds centre); all match (`tests/tooltips.rs`).
+  Buffered RGB Video tips (port extension texts) are unit-tested there.
+- Fixes found on the way: Splitter and RGB Video hit tests now use `AbstractComponent.contains`'s 1-pixel margin;
+  the Priority Encoder `select` attribute accepts 1..8 on load like Java (was 1..5, the key-configurator range).
+- Not covered (not ported, so they load as inert boxes without tips): NE555 (its port tips are dead code in Java:
+  `getInstanceFeature` returns a formula tip for the whole body), DualRAM, RGBLED, PortIO, ReptarLB, MatrixKeypad,
+  TTL chips, BFH converters, Switch, TwoWaySwitch, TWOPINLED, PlaRom, Digital Oscilloscope.
+- Known loader divergence seen while making the golden (not fixed here): Java's `XmlReader.ensureLogisimCompatibility`
+  renames component/circuit labels that are not valid VHDL identifiers on load (e.g. "data in" ->
+  "data_in_<random 8 hex>"); the Rust loader keeps them. The golden avoids such labels.

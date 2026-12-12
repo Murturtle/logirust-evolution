@@ -1,6 +1,6 @@
 //! End-to-end Telnet over real sockets: echo circuits (Telnet with its clock, write and read pins
-//! wired: AVAIL drives WR and RD, OUT feeds IN) run in the accurate engine and in fast mode, and
-//! the bytes a client gets back must equal what the ORIGINAL Java engine produced
+//! wired: AVAIL drives WR and RD, OUT feeds IN) run in the accurate engine, in fast mode and in
+//! native mode, and the bytes a client gets back must equal what the ORIGINAL Java engine produced
 //! (`tools/golden/TelnetEcho.java` -> `tests/telnet/expected.txt`).
 //!
 //! The expected values show the Java timing: the first clock edge after data arrives sends the
@@ -79,9 +79,10 @@ fn client(
     });
 }
 
-/// `fast`: run on `FastSim` instead of the accurate engine. `shift` moves the ports so the two
+/// `mode`: 0 the accurate engine, 1 `FastSim`, 2 `FastSim` in native compiled mode (`None`
+/// when native mode is unavailable here, e.g. no C compiler). `shift` moves the ports so the
 /// engines never share a server inside this process.
-fn run(scenario: &str, file_name: &str, port: u16, fast: bool, shift: u16) -> String {
+fn run(scenario: &str, file_name: &str, port: u16, mode: u8, shift: u16) -> Option<String> {
     let text = std::fs::read_to_string(format!("{DIR}/{file_name}"))
         .unwrap()
         .replace(
@@ -94,6 +95,14 @@ fn run(scenario: &str, file_name: &str, port: u16, fast: bool, shift: u16) -> St
     let mut sim = Simulation::new();
     sim.set_options(p.options);
     sim.propagate_lib(c, &lib); // opens the server and applies the protocol mode
+    let mut fs =
+        (mode > 0).then(|| FastSim::new(c, &lib, &sim).expect("fast mode supports this circuit"));
+    if mode == 2 {
+        if let Err(e) = fs.as_mut().unwrap().enable_native() {
+            eprintln!("native mode unavailable ({e:?}), skipping");
+            return None;
+        }
+    }
     let go = Arc::new(AtomicBool::new(scenario != "burst"));
     let done = Arc::new(AtomicBool::new(false));
     let got = Arc::new(Mutex::new(Vec::new()));
@@ -104,8 +113,6 @@ fn run(scenario: &str, file_name: &str, port: u16, fast: bool, shift: u16) -> St
         done.clone(),
         got.clone(),
     );
-    let mut fs =
-        fast.then(|| FastSim::new(c, &lib, &sim).expect("fast mode supports this circuit"));
     while !done.load(Ordering::SeqCst) {
         if go.load(Ordering::SeqCst) {
             for _ in 0..100 {
@@ -124,7 +131,7 @@ fn run(scenario: &str, file_name: &str, port: u16, fast: bool, shift: u16) -> St
         std::thread::sleep(Duration::from_millis(1));
     }
     let v = got.lock().unwrap().clone();
-    hex(&v)
+    Some(hex(&v))
 }
 
 fn free(port: u16) -> bool {
@@ -138,7 +145,7 @@ fn echo_matches_java_in_the_accurate_engine() {
             eprintln!("port {port} busy, skipping {sc}");
             continue;
         }
-        assert_eq!(run(sc, f, port, false, 0), expected(sc), "{sc}");
+        assert_eq!(run(sc, f, port, 0, 0).unwrap(), expected(sc), "{sc}");
     }
 }
 
@@ -149,6 +156,19 @@ fn echo_matches_java_in_fast_mode() {
             eprintln!("port {} busy, skipping {sc}", port + 100);
             continue;
         }
-        assert_eq!(run(sc, f, port, true, 100), expected(sc), "{sc}");
+        assert_eq!(run(sc, f, port, 1, 100).unwrap(), expected(sc), "{sc}");
+    }
+}
+
+#[test]
+fn echo_matches_java_in_native_mode() {
+    for (sc, f, port) in CASES {
+        if !free(port + 200) {
+            eprintln!("port {} busy, skipping {sc}", port + 200);
+            continue;
+        }
+        if let Some(got) = run(sc, f, port, 2, 200) {
+            assert_eq!(got, expected(sc), "{sc}");
+        }
     }
 }

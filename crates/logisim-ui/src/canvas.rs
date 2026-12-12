@@ -180,7 +180,12 @@ impl Canvas {
                     }
                 }
                 // Port extension: fast mode was asked for but this circuit cannot use it
-                if let Some(note) = editor.borrow().fast_note.clone() {
+                let shown = {
+                    let s = editor.borrow();
+                    let error = s.canvas_error.as_ref().map(|m| format!("{m}\n"));
+                    error.or_else(|| s.fast_note.clone())
+                };
+                if let Some(note) = shown {
                     cr.identity_matrix();
                     let (mut ox, mut oy) = (0.0, 0.0);
                     if let Some(sw) = area
@@ -197,7 +202,14 @@ impl Canvas {
                         bold: true,
                         size: 14,
                     });
-                    let head = "Fast mode is NOT active: running the normal engine";
+                    let (head, note) = match note.split_once('\n') {
+                        Some((h, n)) => (h.to_string(), n.to_string()),
+                        None => (
+                            "Fast mode is NOT active: running the normal engine".to_string(),
+                            note,
+                        ),
+                    };
+                    let head = head.as_str();
                     let lh = g.font_height();
                     let w = g.string_width(head).max(g.string_width(&note)) + 16;
                     let (h, y0) = (2 * lh + 10, 48);
@@ -246,6 +258,31 @@ impl Canvas {
             });
         }
         area.add_controller(motion);
+
+        // `Canvas.getToolTipText`: component tool tips (`AppPreferences.COMPONENT_TIPS`).
+        area.set_has_tooltip(true);
+        {
+            let editor_t = editor.clone();
+            let zoom_t = zoom.clone();
+            area.connect_query_tooltip(move |_, x, y, _keyboard, tooltip| {
+                if !crate::prefs::get_bool("componentTips", true) {
+                    return false;
+                }
+                let Ok(z) = zoom_t.try_borrow().map(|z| z.zoom) else {
+                    return false;
+                };
+                let Ok(s) = editor_t.try_borrow() else {
+                    return false;
+                };
+                match tool_tip_at(&s, x, y, z) {
+                    Some(text) => {
+                        tooltip.set_text(Some(&text));
+                        true
+                    }
+                    None => false,
+                }
+            });
+        }
 
         let click = gtk::GestureDrag::new();
         click.set_button(1);
@@ -358,7 +395,7 @@ impl Canvas {
                         let e = editor.borrow();
                         e.poker.is_some_and(|(id, _)| {
                             matches!(
-                                e.circuit.component(id).map(|c| &c.kind),
+                                e.vc().component(id).map(|c| &c.kind),
                                 Some(logisim_core::circuit::Kind::Pin(_))
                             )
                         })
@@ -431,12 +468,125 @@ impl Canvas {
     }
 }
 
+/// What the active poker draws over the viewed circuit.
+/// `Canvas.getToolTipText` for a pointer at widget pixel (x, y): the event is repaired to
+/// logical coordinates (`zoomEvent`: `(int) Math.round(x / zoom)`), snapped to the grid, and the
+/// tool tip is looked up in the displayed circuit (the viewed substate's circuit, if any).
+pub(crate) fn tool_tip_at(s: &state::EditorState, x: i32, y: i32, zoom: f64) -> Option<String> {
+    let unzoom = |v: i32| (f64::from(v) / zoom + 0.5).floor() as i32;
+    let loc = Location::create(
+        logisim_core::tooltip::snap_to_grid(unzoom(x)),
+        logisim_core::tooltip::snap_to_grid(unzoom(y)),
+        false,
+    );
+    // `getCircuit()`
+    let circ = if s.view.is_empty() {
+        Some(&s.circuit)
+    } else {
+        s.view_target().map(|(c, _)| c)
+    };
+    circ.and_then(|c| c.tool_tip(loc))
+}
+
+fn paint_pokers(g: &mut CairoGraphics, s: &state::EditorState) {
+    use logisim_core::gfx::Color;
+    use logisim_core::gfx::Graphics;
+    // `RegisterPoker.paint`: red box around the digits being typed
+    if let Some((id, _)) = s.poker {
+        if let Some(c) = s.vc().component(id) {
+            if let logisim_core::circuit::Kind::Register(a) = &c.kind {
+                let b = c.bounds();
+                let len = (a.width.width() + 3) / 4;
+                let wid = 8 * len + 2;
+                g.set_color(logisim_core::gfx::Color::from_rgb(0xFF0000));
+                g.set_stroke_width(1.0);
+                g.draw_rect(b.x() + (b.width() - wid) / 2, b.y(), wid, 16);
+            }
+        }
+    }
+
+    // `MemPoker.paint`: red box around the poked cell (or the address column)
+    if matches!(s.tool, Tool::Poke) {
+        if let Some(b) = crate::memory_ui::poker_box(s) {
+            g.set_color(logisim_core::gfx::Color::from_rgb(0xFF0000));
+            g.set_stroke_width(1.0);
+            g.draw_rect(b.x(), b.y(), b.width(), b.height());
+            g.set_color(Color::BLACK);
+        }
+    }
+
+    // `Pin.PinPoker.paint`: the red caret
+    if let (Tool::Poke, Some((id, caret))) = (&s.tool, s.poker) {
+        if let Some(c) = s.vc().component(id) {
+            if let logisim_core::circuit::Kind::Pin(a) = &c.kind {
+                logisim_core::circuit::paint_pin_caret(&mut *g, a, c.bounds(), caret as i32);
+                g.set_color(Color::BLACK);
+            }
+        }
+    }
+
+    // `CounterPoker.paint`
+    if let (Tool::Poke, Some((id, _))) = (&s.tool, s.poker) {
+        if let Some(c) = s.vc().component(id) {
+            if let logisim_core::circuit::Kind::Counter(a) = &c.kind {
+                let b = c.bounds();
+                let width = a.width.width();
+                let len = (width + 3) / 4;
+                g.set_color(logisim_core::gfx::Color::from_rgb(0xFF0000));
+                g.set_stroke_width(1.0);
+                if a.classic {
+                    if len > 4 {
+                        g.draw_rect(b.x(), b.y() + 3, b.width(), 25);
+                    } else {
+                        let wid = 7 * len + 2;
+                        g.draw_rect(b.x() + (b.width() - wid) / 2, b.y() + 4, wid, 15);
+                    }
+                } else {
+                    let vb = logisim_core::std::counter::control_value_bounds(width);
+                    g.draw_rect(b.x() + vb.x(), b.y() + vb.y(), vb.width(), vb.height());
+                }
+                g.set_color(Color::BLACK);
+            }
+        }
+    }
+
+    // `Joystick.Poker.paint`
+    if let Some(Drag::Joystick { id }) = s.drag {
+        if let Some(c) = s.vc().component(id) {
+            if let logisim_core::circuit::Kind::Joystick(a) = &c.kind {
+                logisim_core::std::dotmatrix::paint_joystick_poker(
+                    &mut *g,
+                    c.loc,
+                    a,
+                    s.vsim().stick_pos(id),
+                    Color::BLACK,
+                );
+            }
+        }
+    }
+
+    // `Keyboard.Poker.draw`: the text cursor
+    if let Some((id, _)) = s.poker {
+        if let Some(c) = s.vc().component(id) {
+            if matches!(c.kind, logisim_core::circuit::Kind::Keyboard(_)) {
+                if let Some(d) = s.vsim().keyboard_data(id) {
+                    let (x, y0, y1) = logisim_core::std::tty::keyboard_cursor(&mut *g, c.loc, d);
+                    g.set_color(Color::BLACK);
+                    g.set_stroke_width(1.0);
+                    g.draw_line(x, y0, x, y1);
+                }
+            }
+        }
+    }
+}
+
 fn paint_editor(cr: &cairo::Context, s: &state::EditorState) {
     let mut g = CairoGraphics::new(cr);
     if !s.view.is_empty() {
         // a viewed substate: read-only
         if let Some((circ, sim)) = s.view_target() {
             circ.paint(&mut g, true, sim);
+            paint_pokers(&mut g, s);
             return;
         }
     }
@@ -472,64 +622,7 @@ fn paint_editor(cr: &cairo::Context, s: &state::EditorState) {
         }
     }
 
-    // `RegisterPoker.paint`: red box around the digits being typed
-    if let Some((id, _)) = s.poker {
-        if let Some(c) = s.circuit.component(id) {
-            if let logisim_core::circuit::Kind::Register(a) = &c.kind {
-                let b = c.bounds();
-                let len = (a.width.width() + 3) / 4;
-                let wid = 8 * len + 2;
-                g.set_color(logisim_core::gfx::Color::from_rgb(0xFF0000));
-                g.set_stroke_width(1.0);
-                g.draw_rect(b.x() + (b.width() - wid) / 2, b.y(), wid, 16);
-            }
-        }
-    }
-
-    // `MemPoker.paint`: red box around the poked cell (or the address column)
-    if matches!(s.tool, Tool::Poke) {
-        if let Some(b) = crate::memory_ui::poker_box(s) {
-            g.set_color(logisim_core::gfx::Color::from_rgb(0xFF0000));
-            g.set_stroke_width(1.0);
-            g.draw_rect(b.x(), b.y(), b.width(), b.height());
-            g.set_color(Color::BLACK);
-        }
-    }
-
-    // `Pin.PinPoker.paint`: the red caret
-    if let (Tool::Poke, Some((id, caret))) = (&s.tool, s.poker) {
-        if let Some(c) = s.circuit.component(id) {
-            if let logisim_core::circuit::Kind::Pin(a) = &c.kind {
-                logisim_core::circuit::paint_pin_caret(&mut g, a, c.bounds(), caret as i32);
-                g.set_color(Color::BLACK);
-            }
-        }
-    }
-
-    // `CounterPoker.paint`
-    if let (Tool::Poke, Some((id, _))) = (&s.tool, s.poker) {
-        if let Some(c) = s.circuit.component(id) {
-            if let logisim_core::circuit::Kind::Counter(a) = &c.kind {
-                let b = c.bounds();
-                let width = a.width.width();
-                let len = (width + 3) / 4;
-                g.set_color(logisim_core::gfx::Color::from_rgb(0xFF0000));
-                g.set_stroke_width(1.0);
-                if a.classic {
-                    if len > 4 {
-                        g.draw_rect(b.x(), b.y() + 3, b.width(), 25);
-                    } else {
-                        let wid = 7 * len + 2;
-                        g.draw_rect(b.x() + (b.width() - wid) / 2, b.y() + 4, wid, 15);
-                    }
-                } else {
-                    let vb = logisim_core::std::counter::control_value_bounds(width);
-                    g.draw_rect(b.x() + vb.x(), b.y() + vb.y(), vb.width(), vb.height());
-                }
-                g.set_color(Color::BLACK);
-            }
-        }
-    }
+    paint_pokers(&mut g, s);
 
     // `SelectTool.draw`: the wires that keep the moved selection connected, and the
     // connections that could not be kept
@@ -545,35 +638,6 @@ fn paint_editor(cr: &cairo::Context, s: &state::EditorState) {
         for l in res.unconnected_locations() {
             g.fill_oval(l.x() - 3, l.y() - 3, 6, 6);
             g.fill_oval(l.x() + dx - 3, l.y() + dy - 3, 6, 6);
-        }
-    }
-
-    // `Joystick.Poker.paint`
-    if let Some(Drag::Joystick { id }) = s.drag {
-        if let Some(c) = s.circuit.component(id) {
-            if let logisim_core::circuit::Kind::Joystick(a) = &c.kind {
-                logisim_core::std::dotmatrix::paint_joystick_poker(
-                    &mut g,
-                    c.loc,
-                    a,
-                    s.sim.stick_pos(id),
-                    Color::BLACK,
-                );
-            }
-        }
-    }
-
-    // `Keyboard.Poker.draw`: the text cursor
-    if let Some((id, _)) = s.poker {
-        if let Some(c) = s.circuit.component(id) {
-            if matches!(c.kind, logisim_core::circuit::Kind::Keyboard(_)) {
-                if let Some(d) = s.sim.keyboard_data(id) {
-                    let (x, y0, y1) = logisim_core::std::tty::keyboard_cursor(&mut g, c.loc, d);
-                    g.set_color(Color::BLACK);
-                    g.set_stroke_width(1.0);
-                    g.draw_line(x, y0, x, y1);
-                }
-            }
         }
     }
 
@@ -804,11 +868,12 @@ fn wire_move(start: Location, cur: &mut Location, dir: &mut u8, nx: i32, ny: i32
 }
 
 pub(crate) fn press(editor: &Shared, x: i32, y: i32) {
+    editor.borrow_mut().canvas_error = None;
     let tool = editor.borrow().tool.clone();
     if !editor.borrow().view.is_empty() {
-        // viewing a substate: only descending (Poke on a subcircuit) is possible
+        // viewing a substate: it can be poked, not edited
         if matches!(tool, Tool::Poke) {
-            state::view_click(editor, Location::create(x, y, false));
+            state::poke(editor, Location::create(x, y, false));
         }
         return;
     }
@@ -817,6 +882,12 @@ pub(crate) fn press(editor: &Shared, x: i32, y: i32) {
     match tool {
         Tool::Poke => state::poke(editor, at),
         Tool::Add(spec) => {
+            if !editor.borrow().can_add(&spec.kind) {
+                editor.borrow_mut().canvas_error =
+                    Some(logisim_core::i18n::Strings::new("tools/tools").get("circularError"));
+                state::notify(editor);
+                return;
+            }
             {
                 let mut s = editor.borrow_mut();
                 s.begin_action(state::add_action_name(spec.name));
@@ -990,7 +1061,7 @@ pub(crate) fn release(editor: &Shared, x: i32, y: i32) {
             Some(Drag::Joystick { id }) => {
                 s.reclaim_sim();
                 let (cx, cy) = s
-                    .circuit
+                    .vc()
                     .component(id)
                     .map_or((0, 0), |c| (c.loc.x() - 15, c.loc.y() + 5));
                 state::joystick_to(&mut s, id, cx, cy);
@@ -998,7 +1069,7 @@ pub(crate) fn release(editor: &Shared, x: i32, y: i32) {
             }
             Some(Drag::Button { id }) => {
                 s.sim_propagate();
-                let crate::state::EditorState { circuit, sim, .. } = &mut *s;
+                let (circuit, sim) = s.view_parts();
                 sim.set_button(circuit, id, false);
             }
             Some(Drag::Wire {
@@ -1117,10 +1188,11 @@ mod tests {
         press(&ed, 100, 100);
         {
             let mut s = ed.borrow_mut();
-            let out = s.circuit.add_component(
-                Location::create(300, 100, false),
-                Kind::Pin(logisim_core::circuit::PinAttributes::new(true)),
-            );
+            let mut out_attrs = logisim_core::circuit::PinAttributes::new(true);
+            out_attrs.facing = logisim_core::data::Direction::West;
+            let out = s
+                .circuit
+                .add_component(Location::create(300, 100, false), Kind::Pin(out_attrs));
             let _ = out;
             s.circuit.add_component(
                 Location::create(200, 100, false),
@@ -1181,8 +1253,27 @@ mod tests {
         press(&ed, 500 - 10, 300 - 10);
         assert_eq!(ed.borrow().view, vec![inst]);
         assert!(ed.borrow().view_target().is_some());
+        // tool tips come from the viewed circuit, under zoom (pixel / zoom, then snapped)
+        // QUIRK (kept): the east-facing input pin's port is on the exclusive right edge of its
+        // bounds, so `getAllContaining` misses it and no tool tip shows (as in Java)
+        assert_eq!(tool_tip_at(&ed.borrow(), 200, 203, 2.0), None);
+        assert_eq!(
+            tool_tip_at(&ed.borrow(), 448, 152, 1.5).as_deref(),
+            Some("Add an output pin")
+        );
         state::state_up(&ed);
         assert!(ed.borrow().view.is_empty());
+        // in `main`: the instance body shows the circuit name (`CircuitFeature`), its ports (pins
+        // without labels) show nothing
+        assert_eq!(
+            tool_tip_at(&ed.borrow(), 500 - 10, 300 - 10, 1.0).as_deref(),
+            Some("inv")
+        );
+        assert_eq!(
+            tool_tip_at(&ed.borrow(), ports[0].loc.x(), ports[0].loc.y(), 1.0),
+            None
+        );
+        assert_eq!(tool_tip_at(&ed.borrow(), 100, ports[0].loc.y(), 1.0), None);
         // the circuit list survives a save/load round trip
         let project = logisim_core::file::Project {
             circuits: ed.borrow().project_circuits(),
@@ -1551,14 +1642,48 @@ fn show_component_menu(editor: &Shared, area: &gtk::DrawingArea, px: (f64, f64),
     pop.popup();
 }
 
+/// `SubcircuitFactory.configureMenu`
+fn view_item(name: &str, id: u32) -> gtk::gio::MenuItem {
+    let text = logisim_core::library::circuit_strings().fmt("subcircuitViewItem", &[&name]);
+    let item = gtk::gio::MenuItem::new(Some(&text), None);
+    item.set_action_and_target_value(Some("win.view-subcircuit"), Some(&id.to_variant()));
+    item
+}
+
+/// `MemMenu.configureMenu`
+fn memory_items(menu: &gtk::gio::Menu) {
+    use logisim_core::library::STD;
+    menu.append(Some(&STD.get("ramEditMenuItem")), Some("win.edit-contents"));
+    menu.append(
+        Some(&STD.get("ramClearMenuItem")),
+        Some("win.clear-contents"),
+    );
+    menu.append(Some(&STD.get("ramLoadMenuItem")), Some("win.load-image"));
+    menu.append(Some(&STD.get("ramSaveMenuItem")), Some("win.save-image"));
+}
+
 /// The `MenuTool` popup model for the point (also selects the clicked component).
 fn build_component_menu(editor: &Shared, at: Location) -> Option<gtk::gio::Menu> {
     use gtk::gio;
     use logisim_core::circuit::Kind;
-    use logisim_core::library::{STD, TOOLS};
+    use logisim_core::library::TOOLS;
     let menu = gio::Menu::new();
     {
         let mut s = editor.borrow_mut();
+        if !s.view.is_empty() {
+            // a viewed substate: only the memory items and "view" (nothing that edits)
+            let (id, kind) = s.vc().component_at(at).map(|c| (c.id, c.kind.clone()))?;
+            match kind {
+                Kind::Ram(_) | Kind::Rom(_) => {
+                    s.selection.clear();
+                    s.selection.insert(Item::Comp(id));
+                    memory_items(&menu);
+                }
+                Kind::Subcircuit(a) => menu.append_item(&view_item(&a.name, id)),
+                _ => return None,
+            }
+            return Some(menu);
+        }
         let in_sel: Vec<u32> = s
             .selection
             .iter()
@@ -1592,29 +1717,11 @@ fn build_component_menu(editor: &Shared, at: Location) -> Option<gtk::gio::Menu>
             );
             match kind {
                 Some(Kind::Ram(_) | Kind::Rom(_)) => {
-                    // `MemMenu.configureMenu`
-                    menu.append(Some(&STD.get("ramEditMenuItem")), Some("win.edit-contents"));
-                    menu.append(
-                        Some(&STD.get("ramClearMenuItem")),
-                        Some("win.clear-contents"),
-                    );
-                    menu.append(Some(&STD.get("ramLoadMenuItem")), Some("win.load-image"));
-                    menu.append(Some(&STD.get("ramSaveMenuItem")), Some("win.save-image"));
+                    memory_items(&menu);
                 }
                 Some(Kind::Subcircuit(a)) => {
                     // `SubcircuitFactory.configureMenu`
-                    let item = gio::MenuItem::new(
-                        Some(
-                            &logisim_core::library::circuit_strings()
-                                .fmt("subcircuitViewItem", &[&a.name]),
-                        ),
-                        None,
-                    );
-                    item.set_action_and_target_value(
-                        Some("win.view-subcircuit"),
-                        Some(&a.name.to_variant()),
-                    );
-                    menu.append_item(&item);
+                    menu.append_item(&view_item(&a.name, id));
                 }
                 _ => {}
             }
@@ -1627,6 +1734,61 @@ fn build_component_menu(editor: &Shared, at: Location) -> Option<gtk::gio::Menu>
 mod popup_tests {
     use super::*;
     use logisim_core::circuit::Kind;
+
+    #[test]
+    fn a_circuit_cannot_be_put_inside_itself() {
+        let ed = state::EditorState::new();
+        let mut s = ed.borrow_mut();
+        s.add_circuit("inner");
+        s.switch_circuit("main");
+        let Some(Tool::Add(inner)) = state::subcircuit_tool(&mut s, "inner") else {
+            panic!("no tool");
+        };
+        assert!(s.can_add(&inner.kind));
+        s.circuit.add_component(
+            logisim_core::data::Location::create(300, 300, false),
+            inner.kind.clone(),
+        );
+        // the tool for "main" was picked while another circuit was shown
+        s.switch_circuit("inner");
+        assert!(!s.can_add(&inner.kind));
+        let Some(Tool::Add(main)) = state::subcircuit_tool(&mut s, "main") else {
+            panic!("no tool");
+        };
+        assert!(!s.can_add(&main.kind));
+    }
+
+    #[test]
+    fn ram_in_a_viewed_substate_can_be_edited_and_keeps_it() {
+        use logisim_core::data::Location;
+        let ed = state::EditorState::new();
+        let ram = {
+            let mut s = ed.borrow_mut();
+            s.add_circuit("ram_module");
+            let a = logisim_core::std::ram::MemAttributes::new_ram();
+            let ram = s
+                .circuit
+                .add_component(Location::create(100, 100, false), Kind::Ram(a));
+            s.switch_circuit("main");
+            let Some(Tool::Add(spec)) = state::subcircuit_tool(&mut s, "ram_module") else {
+                panic!("no tool");
+            };
+            s.circuit
+                .add_component(Location::create(300, 300, false), spec.kind);
+            ram
+        };
+        state::notify(&ed);
+        let sub = ed.borrow().circuit.components[0].id;
+        assert!(ed.borrow_mut().state_down(sub));
+        crate::memory_ui::edit_contents_with(&ed, ram, |m| m.set(7, 0x42));
+        state::state_up(&ed);
+        assert!(ed.borrow_mut().switch_circuit("ram_module"));
+        assert!(ed.borrow_mut().switch_circuit("main"));
+        state::notify(&ed);
+        assert!(ed.borrow_mut().state_down(sub));
+        let got = crate::memory_ui::read_contents(&ed, ram).unwrap().get(7);
+        assert_eq!(got, 0x42);
+    }
 
     fn labels(m: &gtk::gio::Menu) -> Vec<String> {
         (0..m.n_items())

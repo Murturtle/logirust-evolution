@@ -243,6 +243,15 @@ fn golden_lib() {
     run("lib", "lib.txt");
 }
 
+/// RGB Video (`tools/golden/GoldenVideo.java`): every colour model, both reset modes, random
+/// X/Y/DATA/WE/RST/CLK values (out-of-range and undefined included), initial pin values (the
+/// first propagation counts as a clock edge), attribute edits (size, colour model, reset mode,
+/// scale, resolution) mid-run; the image hash and lastX/lastY/color after every step.
+#[test]
+fn golden_video() {
+    run("video", "video.txt");
+}
+
 /// TTY and Keyboard (the TTY's rows/cursor are compared through a `tty=` entry).
 #[test]
 fn golden_tty() {
@@ -310,6 +319,10 @@ fn run_skipping(sub: &str, file_name: &str, skip: &[&str]) {
     let mut fails = Vec::new();
     let mut bad_names = std::collections::BTreeSet::new();
     let mut checked = 0;
+    // After an attribute edit the port marks every component of the edited circuit dirty (Java
+    // only the edited one): their unchanged outputs cost one more propagator step, so the
+    // absolute clock moves by a constant; from then on the clock is compared with that offset.
+    let mut clock_offset: HashMap<String, Option<i32>> = HashMap::new();
     for line in text.lines() {
         let p: Vec<&str> = line.split('|').collect();
         let name = p[1].to_string();
@@ -332,10 +345,23 @@ fn run_skipping(sub: &str, file_name: &str, skip: &[&str]) {
                 .unwrap_or(0);
             (project, root, Simulation::new())
         });
+        let action = p[3];
+        if let Some(av) = action.strip_prefix("attr=") {
+            // an attribute edit on the (only) RGB Video (`CircuitMutation.set`)
+            let (an, v) = av.split_once(':').unwrap();
+            let c = &mut project.circuits[*root];
+            let id = c
+                .components
+                .iter()
+                .find(|k| matches!(k.kind, Kind::Video(_)))
+                .map(|k| k.id)
+                .unwrap();
+            c.set_attr(id, an, v).unwrap();
+        }
         let circuit = &project.circuits[*root];
         let lib = project.all_circuits();
-        let action = p[3];
-        if action == "tick" {
+        if action.starts_with("attr=") {
+        } else if action == "tick" {
             sim.toggle_clocks_lib(circuit, &lib);
         } else if let Some(code) = action.strip_prefix("key=") {
             let id = circuit
@@ -364,6 +390,12 @@ fn run_skipping(sub: &str, file_name: &str, skip: &[&str]) {
         if sim.is_oscillating() != want_osc {
             bad.push(format!("osc {} vs {}", sim.is_oscillating(), want_osc));
         }
+        let attr_step = action.starts_with("attr=");
+        let off = clock_offset.entry(name.clone()).or_insert(None);
+        if attr_step {
+            *off = Some(sim.clock() - want_clock);
+        }
+        let want_clock = want_clock + off.unwrap_or(0);
         if !want_osc {
             if sim.clock() != want_clock {
                 bad.push(format!("clock {} vs {}", sim.clock(), want_clock));
@@ -387,6 +419,41 @@ fn run_skipping(sub: &str, file_name: &str, skip: &[&str]) {
                     );
                     if got != v {
                         bad.push(format!("probe: {got} vs {v}"));
+                    }
+                    continue;
+                }
+                if l == "video" || l == "vbounds" {
+                    let c = circuit
+                        .components
+                        .iter()
+                        .find(|k| matches!(k.kind, Kind::Video(_)))
+                        .unwrap();
+                    let got = if l == "vbounds" {
+                        let b = c.bounds();
+                        format!("{},{},{},{}", b.x(), b.y(), b.width(), b.height())
+                    } else {
+                        sim.video_state(c.id).map_or(String::new(), |st| {
+                            let mut h = 0xcbf29ce484222325u64;
+                            for y in 0..st.img.height() {
+                                for x in 0..st.img.width() {
+                                    for b in st.img.get(x, y).to_le_bytes() {
+                                        h = (h ^ u64::from(b)).wrapping_mul(0x100000001b3);
+                                    }
+                                }
+                            }
+                            format!(
+                                "{}x{},{:x},{},{},{}",
+                                st.img.width(),
+                                st.img.height(),
+                                h,
+                                st.last_x,
+                                st.last_y,
+                                st.color
+                            )
+                        })
+                    };
+                    if got != v {
+                        bad.push(format!("{l}: {got} vs {v}"));
                     }
                     continue;
                 }

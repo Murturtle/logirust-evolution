@@ -1,6 +1,46 @@
 //! Speed of a big user circuit: `CPU_FILE=cpu.circ cargo test --release -p logisim-core --test bench_cpu -- --ignored --nocapture`
 use std::time::Instant;
 
+/// Loads `CPU_FILE` for the fast/native benches: Telnet ports moved to 19402/19403 (never the
+/// defaults a running app may hold) and, with `CPU_IMG` (a headerless byte-per-line program),
+/// the program loaded into the 24-bit RAM so the CPU runs it.
+fn load_cpu(path: &str) -> (logisim_core::file::Project, logisim_core::sim::Simulation) {
+    let text = std::fs::read_to_string(path)
+        .unwrap()
+        .replace(
+            "name=\"Telnet\"/>",
+            "name=\"Telnet\">\n<a name=\"port\" val=\"19402\"/>\n</comp>",
+        )
+        .replace("\"port\" val=\"8000\"", "\"port\" val=\"19402\"")
+        .replace("\"port\" val=\"4000\"", "\"port\" val=\"19403\"");
+    let p = logisim_core::file::read(&text).unwrap();
+    let mut s = logisim_core::sim::Simulation::new();
+    s.set_options(p.options);
+    {
+        let lib = p.all_circuits();
+        let c = p
+            .circuits
+            .iter()
+            .find(|c| c.name == p.main)
+            .unwrap_or(&p.circuits[0]);
+        s.propagate_lib(c, &lib);
+        if let Ok(img) = std::env::var("CPU_IMG") {
+            let mut raw = b"v2.0 raw\n".to_vec();
+            raw.extend(std::fs::read(img).unwrap());
+            for k in &c.components {
+                if let logisim_core::circuit::Kind::Ram(m) = &k.kind {
+                    if m.addr_bits.width() == 24 {
+                        let d = logisim_core::std::hexfile::decode(&raw, 24, 8, None).unwrap();
+                        assert!(s.load_mem_image(c, k.id, &d.mem));
+                    }
+                }
+            }
+            s.propagate_lib(c, &lib);
+        }
+    }
+    (p, s)
+}
+
 #[test]
 #[ignore]
 fn bench_cpu() {
@@ -89,16 +129,13 @@ fn bench_cpu_fast() {
     let Ok(path) = std::env::var("CPU_FILE") else {
         return;
     };
-    let p = logisim_core::file::read_file(std::path::Path::new(&path)).unwrap();
+    let (p, mut s) = load_cpu(&path);
     let c = p
         .circuits
         .iter()
         .find(|c| c.name == p.main)
         .unwrap_or(&p.circuits[0]);
     let lib = p.all_circuits();
-    let mut s = logisim_core::sim::Simulation::new();
-    s.set_options(p.options);
-    s.propagate_lib(c, &lib);
     let t0 = Instant::now();
     let mut f = logisim_core::fastsim::FastSim::new(c, &lib, &s).unwrap();
     let (nets, ops, comb, cyclic, _) = f.stats();
@@ -123,6 +160,68 @@ fn bench_cpu_fast() {
     let secs = t.elapsed().as_secs_f64();
     println!(
         "RUST FAST {}: main={} {:.0} half-ticks/s = {:.2} kHz ({:.1} op evaluations per half tick)",
+        path,
+        c.name,
+        n as f64 / secs,
+        n as f64 / secs / 2000.0,
+        (f.stats().4 - e0) as f64 / n as f64
+    );
+    f.store(&mut s);
+}
+
+/// Native compiled mode (`FastSim::enable_native`) on the same file, measured the same way
+/// (prints the compile time; the second build of the same circuit comes from the cache):
+/// `CPU_FILE=$PWD/cpu.circ cargo test --release -p logisim-core --test bench_cpu bench_cpu_native -- --ignored --nocapture`
+#[test]
+#[ignore]
+fn bench_cpu_native() {
+    let Ok(path) = std::env::var("CPU_FILE") else {
+        return;
+    };
+    let (p, mut s) = load_cpu(&path);
+    let c = p
+        .circuits
+        .iter()
+        .find(|c| c.name == p.main)
+        .unwrap_or(&p.circuits[0]);
+    let lib = p.all_circuits();
+    let mut f = logisim_core::fastsim::FastSim::new(c, &lib, &s).unwrap();
+    let t0 = Instant::now();
+    if let Err(e) = f.enable_native() {
+        println!("native mode not available: {e}");
+        return;
+    }
+    let (ops, bytes, ms) = f.native_info().unwrap();
+    println!(
+        "native compile {:.0} ms (compiler {ms:.0} ms): {ops} of {} ops compiled, {} kB of C",
+        t0.elapsed().as_secs_f64() * 1000.0,
+        f.stats().1,
+        bytes / 1024
+    );
+    let mut g = logisim_core::fastsim::FastSim::new(c, &lib, &s).unwrap();
+    let t1 = Instant::now();
+    g.enable_native().unwrap();
+    println!(
+        "native restart (cached) {:.1} ms",
+        t1.elapsed().as_secs_f64() * 1000.0
+    );
+    for _ in 0..2000 {
+        f.toggle_clocks();
+        f.propagate();
+    }
+    let e0 = f.stats().4;
+    let t = Instant::now();
+    let mut n = 0u64;
+    while t.elapsed().as_secs_f64() < 6.0 {
+        for _ in 0..200 {
+            f.toggle_clocks();
+            f.propagate();
+            n += 1;
+        }
+    }
+    let secs = t.elapsed().as_secs_f64();
+    println!(
+        "RUST NATIVE {}: main={} {:.0} half-ticks/s = {:.2} kHz ({:.1} op evaluations per half tick)",
         path,
         c.name,
         n as f64 / secs,

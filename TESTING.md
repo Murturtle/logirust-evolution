@@ -24,7 +24,7 @@ A "major change" is anything touching the simulator, file format, drawing or a c
 ## 4. Real-Time Clock (matters for the CPU; excluded from traces)
 - [ ] Advances while the simulation runs, at top level and inside a subcircuit
 - [ ] Milliseconds and seconds variants match the system time
-- [ ] Same in accurate and fast mode
+- [ ] Same in accurate, fast and native compiled mode
 
 ## 5. Manual smoke test (GUI)
 Open `the large CPU benchmark circuit (not included)`, auto-tick, poke an input, type into the TTY/keyboard, reset, save to a copy.
@@ -37,5 +37,10 @@ Say that Windows is untested unless someone has run it.
 cpu 61 kHz, pong 97 kHz, 3 parts 1961, 50 counters 128, 801 parts 27, 4001 parts 3.6.
 A drop of more than 10% needs an explanation.
 
+Fast/native CPU benches (`tests/bench_cpu.rs`, `--ignored`, need the private CPU circuits):
+`CPU_IMG=<program file>` loads a byte-per-line program into the 24-bit RAM first; without it the CPU idles.
+`tests/fastsim_components.rs` runs every component case in fast and native mode
+(`fastsim_components_native` skips without a C compiler).
+
 ## Telnet end to end
-`crates/logisim-core/tests/telnet_echo.rs` runs three wired echo circuits (`tests/telnet/`) over real sockets and compares the accurate engine byte for byte with Java (`tests/telnet/expected.txt`, from `tools/golden/TelnetEcho.java`). Fast mode is checked for sanity only.
+`crates/logisim-core/tests/telnet_echo.rs` runs three wired echo circuits (`tests/telnet/`) over real sockets and compares the accurate engine byte for byte with Java (`tests/telnet/expected.txt`, from `tools/golden/TelnetEcho.java`). Fast mode and native compiled mode must give the same bytes.

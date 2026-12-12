@@ -75,7 +75,7 @@ pub fn open_path(editor: &Shared, path: &Path) -> Result<Vec<String>, String> {
         s.sim_reset();
         s.selection.clear();
         s.path = Some(path.to_path_buf());
-        s.dirty = false;
+        s.set_file_as_clean();
     }
     state::notify(editor);
     Ok(project.skipped)
@@ -110,10 +110,81 @@ fn save_to(editor: &Shared, path: PathBuf) -> Result<(), String> {
     {
         let mut s = editor.borrow_mut();
         s.path = Some(path);
-        s.dirty = false;
+        s.set_file_as_clean();
     }
     state::notify(editor);
     Ok(())
+}
+
+type Then = Box<dyn FnOnce()>;
+
+/// `Frame.confirmClose`: runs `then` at once when there is nothing to lose, else after the user
+/// saved (successfully) or discarded. Cancel does nothing.
+pub fn confirm_close(win: &gtk::ApplicationWindow, editor: &Shared, title: &str, then: Then) {
+    if !editor.borrow().is_file_dirty() {
+        then();
+        return;
+    }
+    // `LogisimFile.getName`
+    let name = editor
+        .borrow()
+        .path
+        .as_ref()
+        .and_then(|p| p.file_stem())
+        .map(|n| n.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "Untitled".to_string());
+    let (ed, win2) = (editor.clone(), win.clone());
+    gtk::AlertDialog::builder()
+        .modal(true)
+        .message(title)
+        .detail(state::S_GUI.fmt("confirmDiscardMessage", &[&name]))
+        .buttons([
+            state::S_GUI.get("saveOption"),
+            state::S_GUI.get("discardOption"),
+            state::S_GUI.get("cancelOption"),
+        ])
+        .default_button(0)
+        .cancel_button(2)
+        .build()
+        .choose(Some(win), gio::Cancellable::NONE, move |r| match r {
+            Ok(0) => do_save(&win2, &ed, then),
+            Ok(1) => then(),
+            _ => {}
+        });
+}
+
+/// `ProjectActions.doSave`; `then` runs only if the file was written.
+fn do_save(win: &gtk::ApplicationWindow, editor: &Shared, then: Then) {
+    let path = editor.borrow().path.clone();
+    match path {
+        Some(p) => match save_to(editor, p) {
+            Ok(()) => then(),
+            Err(e) => alert(win, "Could not save file", &e),
+        },
+        None => save_as(win, editor, then),
+    }
+}
+
+/// `ProjectActions.doSaveAs`.
+fn save_as(win: &gtk::ApplicationWindow, editor: &Shared, then: Then) {
+    let dialog = gtk::FileDialog::builder()
+        .title("Save")
+        .filters(&filters())
+        .build();
+    let (ed, win2) = (editor.clone(), win.clone());
+    dialog.save(Some(win), gio::Cancellable::NONE, move |res| {
+        if let Ok(f) = res {
+            if let Some(mut p) = f.path() {
+                if p.extension().is_none() {
+                    p.set_extension("circ");
+                }
+                match save_to(&ed, p) {
+                    Ok(()) => then(),
+                    Err(e) => alert(&win2, "Could not save file", &e),
+                }
+            }
+        }
+    });
 }
 
 fn alert(win: &gtk::ApplicationWindow, message: &str, detail: &str) {
@@ -209,12 +280,15 @@ pub fn install(win: &gtk::ApplicationWindow, editor: &Shared) {
     let show_attrs = gio::SimpleAction::new("show-attributes", None);
     show_attrs.connect_activate(|_, _| {});
     win.add_action(&show_attrs);
-    let view_sub = gio::SimpleAction::new("view-subcircuit", Some(&String::static_variant_type()));
+    let view_sub = gio::SimpleAction::new("view-subcircuit", Some(&u32::static_variant_type()));
     {
         let ed = editor.clone();
         view_sub.connect_activate(move |_, p| {
-            if let Some(name) = p.and_then(|v| v.get::<String>()) {
-                if ed.borrow_mut().switch_circuit(&name) {
+            // `SubcircuitFactory.actionPerformed`: the state of this instance, not of the
+            // circuit as listed in the project tree
+            if let Some(id) = p.and_then(|v| v.get::<u32>()) {
+                let down = ed.borrow_mut().state_down(id);
+                if down {
                     state::notify(&ed);
                 }
             }
@@ -325,22 +399,35 @@ pub fn install(win: &gtk::ApplicationWindow, editor: &Shared) {
     let new = gio::SimpleAction::new("new", None);
     {
         let ed = editor.clone();
+        let win = win.clone();
         new.connect_activate(move |_, _| {
-            {
-                let mut s = ed.borrow_mut();
-                s.circuit = Circuit::new("main");
-                s.others.clear();
-                s.cur_index = 0;
-                s.options = Default::default();
-                s.view.clear();
-                s.reclaim_sim();
-                s.sim = logisim_core::sim::Simulation::new();
-                s.states.clear();
-                s.sim_reset();
-                s.selection.clear();
-                s.path = None;
-            }
-            state::notify(&ed);
+            let ed = ed.clone();
+            let title = state::S_GUI.get("confirmCloseTitle");
+            confirm_close(
+                &win,
+                &ed.clone(),
+                &title,
+                Box::new(move || {
+                    {
+                        let mut s = ed.borrow_mut();
+                        s.circuit = Circuit::new("main");
+                        s.others.clear();
+                        s.cur_index = 0;
+                        s.options = Default::default();
+                        s.view.clear();
+                        s.reclaim_sim();
+                        s.sim = logisim_core::sim::Simulation::new();
+                        s.states.clear();
+                        s.sim_reset();
+                        s.selection.clear();
+                        s.path = None;
+                        s.undo.clear();
+                        s.redo.clear();
+                        s.set_file_as_clean();
+                    }
+                    state::notify(&ed);
+                }),
+            );
         });
     }
     win.add_action(&new);
@@ -350,30 +437,36 @@ pub fn install(win: &gtk::ApplicationWindow, editor: &Shared) {
         let ed = editor.clone();
         let win = win.clone();
         open.connect_activate(move |_, _| {
-            let dialog = gtk::FileDialog::builder()
-                .title("Open")
-                .filters(&filters())
-                .build();
-            let (ed, win2) = (ed.clone(), win.clone());
-            dialog.open(Some(&win), gio::Cancellable::NONE, move |res| {
-                if let Ok(f) = res {
-                    if let Some(p) = f.path() {
-                        match open_path(&ed, &p) {
-                            Ok(skipped) if !skipped.is_empty() => alert(
-                                &win2,
-                                "Some components are not supported yet",
-                                &format!(
-                                    "Skipped {} component(s):\n{}",
-                                    skipped.len(),
-                                    skipped.join("\n")
+            let (ed2, win3) = (ed.clone(), win.clone());
+            let title = state::S_GUI.get("confirmCloseTitle");
+            let pick: Then = Box::new(move || {
+                let (ed, win) = (ed2, win3);
+                let dialog = gtk::FileDialog::builder()
+                    .title("Open")
+                    .filters(&filters())
+                    .build();
+                let (ed, win2) = (ed.clone(), win.clone());
+                dialog.open(Some(&win), gio::Cancellable::NONE, move |res| {
+                    if let Ok(f) = res {
+                        if let Some(p) = f.path() {
+                            match open_path(&ed, &p) {
+                                Ok(skipped) if !skipped.is_empty() => alert(
+                                    &win2,
+                                    "Some components are not supported yet",
+                                    &format!(
+                                        "Skipped {} component(s):\n{}",
+                                        skipped.len(),
+                                        skipped.join("\n")
+                                    ),
                                 ),
-                            ),
-                            Ok(_) => {}
-                            Err(e) => alert(&win2, "Could not open file", &e),
+                                Ok(_) => {}
+                                Err(e) => alert(&win2, "Could not open file", &e),
+                            }
                         }
                     }
-                }
+                });
             });
+            confirm_close(&win, &ed, &title, pick);
         });
     }
     win.add_action(&open);
@@ -489,52 +582,33 @@ pub fn install(win: &gtk::ApplicationWindow, editor: &Shared) {
     }
     win.add_action(&unload);
 
-    let save_as = {
-        let ed = editor.clone();
-        let win = win.clone();
-        move || {
-            let dialog = gtk::FileDialog::builder()
-                .title("Save")
-                .filters(&filters())
-                .build();
-            let (ed, win2) = (ed.clone(), win.clone());
-            dialog.save(Some(&win), gio::Cancellable::NONE, move |res| {
-                if let Ok(f) = res {
-                    if let Some(mut p) = f.path() {
-                        if p.extension().is_none() {
-                            p.set_extension("circ");
-                        }
-                        if let Err(e) = save_to(&ed, p) {
-                            alert(&win2, "Could not save file", &e);
-                        }
-                    }
-                }
-            });
-        }
-    };
     let sa = gio::SimpleAction::new("save-as", None);
     {
-        let save_as = save_as.clone();
-        sa.connect_activate(move |_, _| save_as());
+        let (ed, win2) = (editor.clone(), win.clone());
+        sa.connect_activate(move |_, _| save_as(&win2, &ed, Box::new(|| {})));
     }
     win.add_action(&sa);
 
     let save = gio::SimpleAction::new("save", None);
     {
-        let ed = editor.clone();
-        let win = win.clone();
-        save.connect_activate(move |_, _| {
-            let path = ed.borrow().path.clone();
-            match path {
-                Some(p) => {
-                    if let Err(e) = save_to(&ed, p) {
-                        alert(&win, "Could not save file", &e);
-                    }
-                }
-                None => save_as(),
-            }
-        });
+        let (ed, win2) = (editor.clone(), win.clone());
+        save.connect_activate(move |_, _| do_save(&win2, &ed, Box::new(|| {})));
     }
     win.add_action(&save);
+
+    // `Frame.MyWindowListener.windowClosing` (`confirmClose`)
+    {
+        let ed = editor.clone();
+        win.connect_close_request(move |w| {
+            if !ed.borrow().is_file_dirty() {
+                return glib::Propagation::Proceed;
+            }
+            let w2 = w.clone();
+            let title = state::S_GUI.get("confirmCloseTitle");
+            // `destroy` does not ask again
+            confirm_close(w, &ed, &title, Box::new(move || w2.destroy()));
+            glib::Propagation::Stop
+        });
+    }
     let _ = glib::MainContext::default();
 }

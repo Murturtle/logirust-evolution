@@ -1,0 +1,5232 @@
+geom|(1000,5000)|970,4910,270,90|(1000,5000):1 (1010,5000):1 (1020,5000):1 (1040,5000):7 (1050,5000):6 (1060,5000):4 |cursor=Blinking Dot;reset=Asynchronous;color=Grayscale (4 bit);resolution=Custom;width=128;height=38;scale=2;
+tip|(1000,5000)|-8,-6|null
+tip|(1000,5000)|-8,0|Reset
+tip|(1000,5000)|-8,4|null
+tip|(1000,5000)|-8,11|null
+tip|(1000,5000)|-5,-6|null
+tip|(1000,5000)|-5,0|Reset
+tip|(1000,5000)|-5,4|Reset
+tip|(1000,5000)|-5,11|null
+tip|(1000,5000)|-2,-6|Reset
+tip|(1000,5000)|-2,0|Reset
+tip|(1000,5000)|-2,4|Reset
+tip|(1000,5000)|-2,11|null
+tip|(1000,5000)|1,-6|Reset
+tip|(1000,5000)|1,0|Clock
+tip|(1000,5000)|1,4|Reset
+tip|(1000,5000)|1,11|null
+tip|(1000,5000)|4,-6|null
+tip|(1000,5000)|4,0|Clock
+tip|(1000,5000)|4,4|Reset
+tip|(1000,5000)|4,11|null
+tip|(1000,5000)|7,-6|Clock
+tip|(1000,5000)|7,0|Clock
+tip|(1000,5000)|7,4|Clock
+tip|(1000,5000)|7,11|null
+tip|(1000,5000)|10,-6|Clock
+tip|(1000,5000)|10,0|Clock
+tip|(1000,5000)|10,4|Clock
+tip|(1000,5000)|10,11|null
+tip|(1000,5000)|13,-6|Clock
+tip|(1000,5000)|13,0|Write Enable
+tip|(1000,5000)|13,4|Clock
+tip|(1000,5000)|13,11|null
+tip|(1000,5000)|16,-6|null
+tip|(1000,5000)|16,0|Write Enable
+tip|(1000,5000)|16,4|Write Enable
+tip|(1000,5000)|16,11|null
+tip|(1000,5000)|19,-6|Write Enable
+tip|(1000,5000)|19,0|Write Enable
+tip|(1000,5000)|19,4|Write Enable
+tip|(1000,5000)|19,11|null
+tip|(1000,5000)|22,-6|Write Enable
+tip|(1000,5000)|22,0|Write Enable
+tip|(1000,5000)|22,4|Write Enable
+tip|(1000,5000)|22,11|null
+tip|(1000,5000)|25,-6|null
+tip|(1000,5000)|25,0|Write Enable
+tip|(1000,5000)|25,4|Write Enable
+tip|(1000,5000)|25,11|null
+tip|(1000,5000)|28,-6|null
+tip|(1000,5000)|28,0|Write Enable
+tip|(1000,5000)|28,4|null
+tip|(1000,5000)|28,11|null
+tip|(1000,5000)|31,-6|null
+tip|(1000,5000)|31,0|X Coordinate
+tip|(1000,5000)|31,4|null
+tip|(1000,5000)|31,11|null
+tip|(1000,5000)|34,-6|null
+tip|(1000,5000)|34,0|X Coordinate
+tip|(1000,5000)|34,4|null
+tip|(1000,5000)|34,11|null
+tip|(1000,5000)|37,-6|X Coordinate
+tip|(1000,5000)|37,0|X Coordinate
+tip|(1000,5000)|37,4|X Coordinate
+tip|(1000,5000)|37,11|null
+tip|(1000,5000)|40,-6|X Coordinate
+tip|(1000,5000)|40,0|X Coordinate
+tip|(1000,5000)|40,4|X Coordinate
+tip|(1000,5000)|40,11|null
+tip|(1000,5000)|43,-6|X Coordinate
+tip|(1000,5000)|43,0|Y Coordinate
+tip|(1000,5000)|43,4|X Coordinate
+tip|(1000,5000)|43,11|null
+tip|(1000,5000)|46,-6|null
+tip|(1000,5000)|46,0|Y Coordinate
+tip|(1000,5000)|46,4|Y Coordinate
+tip|(1000,5000)|46,11|null
+tip|(1000,5000)|49,-6|Y Coordinate
+tip|(1000,5000)|49,0|Y Coordinate
+tip|(1000,5000)|49,4|Y Coordinate
+tip|(1000,5000)|49,11|null
+tip|(1000,5000)|52,-6|Y Coordinate
+tip|(1000,5000)|52,0|Data in Grayscale (4 bit) format
+tip|(1000,5000)|52,4|Y Coordinate
+tip|(1000,5000)|52,11|null
+tip|(1000,5000)|55,-6|null
+tip|(1000,5000)|55,0|Data in Grayscale (4 bit) format
+tip|(1000,5000)|55,4|Data in Grayscale (4 bit) format
+tip|(1000,5000)|55,11|null
+tip|(1000,5000)|58,-6|Data in Grayscale (4 bit) format
+tip|(1000,5000)|58,0|Data in Grayscale (4 bit) format
+tip|(1000,5000)|58,4|Data in Grayscale (4 bit) format
+tip|(1000,5000)|58,11|null
+tip|(1000,5000)|61,-6|Data in Grayscale (4 bit) format
+tip|(1000,5000)|61,0|Data in Grayscale (4 bit) format
+tip|(1000,5000)|61,4|Data in Grayscale (4 bit) format
+tip|(1000,5000)|61,11|null
+tip|(1000,5000)|64,-6|null
+tip|(1000,5000)|64,0|Data in Grayscale (4 bit) format
+tip|(1000,5000)|64,4|Data in Grayscale (4 bit) format
+tip|(1000,5000)|64,11|null
+tip|(1000,5000)|67,-6|null
+tip|(1000,5000)|67,0|Data in Grayscale (4 bit) format
+tip|(1000,5000)|67,4|null
+tip|(1000,5000)|67,11|null
+tip|(1000,5000)|70,-6|null
+tip|(1000,5000)|70,0|null
+tip|(1000,5000)|70,4|null
+tip|(1000,5000)|70,11|null
+geom|(6000,5000)|5970,2826,3854,2174|(6000,5000):1 (6010,5000):1 (6020,5000):1 (6040,5000):11 (6050,5000):11 (6060,5000):24 |cursor=Blinking Dot;reset=Asynchronous;color=888 RGB (24 bit);resolution=1920x1080;scale=2;
+tip|(6000,5000)|-8,-6|null
+tip|(6000,5000)|-8,0|Reset
+tip|(6000,5000)|-8,4|null
+tip|(6000,5000)|-8,11|null
+tip|(6000,5000)|-5,-6|null
+tip|(6000,5000)|-5,0|Reset
+tip|(6000,5000)|-5,4|Reset
+tip|(6000,5000)|-5,11|null
+tip|(6000,5000)|-2,-6|Reset
+tip|(6000,5000)|-2,0|Reset
+tip|(6000,5000)|-2,4|Reset
+tip|(6000,5000)|-2,11|null
+tip|(6000,5000)|1,-6|Reset
+tip|(6000,5000)|1,0|Clock
+tip|(6000,5000)|1,4|Reset
+tip|(6000,5000)|1,11|null
+tip|(6000,5000)|4,-6|null
+tip|(6000,5000)|4,0|Clock
+tip|(6000,5000)|4,4|Reset
+tip|(6000,5000)|4,11|null
+tip|(6000,5000)|7,-6|Clock
+tip|(6000,5000)|7,0|Clock
+tip|(6000,5000)|7,4|Clock
+tip|(6000,5000)|7,11|null
+tip|(6000,5000)|10,-6|Clock
+tip|(6000,5000)|10,0|Clock
+tip|(6000,5000)|10,4|Clock
+tip|(6000,5000)|10,11|null
+tip|(6000,5000)|13,-6|Clock
+tip|(6000,5000)|13,0|Write Enable
+tip|(6000,5000)|13,4|Clock
+tip|(6000,5000)|13,11|null
+tip|(6000,5000)|16,-6|null
+tip|(6000,5000)|16,0|Write Enable
+tip|(6000,5000)|16,4|Write Enable
+tip|(6000,5000)|16,11|null
+tip|(6000,5000)|19,-6|Write Enable
+tip|(6000,5000)|19,0|Write Enable
+tip|(6000,5000)|19,4|Write Enable
+tip|(6000,5000)|19,11|null
+tip|(6000,5000)|22,-6|Write Enable
+tip|(6000,5000)|22,0|Write Enable
+tip|(6000,5000)|22,4|Write Enable
+tip|(6000,5000)|22,11|null
+tip|(6000,5000)|25,-6|null
+tip|(6000,5000)|25,0|Write Enable
+tip|(6000,5000)|25,4|Write Enable
+tip|(6000,5000)|25,11|null
+tip|(6000,5000)|28,-6|null
+tip|(6000,5000)|28,0|Write Enable
+tip|(6000,5000)|28,4|null
+tip|(6000,5000)|28,11|null
+tip|(6000,5000)|31,-6|null
+tip|(6000,5000)|31,0|X Coordinate
+tip|(6000,5000)|31,4|null
+tip|(6000,5000)|31,11|null
+tip|(6000,5000)|34,-6|null
+tip|(6000,5000)|34,0|X Coordinate
+tip|(6000,5000)|34,4|null
+tip|(6000,5000)|34,11|null
+tip|(6000,5000)|37,-6|X Coordinate
+tip|(6000,5000)|37,0|X Coordinate
+tip|(6000,5000)|37,4|X Coordinate
+tip|(6000,5000)|37,11|null
+tip|(6000,5000)|40,-6|X Coordinate
+tip|(6000,5000)|40,0|X Coordinate
+tip|(6000,5000)|40,4|X Coordinate
+tip|(6000,5000)|40,11|null
+tip|(6000,5000)|43,-6|X Coordinate
+tip|(6000,5000)|43,0|Y Coordinate
+tip|(6000,5000)|43,4|X Coordinate
+tip|(6000,5000)|43,11|null
+tip|(6000,5000)|46,-6|null
+tip|(6000,5000)|46,0|Y Coordinate
+tip|(6000,5000)|46,4|Y Coordinate
+tip|(6000,5000)|46,11|null
+tip|(6000,5000)|49,-6|Y Coordinate
+tip|(6000,5000)|49,0|Y Coordinate
+tip|(6000,5000)|49,4|Y Coordinate
+tip|(6000,5000)|49,11|null
+tip|(6000,5000)|52,-6|Y Coordinate
+tip|(6000,5000)|52,0|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|52,4|Y Coordinate
+tip|(6000,5000)|52,11|null
+tip|(6000,5000)|55,-6|null
+tip|(6000,5000)|55,0|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|55,4|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|55,11|null
+tip|(6000,5000)|58,-6|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|58,0|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|58,4|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|58,11|null
+tip|(6000,5000)|61,-6|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|61,0|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|61,4|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|61,11|null
+tip|(6000,5000)|64,-6|null
+tip|(6000,5000)|64,0|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|64,4|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|64,11|null
+tip|(6000,5000)|67,-6|null
+tip|(6000,5000)|67,0|Data in 888 RGB (24 bit) format
+tip|(6000,5000)|67,4|null
+tip|(6000,5000)|67,11|null
+tip|(6000,5000)|70,-6|null
+tip|(6000,5000)|70,0|null
+tip|(6000,5000)|70,4|null
+tip|(6000,5000)|70,11|null
+geom|(11000,5000)|10970,4218,782,782|(11000,5000):1 (11010,5000):1 (11020,5000):1 (11040,5000):7 (11050,5000):7 (11060,5000):16 |cursor=No Cursor;reset=Asynchronous;color=565 RGB (16 bit);resolution=128x128;scale=6;
+tip|(11000,5000)|-8,-6|null
+tip|(11000,5000)|-8,0|Reset
+tip|(11000,5000)|-8,4|null
+tip|(11000,5000)|-8,11|null
+tip|(11000,5000)|-5,-6|null
+tip|(11000,5000)|-5,0|Reset
+tip|(11000,5000)|-5,4|Reset
+tip|(11000,5000)|-5,11|null
+tip|(11000,5000)|-2,-6|Reset
+tip|(11000,5000)|-2,0|Reset
+tip|(11000,5000)|-2,4|Reset
+tip|(11000,5000)|-2,11|null
+tip|(11000,5000)|1,-6|Reset
+tip|(11000,5000)|1,0|Clock
+tip|(11000,5000)|1,4|Reset
+tip|(11000,5000)|1,11|null
+tip|(11000,5000)|4,-6|null
+tip|(11000,5000)|4,0|Clock
+tip|(11000,5000)|4,4|Reset
+tip|(11000,5000)|4,11|null
+tip|(11000,5000)|7,-6|Clock
+tip|(11000,5000)|7,0|Clock
+tip|(11000,5000)|7,4|Clock
+tip|(11000,5000)|7,11|null
+tip|(11000,5000)|10,-6|Clock
+tip|(11000,5000)|10,0|Clock
+tip|(11000,5000)|10,4|Clock
+tip|(11000,5000)|10,11|null
+tip|(11000,5000)|13,-6|Clock
+tip|(11000,5000)|13,0|Write Enable
+tip|(11000,5000)|13,4|Clock
+tip|(11000,5000)|13,11|null
+tip|(11000,5000)|16,-6|null
+tip|(11000,5000)|16,0|Write Enable
+tip|(11000,5000)|16,4|Write Enable
+tip|(11000,5000)|16,11|null
+tip|(11000,5000)|19,-6|Write Enable
+tip|(11000,5000)|19,0|Write Enable
+tip|(11000,5000)|19,4|Write Enable
+tip|(11000,5000)|19,11|null
+tip|(11000,5000)|22,-6|Write Enable
+tip|(11000,5000)|22,0|Write Enable
+tip|(11000,5000)|22,4|Write Enable
+tip|(11000,5000)|22,11|null
+tip|(11000,5000)|25,-6|null
+tip|(11000,5000)|25,0|Write Enable
+tip|(11000,5000)|25,4|Write Enable
+tip|(11000,5000)|25,11|null
+tip|(11000,5000)|28,-6|null
+tip|(11000,5000)|28,0|Write Enable
+tip|(11000,5000)|28,4|null
+tip|(11000,5000)|28,11|null
+tip|(11000,5000)|31,-6|null
+tip|(11000,5000)|31,0|X Coordinate
+tip|(11000,5000)|31,4|null
+tip|(11000,5000)|31,11|null
+tip|(11000,5000)|34,-6|null
+tip|(11000,5000)|34,0|X Coordinate
+tip|(11000,5000)|34,4|null
+tip|(11000,5000)|34,11|null
+tip|(11000,5000)|37,-6|X Coordinate
+tip|(11000,5000)|37,0|X Coordinate
+tip|(11000,5000)|37,4|X Coordinate
+tip|(11000,5000)|37,11|null
+tip|(11000,5000)|40,-6|X Coordinate
+tip|(11000,5000)|40,0|X Coordinate
+tip|(11000,5000)|40,4|X Coordinate
+tip|(11000,5000)|40,11|null
+tip|(11000,5000)|43,-6|X Coordinate
+tip|(11000,5000)|43,0|Y Coordinate
+tip|(11000,5000)|43,4|X Coordinate
+tip|(11000,5000)|43,11|null
+tip|(11000,5000)|46,-6|null
+tip|(11000,5000)|46,0|Y Coordinate
+tip|(11000,5000)|46,4|Y Coordinate
+tip|(11000,5000)|46,11|null
+tip|(11000,5000)|49,-6|Y Coordinate
+tip|(11000,5000)|49,0|Y Coordinate
+tip|(11000,5000)|49,4|Y Coordinate
+tip|(11000,5000)|49,11|null
+tip|(11000,5000)|52,-6|Y Coordinate
+tip|(11000,5000)|52,0|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|52,4|Y Coordinate
+tip|(11000,5000)|52,11|null
+tip|(11000,5000)|55,-6|null
+tip|(11000,5000)|55,0|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|55,4|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|55,11|null
+tip|(11000,5000)|58,-6|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|58,0|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|58,4|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|58,11|null
+tip|(11000,5000)|61,-6|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|61,0|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|61,4|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|61,11|null
+tip|(11000,5000)|64,-6|null
+tip|(11000,5000)|64,0|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|64,4|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|64,11|null
+tip|(11000,5000)|67,-6|null
+tip|(11000,5000)|67,0|Data in 565 RGB (16 bit) format
+tip|(11000,5000)|67,4|null
+tip|(11000,5000)|67,11|null
+tip|(11000,5000)|70,-6|null
+tip|(11000,5000)|70,0|null
+tip|(11000,5000)|70,4|null
+tip|(11000,5000)|70,11|null
+geom|(16000,5000)|15970,4730,270,270|(16000,5000):1 (16010,5000):1 (16020,5000):1 (16040,5000):7 (16050,5000):7 (16060,5000):15 |cursor=Blinking Dot;reset=Synchronous;color=555 RGB (15 bit);resolution=128x128;scale=2;
+tip|(16000,5000)|-8,-6|null
+tip|(16000,5000)|-8,0|Reset
+tip|(16000,5000)|-8,4|null
+tip|(16000,5000)|-8,11|null
+tip|(16000,5000)|-5,-6|null
+tip|(16000,5000)|-5,0|Reset
+tip|(16000,5000)|-5,4|Reset
+tip|(16000,5000)|-5,11|null
+tip|(16000,5000)|-2,-6|Reset
+tip|(16000,5000)|-2,0|Reset
+tip|(16000,5000)|-2,4|Reset
+tip|(16000,5000)|-2,11|null
+tip|(16000,5000)|1,-6|Reset
+tip|(16000,5000)|1,0|Clock
+tip|(16000,5000)|1,4|Reset
+tip|(16000,5000)|1,11|null
+tip|(16000,5000)|4,-6|null
+tip|(16000,5000)|4,0|Clock
+tip|(16000,5000)|4,4|Reset
+tip|(16000,5000)|4,11|null
+tip|(16000,5000)|7,-6|Clock
+tip|(16000,5000)|7,0|Clock
+tip|(16000,5000)|7,4|Clock
+tip|(16000,5000)|7,11|null
+tip|(16000,5000)|10,-6|Clock
+tip|(16000,5000)|10,0|Clock
+tip|(16000,5000)|10,4|Clock
+tip|(16000,5000)|10,11|null
+tip|(16000,5000)|13,-6|Clock
+tip|(16000,5000)|13,0|Write Enable
+tip|(16000,5000)|13,4|Clock
+tip|(16000,5000)|13,11|null
+tip|(16000,5000)|16,-6|null
+tip|(16000,5000)|16,0|Write Enable
+tip|(16000,5000)|16,4|Write Enable
+tip|(16000,5000)|16,11|null
+tip|(16000,5000)|19,-6|Write Enable
+tip|(16000,5000)|19,0|Write Enable
+tip|(16000,5000)|19,4|Write Enable
+tip|(16000,5000)|19,11|null
+tip|(16000,5000)|22,-6|Write Enable
+tip|(16000,5000)|22,0|Write Enable
+tip|(16000,5000)|22,4|Write Enable
+tip|(16000,5000)|22,11|null
+tip|(16000,5000)|25,-6|null
+tip|(16000,5000)|25,0|Write Enable
+tip|(16000,5000)|25,4|Write Enable
+tip|(16000,5000)|25,11|null
+tip|(16000,5000)|28,-6|null
+tip|(16000,5000)|28,0|Write Enable
+tip|(16000,5000)|28,4|null
+tip|(16000,5000)|28,11|null
+tip|(16000,5000)|31,-6|null
+tip|(16000,5000)|31,0|X Coordinate
+tip|(16000,5000)|31,4|null
+tip|(16000,5000)|31,11|null
+tip|(16000,5000)|34,-6|null
+tip|(16000,5000)|34,0|X Coordinate
+tip|(16000,5000)|34,4|null
+tip|(16000,5000)|34,11|null
+tip|(16000,5000)|37,-6|X Coordinate
+tip|(16000,5000)|37,0|X Coordinate
+tip|(16000,5000)|37,4|X Coordinate
+tip|(16000,5000)|37,11|null
+tip|(16000,5000)|40,-6|X Coordinate
+tip|(16000,5000)|40,0|X Coordinate
+tip|(16000,5000)|40,4|X Coordinate
+tip|(16000,5000)|40,11|null
+tip|(16000,5000)|43,-6|X Coordinate
+tip|(16000,5000)|43,0|Y Coordinate
+tip|(16000,5000)|43,4|X Coordinate
+tip|(16000,5000)|43,11|null
+tip|(16000,5000)|46,-6|null
+tip|(16000,5000)|46,0|Y Coordinate
+tip|(16000,5000)|46,4|Y Coordinate
+tip|(16000,5000)|46,11|null
+tip|(16000,5000)|49,-6|Y Coordinate
+tip|(16000,5000)|49,0|Y Coordinate
+tip|(16000,5000)|49,4|Y Coordinate
+tip|(16000,5000)|49,11|null
+tip|(16000,5000)|52,-6|Y Coordinate
+tip|(16000,5000)|52,0|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|52,4|Y Coordinate
+tip|(16000,5000)|52,11|null
+tip|(16000,5000)|55,-6|null
+tip|(16000,5000)|55,0|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|55,4|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|55,11|null
+tip|(16000,5000)|58,-6|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|58,0|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|58,4|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|58,11|null
+tip|(16000,5000)|61,-6|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|61,0|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|61,4|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|61,11|null
+tip|(16000,5000)|64,-6|null
+tip|(16000,5000)|64,0|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|64,4|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|64,11|null
+tip|(16000,5000)|67,-6|null
+tip|(16000,5000)|67,0|Data in 555 RGB (15 bit) format
+tip|(16000,5000)|67,4|null
+tip|(16000,5000)|67,11|null
+tip|(16000,5000)|70,-6|null
+tip|(16000,5000)|70,0|null
+tip|(16000,5000)|70,4|null
+tip|(16000,5000)|70,11|null
+geom|(21000,5000)|20970,4404,6230,596|(21000,5000):1 (21010,5000):1 (21020,5000):1 (21040,5000):12 (21050,5000):8 (21060,5000):24 |cursor=No Cursor;reset=Synchronous;color=888 RGB (24 bit);resolution=Custom;width=2072;height=194;scale=3;
+tip|(21000,5000)|-8,-6|null
+tip|(21000,5000)|-8,0|Reset
+tip|(21000,5000)|-8,4|null
+tip|(21000,5000)|-8,11|null
+tip|(21000,5000)|-5,-6|null
+tip|(21000,5000)|-5,0|Reset
+tip|(21000,5000)|-5,4|Reset
+tip|(21000,5000)|-5,11|null
+tip|(21000,5000)|-2,-6|Reset
+tip|(21000,5000)|-2,0|Reset
+tip|(21000,5000)|-2,4|Reset
+tip|(21000,5000)|-2,11|null
+tip|(21000,5000)|1,-6|Reset
+tip|(21000,5000)|1,0|Clock
+tip|(21000,5000)|1,4|Reset
+tip|(21000,5000)|1,11|null
+tip|(21000,5000)|4,-6|null
+tip|(21000,5000)|4,0|Clock
+tip|(21000,5000)|4,4|Reset
+tip|(21000,5000)|4,11|null
+tip|(21000,5000)|7,-6|Clock
+tip|(21000,5000)|7,0|Clock
+tip|(21000,5000)|7,4|Clock
+tip|(21000,5000)|7,11|null
+tip|(21000,5000)|10,-6|Clock
+tip|(21000,5000)|10,0|Clock
+tip|(21000,5000)|10,4|Clock
+tip|(21000,5000)|10,11|null
+tip|(21000,5000)|13,-6|Clock
+tip|(21000,5000)|13,0|Write Enable
+tip|(21000,5000)|13,4|Clock
+tip|(21000,5000)|13,11|null
+tip|(21000,5000)|16,-6|null
+tip|(21000,5000)|16,0|Write Enable
+tip|(21000,5000)|16,4|Write Enable
+tip|(21000,5000)|16,11|null
+tip|(21000,5000)|19,-6|Write Enable
+tip|(21000,5000)|19,0|Write Enable
+tip|(21000,5000)|19,4|Write Enable
+tip|(21000,5000)|19,11|null
+tip|(21000,5000)|22,-6|Write Enable
+tip|(21000,5000)|22,0|Write Enable
+tip|(21000,5000)|22,4|Write Enable
+tip|(21000,5000)|22,11|null
+tip|(21000,5000)|25,-6|null
+tip|(21000,5000)|25,0|Write Enable
+tip|(21000,5000)|25,4|Write Enable
+tip|(21000,5000)|25,11|null
+tip|(21000,5000)|28,-6|null
+tip|(21000,5000)|28,0|Write Enable
+tip|(21000,5000)|28,4|null
+tip|(21000,5000)|28,11|null
+tip|(21000,5000)|31,-6|null
+tip|(21000,5000)|31,0|X Coordinate
+tip|(21000,5000)|31,4|null
+tip|(21000,5000)|31,11|null
+tip|(21000,5000)|34,-6|null
+tip|(21000,5000)|34,0|X Coordinate
+tip|(21000,5000)|34,4|null
+tip|(21000,5000)|34,11|null
+tip|(21000,5000)|37,-6|X Coordinate
+tip|(21000,5000)|37,0|X Coordinate
+tip|(21000,5000)|37,4|X Coordinate
+tip|(21000,5000)|37,11|null
+tip|(21000,5000)|40,-6|X Coordinate
+tip|(21000,5000)|40,0|X Coordinate
+tip|(21000,5000)|40,4|X Coordinate
+tip|(21000,5000)|40,11|null
+tip|(21000,5000)|43,-6|X Coordinate
+tip|(21000,5000)|43,0|Y Coordinate
+tip|(21000,5000)|43,4|X Coordinate
+tip|(21000,5000)|43,11|null
+tip|(21000,5000)|46,-6|null
+tip|(21000,5000)|46,0|Y Coordinate
+tip|(21000,5000)|46,4|Y Coordinate
+tip|(21000,5000)|46,11|null
+tip|(21000,5000)|49,-6|Y Coordinate
+tip|(21000,5000)|49,0|Y Coordinate
+tip|(21000,5000)|49,4|Y Coordinate
+tip|(21000,5000)|49,11|null
+tip|(21000,5000)|52,-6|Y Coordinate
+tip|(21000,5000)|52,0|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|52,4|Y Coordinate
+tip|(21000,5000)|52,11|null
+tip|(21000,5000)|55,-6|null
+tip|(21000,5000)|55,0|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|55,4|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|55,11|null
+tip|(21000,5000)|58,-6|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|58,0|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|58,4|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|58,11|null
+tip|(21000,5000)|61,-6|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|61,0|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|61,4|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|61,11|null
+tip|(21000,5000)|64,-6|null
+tip|(21000,5000)|64,0|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|64,4|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|64,11|null
+tip|(21000,5000)|67,-6|null
+tip|(21000,5000)|67,0|Data in 888 RGB (24 bit) format
+tip|(21000,5000)|67,4|null
+tip|(21000,5000)|67,11|null
+tip|(21000,5000)|70,-6|null
+tip|(21000,5000)|70,0|null
+tip|(21000,5000)|70,4|null
+tip|(21000,5000)|70,11|null
+geom|(26000,5000)|25970,4730,4808,270|(26000,5000):1 (26010,5000):1 (26020,5000):1 (26040,5000):12 (26050,5000):7 (26060,5000):4 |cursor=Blinking Dot;reset=Asynchronous;color=Grayscale (4 bit);resolution=Custom;width=2397;height=128;scale=2;
+tip|(26000,5000)|-8,-6|null
+tip|(26000,5000)|-8,0|Reset
+tip|(26000,5000)|-8,4|null
+tip|(26000,5000)|-8,11|null
+tip|(26000,5000)|-5,-6|null
+tip|(26000,5000)|-5,0|Reset
+tip|(26000,5000)|-5,4|Reset
+tip|(26000,5000)|-5,11|null
+tip|(26000,5000)|-2,-6|Reset
+tip|(26000,5000)|-2,0|Reset
+tip|(26000,5000)|-2,4|Reset
+tip|(26000,5000)|-2,11|null
+tip|(26000,5000)|1,-6|Reset
+tip|(26000,5000)|1,0|Clock
+tip|(26000,5000)|1,4|Reset
+tip|(26000,5000)|1,11|null
+tip|(26000,5000)|4,-6|null
+tip|(26000,5000)|4,0|Clock
+tip|(26000,5000)|4,4|Reset
+tip|(26000,5000)|4,11|null
+tip|(26000,5000)|7,-6|Clock
+tip|(26000,5000)|7,0|Clock
+tip|(26000,5000)|7,4|Clock
+tip|(26000,5000)|7,11|null
+tip|(26000,5000)|10,-6|Clock
+tip|(26000,5000)|10,0|Clock
+tip|(26000,5000)|10,4|Clock
+tip|(26000,5000)|10,11|null
+tip|(26000,5000)|13,-6|Clock
+tip|(26000,5000)|13,0|Write Enable
+tip|(26000,5000)|13,4|Clock
+tip|(26000,5000)|13,11|null
+tip|(26000,5000)|16,-6|null
+tip|(26000,5000)|16,0|Write Enable
+tip|(26000,5000)|16,4|Write Enable
+tip|(26000,5000)|16,11|null
+tip|(26000,5000)|19,-6|Write Enable
+tip|(26000,5000)|19,0|Write Enable
+tip|(26000,5000)|19,4|Write Enable
+tip|(26000,5000)|19,11|null
+tip|(26000,5000)|22,-6|Write Enable
+tip|(26000,5000)|22,0|Write Enable
+tip|(26000,5000)|22,4|Write Enable
+tip|(26000,5000)|22,11|null
+tip|(26000,5000)|25,-6|null
+tip|(26000,5000)|25,0|Write Enable
+tip|(26000,5000)|25,4|Write Enable
+tip|(26000,5000)|25,11|null
+tip|(26000,5000)|28,-6|null
+tip|(26000,5000)|28,0|Write Enable
+tip|(26000,5000)|28,4|null
+tip|(26000,5000)|28,11|null
+tip|(26000,5000)|31,-6|null
+tip|(26000,5000)|31,0|X Coordinate
+tip|(26000,5000)|31,4|null
+tip|(26000,5000)|31,11|null
+tip|(26000,5000)|34,-6|null
+tip|(26000,5000)|34,0|X Coordinate
+tip|(26000,5000)|34,4|null
+tip|(26000,5000)|34,11|null
+tip|(26000,5000)|37,-6|X Coordinate
+tip|(26000,5000)|37,0|X Coordinate
+tip|(26000,5000)|37,4|X Coordinate
+tip|(26000,5000)|37,11|null
+tip|(26000,5000)|40,-6|X Coordinate
+tip|(26000,5000)|40,0|X Coordinate
+tip|(26000,5000)|40,4|X Coordinate
+tip|(26000,5000)|40,11|null
+tip|(26000,5000)|43,-6|X Coordinate
+tip|(26000,5000)|43,0|Y Coordinate
+tip|(26000,5000)|43,4|X Coordinate
+tip|(26000,5000)|43,11|null
+tip|(26000,5000)|46,-6|null
+tip|(26000,5000)|46,0|Y Coordinate
+tip|(26000,5000)|46,4|Y Coordinate
+tip|(26000,5000)|46,11|null
+tip|(26000,5000)|49,-6|Y Coordinate
+tip|(26000,5000)|49,0|Y Coordinate
+tip|(26000,5000)|49,4|Y Coordinate
+tip|(26000,5000)|49,11|null
+tip|(26000,5000)|52,-6|Y Coordinate
+tip|(26000,5000)|52,0|Data in Grayscale (4 bit) format
+tip|(26000,5000)|52,4|Y Coordinate
+tip|(26000,5000)|52,11|null
+tip|(26000,5000)|55,-6|null
+tip|(26000,5000)|55,0|Data in Grayscale (4 bit) format
+tip|(26000,5000)|55,4|Data in Grayscale (4 bit) format
+tip|(26000,5000)|55,11|null
+tip|(26000,5000)|58,-6|Data in Grayscale (4 bit) format
+tip|(26000,5000)|58,0|Data in Grayscale (4 bit) format
+tip|(26000,5000)|58,4|Data in Grayscale (4 bit) format
+tip|(26000,5000)|58,11|null
+tip|(26000,5000)|61,-6|Data in Grayscale (4 bit) format
+tip|(26000,5000)|61,0|Data in Grayscale (4 bit) format
+tip|(26000,5000)|61,4|Data in Grayscale (4 bit) format
+tip|(26000,5000)|61,11|null
+tip|(26000,5000)|64,-6|null
+tip|(26000,5000)|64,0|Data in Grayscale (4 bit) format
+tip|(26000,5000)|64,4|Data in Grayscale (4 bit) format
+tip|(26000,5000)|64,11|null
+tip|(26000,5000)|67,-6|null
+tip|(26000,5000)|67,0|Data in Grayscale (4 bit) format
+tip|(26000,5000)|67,4|null
+tip|(26000,5000)|67,11|null
+tip|(26000,5000)|70,-6|null
+tip|(26000,5000)|70,0|null
+tip|(26000,5000)|70,4|null
+tip|(26000,5000)|70,11|null
+geom|(31000,5000)|30970,4730,270,270|(31000,5000):1 (31010,5000):1 (31020,5000):1 (31040,5000):7 (31050,5000):7 (31060,5000):24 |cursor=Blinking Dot;reset=Asynchronous;color=888 RGB (24 bit);resolution=128x128;scale=2;
+tip|(31000,5000)|-8,-6|null
+tip|(31000,5000)|-8,0|Reset
+tip|(31000,5000)|-8,4|null
+tip|(31000,5000)|-8,11|null
+tip|(31000,5000)|-5,-6|null
+tip|(31000,5000)|-5,0|Reset
+tip|(31000,5000)|-5,4|Reset
+tip|(31000,5000)|-5,11|null
+tip|(31000,5000)|-2,-6|Reset
+tip|(31000,5000)|-2,0|Reset
+tip|(31000,5000)|-2,4|Reset
+tip|(31000,5000)|-2,11|null
+tip|(31000,5000)|1,-6|Reset
+tip|(31000,5000)|1,0|Clock
+tip|(31000,5000)|1,4|Reset
+tip|(31000,5000)|1,11|null
+tip|(31000,5000)|4,-6|null
+tip|(31000,5000)|4,0|Clock
+tip|(31000,5000)|4,4|Reset
+tip|(31000,5000)|4,11|null
+tip|(31000,5000)|7,-6|Clock
+tip|(31000,5000)|7,0|Clock
+tip|(31000,5000)|7,4|Clock
+tip|(31000,5000)|7,11|null
+tip|(31000,5000)|10,-6|Clock
+tip|(31000,5000)|10,0|Clock
+tip|(31000,5000)|10,4|Clock
+tip|(31000,5000)|10,11|null
+tip|(31000,5000)|13,-6|Clock
+tip|(31000,5000)|13,0|Write Enable
+tip|(31000,5000)|13,4|Clock
+tip|(31000,5000)|13,11|null
+tip|(31000,5000)|16,-6|null
+tip|(31000,5000)|16,0|Write Enable
+tip|(31000,5000)|16,4|Write Enable
+tip|(31000,5000)|16,11|null
+tip|(31000,5000)|19,-6|Write Enable
+tip|(31000,5000)|19,0|Write Enable
+tip|(31000,5000)|19,4|Write Enable
+tip|(31000,5000)|19,11|null
+tip|(31000,5000)|22,-6|Write Enable
+tip|(31000,5000)|22,0|Write Enable
+tip|(31000,5000)|22,4|Write Enable
+tip|(31000,5000)|22,11|null
+tip|(31000,5000)|25,-6|null
+tip|(31000,5000)|25,0|Write Enable
+tip|(31000,5000)|25,4|Write Enable
+tip|(31000,5000)|25,11|null
+tip|(31000,5000)|28,-6|null
+tip|(31000,5000)|28,0|Write Enable
+tip|(31000,5000)|28,4|null
+tip|(31000,5000)|28,11|null
+tip|(31000,5000)|31,-6|null
+tip|(31000,5000)|31,0|X Coordinate
+tip|(31000,5000)|31,4|null
+tip|(31000,5000)|31,11|null
+tip|(31000,5000)|34,-6|null
+tip|(31000,5000)|34,0|X Coordinate
+tip|(31000,5000)|34,4|null
+tip|(31000,5000)|34,11|null
+tip|(31000,5000)|37,-6|X Coordinate
+tip|(31000,5000)|37,0|X Coordinate
+tip|(31000,5000)|37,4|X Coordinate
+tip|(31000,5000)|37,11|null
+tip|(31000,5000)|40,-6|X Coordinate
+tip|(31000,5000)|40,0|X Coordinate
+tip|(31000,5000)|40,4|X Coordinate
+tip|(31000,5000)|40,11|null
+tip|(31000,5000)|43,-6|X Coordinate
+tip|(31000,5000)|43,0|Y Coordinate
+tip|(31000,5000)|43,4|X Coordinate
+tip|(31000,5000)|43,11|null
+tip|(31000,5000)|46,-6|null
+tip|(31000,5000)|46,0|Y Coordinate
+tip|(31000,5000)|46,4|Y Coordinate
+tip|(31000,5000)|46,11|null
+tip|(31000,5000)|49,-6|Y Coordinate
+tip|(31000,5000)|49,0|Y Coordinate
+tip|(31000,5000)|49,4|Y Coordinate
+tip|(31000,5000)|49,11|null
+tip|(31000,5000)|52,-6|Y Coordinate
+tip|(31000,5000)|52,0|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|52,4|Y Coordinate
+tip|(31000,5000)|52,11|null
+tip|(31000,5000)|55,-6|null
+tip|(31000,5000)|55,0|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|55,4|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|55,11|null
+tip|(31000,5000)|58,-6|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|58,0|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|58,4|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|58,11|null
+tip|(31000,5000)|61,-6|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|61,0|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|61,4|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|61,11|null
+tip|(31000,5000)|64,-6|null
+tip|(31000,5000)|64,0|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|64,4|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|64,11|null
+tip|(31000,5000)|67,-6|null
+tip|(31000,5000)|67,0|Data in 888 RGB (24 bit) format
+tip|(31000,5000)|67,4|null
+tip|(31000,5000)|67,11|null
+tip|(31000,5000)|70,-6|null
+tip|(31000,5000)|70,0|null
+tip|(31000,5000)|70,4|null
+tip|(31000,5000)|70,11|null
+geom|(36000,5000)|35970,4730,270,270|(36000,5000):1 (36010,5000):1 (36020,5000):1 (36040,5000):7 (36050,5000):7 (36060,5000):15 |cursor=Blinking Dot;reset=Asynchronous;color=555 RGB (15 bit);resolution=128x128;scale=2;
+tip|(36000,5000)|-8,-6|null
+tip|(36000,5000)|-8,0|Reset
+tip|(36000,5000)|-8,4|null
+tip|(36000,5000)|-8,11|null
+tip|(36000,5000)|-5,-6|null
+tip|(36000,5000)|-5,0|Reset
+tip|(36000,5000)|-5,4|Reset
+tip|(36000,5000)|-5,11|null
+tip|(36000,5000)|-2,-6|Reset
+tip|(36000,5000)|-2,0|Reset
+tip|(36000,5000)|-2,4|Reset
+tip|(36000,5000)|-2,11|null
+tip|(36000,5000)|1,-6|Reset
+tip|(36000,5000)|1,0|Clock
+tip|(36000,5000)|1,4|Reset
+tip|(36000,5000)|1,11|null
+tip|(36000,5000)|4,-6|null
+tip|(36000,5000)|4,0|Clock
+tip|(36000,5000)|4,4|Reset
+tip|(36000,5000)|4,11|null
+tip|(36000,5000)|7,-6|Clock
+tip|(36000,5000)|7,0|Clock
+tip|(36000,5000)|7,4|Clock
+tip|(36000,5000)|7,11|null
+tip|(36000,5000)|10,-6|Clock
+tip|(36000,5000)|10,0|Clock
+tip|(36000,5000)|10,4|Clock
+tip|(36000,5000)|10,11|null
+tip|(36000,5000)|13,-6|Clock
+tip|(36000,5000)|13,0|Write Enable
+tip|(36000,5000)|13,4|Clock
+tip|(36000,5000)|13,11|null
+tip|(36000,5000)|16,-6|null
+tip|(36000,5000)|16,0|Write Enable
+tip|(36000,5000)|16,4|Write Enable
+tip|(36000,5000)|16,11|null
+tip|(36000,5000)|19,-6|Write Enable
+tip|(36000,5000)|19,0|Write Enable
+tip|(36000,5000)|19,4|Write Enable
+tip|(36000,5000)|19,11|null
+tip|(36000,5000)|22,-6|Write Enable
+tip|(36000,5000)|22,0|Write Enable
+tip|(36000,5000)|22,4|Write Enable
+tip|(36000,5000)|22,11|null
+tip|(36000,5000)|25,-6|null
+tip|(36000,5000)|25,0|Write Enable
+tip|(36000,5000)|25,4|Write Enable
+tip|(36000,5000)|25,11|null
+tip|(36000,5000)|28,-6|null
+tip|(36000,5000)|28,0|Write Enable
+tip|(36000,5000)|28,4|null
+tip|(36000,5000)|28,11|null
+tip|(36000,5000)|31,-6|null
+tip|(36000,5000)|31,0|X Coordinate
+tip|(36000,5000)|31,4|null
+tip|(36000,5000)|31,11|null
+tip|(36000,5000)|34,-6|null
+tip|(36000,5000)|34,0|X Coordinate
+tip|(36000,5000)|34,4|null
+tip|(36000,5000)|34,11|null
+tip|(36000,5000)|37,-6|X Coordinate
+tip|(36000,5000)|37,0|X Coordinate
+tip|(36000,5000)|37,4|X Coordinate
+tip|(36000,5000)|37,11|null
+tip|(36000,5000)|40,-6|X Coordinate
+tip|(36000,5000)|40,0|X Coordinate
+tip|(36000,5000)|40,4|X Coordinate
+tip|(36000,5000)|40,11|null
+tip|(36000,5000)|43,-6|X Coordinate
+tip|(36000,5000)|43,0|Y Coordinate
+tip|(36000,5000)|43,4|X Coordinate
+tip|(36000,5000)|43,11|null
+tip|(36000,5000)|46,-6|null
+tip|(36000,5000)|46,0|Y Coordinate
+tip|(36000,5000)|46,4|Y Coordinate
+tip|(36000,5000)|46,11|null
+tip|(36000,5000)|49,-6|Y Coordinate
+tip|(36000,5000)|49,0|Y Coordinate
+tip|(36000,5000)|49,4|Y Coordinate
+tip|(36000,5000)|49,11|null
+tip|(36000,5000)|52,-6|Y Coordinate
+tip|(36000,5000)|52,0|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|52,4|Y Coordinate
+tip|(36000,5000)|52,11|null
+tip|(36000,5000)|55,-6|null
+tip|(36000,5000)|55,0|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|55,4|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|55,11|null
+tip|(36000,5000)|58,-6|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|58,0|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|58,4|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|58,11|null
+tip|(36000,5000)|61,-6|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|61,0|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|61,4|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|61,11|null
+tip|(36000,5000)|64,-6|null
+tip|(36000,5000)|64,0|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|64,4|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|64,11|null
+tip|(36000,5000)|67,-6|null
+tip|(36000,5000)|67,0|Data in 555 RGB (15 bit) format
+tip|(36000,5000)|67,4|null
+tip|(36000,5000)|67,11|null
+tip|(36000,5000)|70,-6|null
+tip|(36000,5000)|70,0|null
+tip|(36000,5000)|70,4|null
+tip|(36000,5000)|70,11|null
+geom|(1000,10000)|970,9762,1330,238|(1000,10000):1 (1010,10000):1 (1020,10000):1 (1040,10000):8 (1050,10000):5 (1060,10000):3 |cursor=Blinking Dot;reset=Synchronous;color=8-Color RGB (3 bit);resolution=Custom;width=188;height=32;scale=7;
+tip|(1000,10000)|-8,-6|null
+tip|(1000,10000)|-8,0|Reset
+tip|(1000,10000)|-8,4|null
+tip|(1000,10000)|-8,11|null
+tip|(1000,10000)|-5,-6|null
+tip|(1000,10000)|-5,0|Reset
+tip|(1000,10000)|-5,4|Reset
+tip|(1000,10000)|-5,11|null
+tip|(1000,10000)|-2,-6|Reset
+tip|(1000,10000)|-2,0|Reset
+tip|(1000,10000)|-2,4|Reset
+tip|(1000,10000)|-2,11|null
+tip|(1000,10000)|1,-6|Reset
+tip|(1000,10000)|1,0|Clock
+tip|(1000,10000)|1,4|Reset
+tip|(1000,10000)|1,11|null
+tip|(1000,10000)|4,-6|null
+tip|(1000,10000)|4,0|Clock
+tip|(1000,10000)|4,4|Reset
+tip|(1000,10000)|4,11|null
+tip|(1000,10000)|7,-6|Clock
+tip|(1000,10000)|7,0|Clock
+tip|(1000,10000)|7,4|Clock
+tip|(1000,10000)|7,11|null
+tip|(1000,10000)|10,-6|Clock
+tip|(1000,10000)|10,0|Clock
+tip|(1000,10000)|10,4|Clock
+tip|(1000,10000)|10,11|null
+tip|(1000,10000)|13,-6|Clock
+tip|(1000,10000)|13,0|Write Enable
+tip|(1000,10000)|13,4|Clock
+tip|(1000,10000)|13,11|null
+tip|(1000,10000)|16,-6|null
+tip|(1000,10000)|16,0|Write Enable
+tip|(1000,10000)|16,4|Write Enable
+tip|(1000,10000)|16,11|null
+tip|(1000,10000)|19,-6|Write Enable
+tip|(1000,10000)|19,0|Write Enable
+tip|(1000,10000)|19,4|Write Enable
+tip|(1000,10000)|19,11|null
+tip|(1000,10000)|22,-6|Write Enable
+tip|(1000,10000)|22,0|Write Enable
+tip|(1000,10000)|22,4|Write Enable
+tip|(1000,10000)|22,11|null
+tip|(1000,10000)|25,-6|null
+tip|(1000,10000)|25,0|Write Enable
+tip|(1000,10000)|25,4|Write Enable
+tip|(1000,10000)|25,11|null
+tip|(1000,10000)|28,-6|null
+tip|(1000,10000)|28,0|Write Enable
+tip|(1000,10000)|28,4|null
+tip|(1000,10000)|28,11|null
+tip|(1000,10000)|31,-6|null
+tip|(1000,10000)|31,0|X Coordinate
+tip|(1000,10000)|31,4|null
+tip|(1000,10000)|31,11|null
+tip|(1000,10000)|34,-6|null
+tip|(1000,10000)|34,0|X Coordinate
+tip|(1000,10000)|34,4|null
+tip|(1000,10000)|34,11|null
+tip|(1000,10000)|37,-6|X Coordinate
+tip|(1000,10000)|37,0|X Coordinate
+tip|(1000,10000)|37,4|X Coordinate
+tip|(1000,10000)|37,11|null
+tip|(1000,10000)|40,-6|X Coordinate
+tip|(1000,10000)|40,0|X Coordinate
+tip|(1000,10000)|40,4|X Coordinate
+tip|(1000,10000)|40,11|null
+tip|(1000,10000)|43,-6|X Coordinate
+tip|(1000,10000)|43,0|Y Coordinate
+tip|(1000,10000)|43,4|X Coordinate
+tip|(1000,10000)|43,11|null
+tip|(1000,10000)|46,-6|null
+tip|(1000,10000)|46,0|Y Coordinate
+tip|(1000,10000)|46,4|Y Coordinate
+tip|(1000,10000)|46,11|null
+tip|(1000,10000)|49,-6|Y Coordinate
+tip|(1000,10000)|49,0|Y Coordinate
+tip|(1000,10000)|49,4|Y Coordinate
+tip|(1000,10000)|49,11|null
+tip|(1000,10000)|52,-6|Y Coordinate
+tip|(1000,10000)|52,0|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|52,4|Y Coordinate
+tip|(1000,10000)|52,11|null
+tip|(1000,10000)|55,-6|null
+tip|(1000,10000)|55,0|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|55,4|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|55,11|null
+tip|(1000,10000)|58,-6|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|58,0|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|58,4|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|58,11|null
+tip|(1000,10000)|61,-6|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|61,0|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|61,4|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|61,11|null
+tip|(1000,10000)|64,-6|null
+tip|(1000,10000)|64,0|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|64,4|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|64,11|null
+tip|(1000,10000)|67,-6|null
+tip|(1000,10000)|67,0|Data in 8-Color RGB (3 bit) format
+tip|(1000,10000)|67,4|null
+tip|(1000,10000)|67,11|null
+tip|(1000,10000)|70,-6|null
+tip|(1000,10000)|70,0|null
+tip|(1000,10000)|70,4|null
+tip|(1000,10000)|70,11|null
+geom|(6000,10000)|5970,9800,3440,200|(6000,10000):1 (6010,10000):1 (6020,10000):1 (6040,10000):10 (6050,10000):5 (6060,10000):3 |cursor=Blinking Dot;reset=Asynchronous;color=8-Color RGB (3 bit);resolution=Custom;width=571;height=31;scale=6;
+tip|(6000,10000)|-8,-6|null
+tip|(6000,10000)|-8,0|Reset
+tip|(6000,10000)|-8,4|null
+tip|(6000,10000)|-8,11|null
+tip|(6000,10000)|-5,-6|null
+tip|(6000,10000)|-5,0|Reset
+tip|(6000,10000)|-5,4|Reset
+tip|(6000,10000)|-5,11|null
+tip|(6000,10000)|-2,-6|Reset
+tip|(6000,10000)|-2,0|Reset
+tip|(6000,10000)|-2,4|Reset
+tip|(6000,10000)|-2,11|null
+tip|(6000,10000)|1,-6|Reset
+tip|(6000,10000)|1,0|Clock
+tip|(6000,10000)|1,4|Reset
+tip|(6000,10000)|1,11|null
+tip|(6000,10000)|4,-6|null
+tip|(6000,10000)|4,0|Clock
+tip|(6000,10000)|4,4|Reset
+tip|(6000,10000)|4,11|null
+tip|(6000,10000)|7,-6|Clock
+tip|(6000,10000)|7,0|Clock
+tip|(6000,10000)|7,4|Clock
+tip|(6000,10000)|7,11|null
+tip|(6000,10000)|10,-6|Clock
+tip|(6000,10000)|10,0|Clock
+tip|(6000,10000)|10,4|Clock
+tip|(6000,10000)|10,11|null
+tip|(6000,10000)|13,-6|Clock
+tip|(6000,10000)|13,0|Write Enable
+tip|(6000,10000)|13,4|Clock
+tip|(6000,10000)|13,11|null
+tip|(6000,10000)|16,-6|null
+tip|(6000,10000)|16,0|Write Enable
+tip|(6000,10000)|16,4|Write Enable
+tip|(6000,10000)|16,11|null
+tip|(6000,10000)|19,-6|Write Enable
+tip|(6000,10000)|19,0|Write Enable
+tip|(6000,10000)|19,4|Write Enable
+tip|(6000,10000)|19,11|null
+tip|(6000,10000)|22,-6|Write Enable
+tip|(6000,10000)|22,0|Write Enable
+tip|(6000,10000)|22,4|Write Enable
+tip|(6000,10000)|22,11|null
+tip|(6000,10000)|25,-6|null
+tip|(6000,10000)|25,0|Write Enable
+tip|(6000,10000)|25,4|Write Enable
+tip|(6000,10000)|25,11|null
+tip|(6000,10000)|28,-6|null
+tip|(6000,10000)|28,0|Write Enable
+tip|(6000,10000)|28,4|null
+tip|(6000,10000)|28,11|null
+tip|(6000,10000)|31,-6|null
+tip|(6000,10000)|31,0|X Coordinate
+tip|(6000,10000)|31,4|null
+tip|(6000,10000)|31,11|null
+tip|(6000,10000)|34,-6|null
+tip|(6000,10000)|34,0|X Coordinate
+tip|(6000,10000)|34,4|null
+tip|(6000,10000)|34,11|null
+tip|(6000,10000)|37,-6|X Coordinate
+tip|(6000,10000)|37,0|X Coordinate
+tip|(6000,10000)|37,4|X Coordinate
+tip|(6000,10000)|37,11|null
+tip|(6000,10000)|40,-6|X Coordinate
+tip|(6000,10000)|40,0|X Coordinate
+tip|(6000,10000)|40,4|X Coordinate
+tip|(6000,10000)|40,11|null
+tip|(6000,10000)|43,-6|X Coordinate
+tip|(6000,10000)|43,0|Y Coordinate
+tip|(6000,10000)|43,4|X Coordinate
+tip|(6000,10000)|43,11|null
+tip|(6000,10000)|46,-6|null
+tip|(6000,10000)|46,0|Y Coordinate
+tip|(6000,10000)|46,4|Y Coordinate
+tip|(6000,10000)|46,11|null
+tip|(6000,10000)|49,-6|Y Coordinate
+tip|(6000,10000)|49,0|Y Coordinate
+tip|(6000,10000)|49,4|Y Coordinate
+tip|(6000,10000)|49,11|null
+tip|(6000,10000)|52,-6|Y Coordinate
+tip|(6000,10000)|52,0|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|52,4|Y Coordinate
+tip|(6000,10000)|52,11|null
+tip|(6000,10000)|55,-6|null
+tip|(6000,10000)|55,0|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|55,4|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|55,11|null
+tip|(6000,10000)|58,-6|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|58,0|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|58,4|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|58,11|null
+tip|(6000,10000)|61,-6|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|61,0|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|61,4|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|61,11|null
+tip|(6000,10000)|64,-6|null
+tip|(6000,10000)|64,0|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|64,4|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|64,11|null
+tip|(6000,10000)|67,-6|null
+tip|(6000,10000)|67,0|Data in 8-Color RGB (3 bit) format
+tip|(6000,10000)|67,4|null
+tip|(6000,10000)|67,11|null
+tip|(6000,10000)|70,-6|null
+tip|(6000,10000)|70,0|null
+tip|(6000,10000)|70,4|null
+tip|(6000,10000)|70,11|null
+geom|(11000,10000)|10970,8906,1934,1094|(11000,10000):1 (11010,10000):1 (11020,10000):1 (11040,10000):10 (11050,10000):10 (11060,10000):24 |cursor=Blinking Dot;reset=Asynchronous;color=888 RGB (24 bit);resolution=960x540;scale=2;
+tip|(11000,10000)|-8,-6|null
+tip|(11000,10000)|-8,0|Reset
+tip|(11000,10000)|-8,4|null
+tip|(11000,10000)|-8,11|null
+tip|(11000,10000)|-5,-6|null
+tip|(11000,10000)|-5,0|Reset
+tip|(11000,10000)|-5,4|Reset
+tip|(11000,10000)|-5,11|null
+tip|(11000,10000)|-2,-6|Reset
+tip|(11000,10000)|-2,0|Reset
+tip|(11000,10000)|-2,4|Reset
+tip|(11000,10000)|-2,11|null
+tip|(11000,10000)|1,-6|Reset
+tip|(11000,10000)|1,0|Clock
+tip|(11000,10000)|1,4|Reset
+tip|(11000,10000)|1,11|null
+tip|(11000,10000)|4,-6|null
+tip|(11000,10000)|4,0|Clock
+tip|(11000,10000)|4,4|Reset
+tip|(11000,10000)|4,11|null
+tip|(11000,10000)|7,-6|Clock
+tip|(11000,10000)|7,0|Clock
+tip|(11000,10000)|7,4|Clock
+tip|(11000,10000)|7,11|null
+tip|(11000,10000)|10,-6|Clock
+tip|(11000,10000)|10,0|Clock
+tip|(11000,10000)|10,4|Clock
+tip|(11000,10000)|10,11|null
+tip|(11000,10000)|13,-6|Clock
+tip|(11000,10000)|13,0|Write Enable
+tip|(11000,10000)|13,4|Clock
+tip|(11000,10000)|13,11|null
+tip|(11000,10000)|16,-6|null
+tip|(11000,10000)|16,0|Write Enable
+tip|(11000,10000)|16,4|Write Enable
+tip|(11000,10000)|16,11|null
+tip|(11000,10000)|19,-6|Write Enable
+tip|(11000,10000)|19,0|Write Enable
+tip|(11000,10000)|19,4|Write Enable
+tip|(11000,10000)|19,11|null
+tip|(11000,10000)|22,-6|Write Enable
+tip|(11000,10000)|22,0|Write Enable
+tip|(11000,10000)|22,4|Write Enable
+tip|(11000,10000)|22,11|null
+tip|(11000,10000)|25,-6|null
+tip|(11000,10000)|25,0|Write Enable
+tip|(11000,10000)|25,4|Write Enable
+tip|(11000,10000)|25,11|null
+tip|(11000,10000)|28,-6|null
+tip|(11000,10000)|28,0|Write Enable
+tip|(11000,10000)|28,4|null
+tip|(11000,10000)|28,11|null
+tip|(11000,10000)|31,-6|null
+tip|(11000,10000)|31,0|X Coordinate
+tip|(11000,10000)|31,4|null
+tip|(11000,10000)|31,11|null
+tip|(11000,10000)|34,-6|null
+tip|(11000,10000)|34,0|X Coordinate
+tip|(11000,10000)|34,4|null
+tip|(11000,10000)|34,11|null
+tip|(11000,10000)|37,-6|X Coordinate
+tip|(11000,10000)|37,0|X Coordinate
+tip|(11000,10000)|37,4|X Coordinate
+tip|(11000,10000)|37,11|null
+tip|(11000,10000)|40,-6|X Coordinate
+tip|(11000,10000)|40,0|X Coordinate
+tip|(11000,10000)|40,4|X Coordinate
+tip|(11000,10000)|40,11|null
+tip|(11000,10000)|43,-6|X Coordinate
+tip|(11000,10000)|43,0|Y Coordinate
+tip|(11000,10000)|43,4|X Coordinate
+tip|(11000,10000)|43,11|null
+tip|(11000,10000)|46,-6|null
+tip|(11000,10000)|46,0|Y Coordinate
+tip|(11000,10000)|46,4|Y Coordinate
+tip|(11000,10000)|46,11|null
+tip|(11000,10000)|49,-6|Y Coordinate
+tip|(11000,10000)|49,0|Y Coordinate
+tip|(11000,10000)|49,4|Y Coordinate
+tip|(11000,10000)|49,11|null
+tip|(11000,10000)|52,-6|Y Coordinate
+tip|(11000,10000)|52,0|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|52,4|Y Coordinate
+tip|(11000,10000)|52,11|null
+tip|(11000,10000)|55,-6|null
+tip|(11000,10000)|55,0|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|55,4|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|55,11|null
+tip|(11000,10000)|58,-6|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|58,0|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|58,4|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|58,11|null
+tip|(11000,10000)|61,-6|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|61,0|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|61,4|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|61,11|null
+tip|(11000,10000)|64,-6|null
+tip|(11000,10000)|64,0|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|64,4|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|64,11|null
+tip|(11000,10000)|67,-6|null
+tip|(11000,10000)|67,0|Data in 888 RGB (24 bit) format
+tip|(11000,10000)|67,4|null
+tip|(11000,10000)|67,11|null
+tip|(11000,10000)|70,-6|null
+tip|(11000,10000)|70,0|null
+tip|(11000,10000)|70,4|null
+tip|(11000,10000)|70,11|null
+geom|(16000,10000)|15970,9730,270,270|(16000,10000):1 (16010,10000):1 (16020,10000):1 (16040,10000):7 (16050,10000):7 (16060,10000):15 |cursor=Blinking Dot;reset=Asynchronous;color=555 RGB (15 bit);resolution=128x128;scale=2;
+tip|(16000,10000)|-8,-6|null
+tip|(16000,10000)|-8,0|Reset
+tip|(16000,10000)|-8,4|null
+tip|(16000,10000)|-8,11|null
+tip|(16000,10000)|-5,-6|null
+tip|(16000,10000)|-5,0|Reset
+tip|(16000,10000)|-5,4|Reset
+tip|(16000,10000)|-5,11|null
+tip|(16000,10000)|-2,-6|Reset
+tip|(16000,10000)|-2,0|Reset
+tip|(16000,10000)|-2,4|Reset
+tip|(16000,10000)|-2,11|null
+tip|(16000,10000)|1,-6|Reset
+tip|(16000,10000)|1,0|Clock
+tip|(16000,10000)|1,4|Reset
+tip|(16000,10000)|1,11|null
+tip|(16000,10000)|4,-6|null
+tip|(16000,10000)|4,0|Clock
+tip|(16000,10000)|4,4|Reset
+tip|(16000,10000)|4,11|null
+tip|(16000,10000)|7,-6|Clock
+tip|(16000,10000)|7,0|Clock
+tip|(16000,10000)|7,4|Clock
+tip|(16000,10000)|7,11|null
+tip|(16000,10000)|10,-6|Clock
+tip|(16000,10000)|10,0|Clock
+tip|(16000,10000)|10,4|Clock
+tip|(16000,10000)|10,11|null
+tip|(16000,10000)|13,-6|Clock
+tip|(16000,10000)|13,0|Write Enable
+tip|(16000,10000)|13,4|Clock
+tip|(16000,10000)|13,11|null
+tip|(16000,10000)|16,-6|null
+tip|(16000,10000)|16,0|Write Enable
+tip|(16000,10000)|16,4|Write Enable
+tip|(16000,10000)|16,11|null
+tip|(16000,10000)|19,-6|Write Enable
+tip|(16000,10000)|19,0|Write Enable
+tip|(16000,10000)|19,4|Write Enable
+tip|(16000,10000)|19,11|null
+tip|(16000,10000)|22,-6|Write Enable
+tip|(16000,10000)|22,0|Write Enable
+tip|(16000,10000)|22,4|Write Enable
+tip|(16000,10000)|22,11|null
+tip|(16000,10000)|25,-6|null
+tip|(16000,10000)|25,0|Write Enable
+tip|(16000,10000)|25,4|Write Enable
+tip|(16000,10000)|25,11|null
+tip|(16000,10000)|28,-6|null
+tip|(16000,10000)|28,0|Write Enable
+tip|(16000,10000)|28,4|null
+tip|(16000,10000)|28,11|null
+tip|(16000,10000)|31,-6|null
+tip|(16000,10000)|31,0|X Coordinate
+tip|(16000,10000)|31,4|null
+tip|(16000,10000)|31,11|null
+tip|(16000,10000)|34,-6|null
+tip|(16000,10000)|34,0|X Coordinate
+tip|(16000,10000)|34,4|null
+tip|(16000,10000)|34,11|null
+tip|(16000,10000)|37,-6|X Coordinate
+tip|(16000,10000)|37,0|X Coordinate
+tip|(16000,10000)|37,4|X Coordinate
+tip|(16000,10000)|37,11|null
+tip|(16000,10000)|40,-6|X Coordinate
+tip|(16000,10000)|40,0|X Coordinate
+tip|(16000,10000)|40,4|X Coordinate
+tip|(16000,10000)|40,11|null
+tip|(16000,10000)|43,-6|X Coordinate
+tip|(16000,10000)|43,0|Y Coordinate
+tip|(16000,10000)|43,4|X Coordinate
+tip|(16000,10000)|43,11|null
+tip|(16000,10000)|46,-6|null
+tip|(16000,10000)|46,0|Y Coordinate
+tip|(16000,10000)|46,4|Y Coordinate
+tip|(16000,10000)|46,11|null
+tip|(16000,10000)|49,-6|Y Coordinate
+tip|(16000,10000)|49,0|Y Coordinate
+tip|(16000,10000)|49,4|Y Coordinate
+tip|(16000,10000)|49,11|null
+tip|(16000,10000)|52,-6|Y Coordinate
+tip|(16000,10000)|52,0|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|52,4|Y Coordinate
+tip|(16000,10000)|52,11|null
+tip|(16000,10000)|55,-6|null
+tip|(16000,10000)|55,0|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|55,4|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|55,11|null
+tip|(16000,10000)|58,-6|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|58,0|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|58,4|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|58,11|null
+tip|(16000,10000)|61,-6|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|61,0|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|61,4|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|61,11|null
+tip|(16000,10000)|64,-6|null
+tip|(16000,10000)|64,0|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|64,4|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|64,11|null
+tip|(16000,10000)|67,-6|null
+tip|(16000,10000)|67,0|Data in 555 RGB (15 bit) format
+tip|(16000,10000)|67,4|null
+tip|(16000,10000)|67,11|null
+tip|(16000,10000)|70,-6|null
+tip|(16000,10000)|70,0|null
+tip|(16000,10000)|70,4|null
+tip|(16000,10000)|70,11|null
+geom|(21000,10000)|20970,8962,2070,1038|(21000,10000):1 (21010,10000):1 (21020,10000):1 (21040,10000):9 (21050,10000):7 (21060,10000):4 |cursor=Blinking Dot;reset=Asynchronous;color=Grayscale (4 bit);resolution=Custom;width=257;height=128;scale=8;
+tip|(21000,10000)|-8,-6|null
+tip|(21000,10000)|-8,0|Reset
+tip|(21000,10000)|-8,4|null
+tip|(21000,10000)|-8,11|null
+tip|(21000,10000)|-5,-6|null
+tip|(21000,10000)|-5,0|Reset
+tip|(21000,10000)|-5,4|Reset
+tip|(21000,10000)|-5,11|null
+tip|(21000,10000)|-2,-6|Reset
+tip|(21000,10000)|-2,0|Reset
+tip|(21000,10000)|-2,4|Reset
+tip|(21000,10000)|-2,11|null
+tip|(21000,10000)|1,-6|Reset
+tip|(21000,10000)|1,0|Clock
+tip|(21000,10000)|1,4|Reset
+tip|(21000,10000)|1,11|null
+tip|(21000,10000)|4,-6|null
+tip|(21000,10000)|4,0|Clock
+tip|(21000,10000)|4,4|Reset
+tip|(21000,10000)|4,11|null
+tip|(21000,10000)|7,-6|Clock
+tip|(21000,10000)|7,0|Clock
+tip|(21000,10000)|7,4|Clock
+tip|(21000,10000)|7,11|null
+tip|(21000,10000)|10,-6|Clock
+tip|(21000,10000)|10,0|Clock
+tip|(21000,10000)|10,4|Clock
+tip|(21000,10000)|10,11|null
+tip|(21000,10000)|13,-6|Clock
+tip|(21000,10000)|13,0|Write Enable
+tip|(21000,10000)|13,4|Clock
+tip|(21000,10000)|13,11|null
+tip|(21000,10000)|16,-6|null
+tip|(21000,10000)|16,0|Write Enable
+tip|(21000,10000)|16,4|Write Enable
+tip|(21000,10000)|16,11|null
+tip|(21000,10000)|19,-6|Write Enable
+tip|(21000,10000)|19,0|Write Enable
+tip|(21000,10000)|19,4|Write Enable
+tip|(21000,10000)|19,11|null
+tip|(21000,10000)|22,-6|Write Enable
+tip|(21000,10000)|22,0|Write Enable
+tip|(21000,10000)|22,4|Write Enable
+tip|(21000,10000)|22,11|null
+tip|(21000,10000)|25,-6|null
+tip|(21000,10000)|25,0|Write Enable
+tip|(21000,10000)|25,4|Write Enable
+tip|(21000,10000)|25,11|null
+tip|(21000,10000)|28,-6|null
+tip|(21000,10000)|28,0|Write Enable
+tip|(21000,10000)|28,4|null
+tip|(21000,10000)|28,11|null
+tip|(21000,10000)|31,-6|null
+tip|(21000,10000)|31,0|X Coordinate
+tip|(21000,10000)|31,4|null
+tip|(21000,10000)|31,11|null
+tip|(21000,10000)|34,-6|null
+tip|(21000,10000)|34,0|X Coordinate
+tip|(21000,10000)|34,4|null
+tip|(21000,10000)|34,11|null
+tip|(21000,10000)|37,-6|X Coordinate
+tip|(21000,10000)|37,0|X Coordinate
+tip|(21000,10000)|37,4|X Coordinate
+tip|(21000,10000)|37,11|null
+tip|(21000,10000)|40,-6|X Coordinate
+tip|(21000,10000)|40,0|X Coordinate
+tip|(21000,10000)|40,4|X Coordinate
+tip|(21000,10000)|40,11|null
+tip|(21000,10000)|43,-6|X Coordinate
+tip|(21000,10000)|43,0|Y Coordinate
+tip|(21000,10000)|43,4|X Coordinate
+tip|(21000,10000)|43,11|null
+tip|(21000,10000)|46,-6|null
+tip|(21000,10000)|46,0|Y Coordinate
+tip|(21000,10000)|46,4|Y Coordinate
+tip|(21000,10000)|46,11|null
+tip|(21000,10000)|49,-6|Y Coordinate
+tip|(21000,10000)|49,0|Y Coordinate
+tip|(21000,10000)|49,4|Y Coordinate
+tip|(21000,10000)|49,11|null
+tip|(21000,10000)|52,-6|Y Coordinate
+tip|(21000,10000)|52,0|Data in Grayscale (4 bit) format
+tip|(21000,10000)|52,4|Y Coordinate
+tip|(21000,10000)|52,11|null
+tip|(21000,10000)|55,-6|null
+tip|(21000,10000)|55,0|Data in Grayscale (4 bit) format
+tip|(21000,10000)|55,4|Data in Grayscale (4 bit) format
+tip|(21000,10000)|55,11|null
+tip|(21000,10000)|58,-6|Data in Grayscale (4 bit) format
+tip|(21000,10000)|58,0|Data in Grayscale (4 bit) format
+tip|(21000,10000)|58,4|Data in Grayscale (4 bit) format
+tip|(21000,10000)|58,11|null
+tip|(21000,10000)|61,-6|Data in Grayscale (4 bit) format
+tip|(21000,10000)|61,0|Data in Grayscale (4 bit) format
+tip|(21000,10000)|61,4|Data in Grayscale (4 bit) format
+tip|(21000,10000)|61,11|null
+tip|(21000,10000)|64,-6|null
+tip|(21000,10000)|64,0|Data in Grayscale (4 bit) format
+tip|(21000,10000)|64,4|Data in Grayscale (4 bit) format
+tip|(21000,10000)|64,11|null
+tip|(21000,10000)|67,-6|null
+tip|(21000,10000)|67,0|Data in Grayscale (4 bit) format
+tip|(21000,10000)|67,4|null
+tip|(21000,10000)|67,11|null
+tip|(21000,10000)|70,-6|null
+tip|(21000,10000)|70,0|null
+tip|(21000,10000)|70,4|null
+tip|(21000,10000)|70,11|null
+geom|(26000,10000)|25970,9974,782,26|(26000,10000):1 (26010,10000):1 (26020,10000):1 (26040,10000):7 (26050,10000):1 (26060,10000):12 |cursor=Blinking Dot;reset=Synchronous;color=444 RGB (12 bit);resolution=Custom;width=128;height=2;scale=6;
+tip|(26000,10000)|-8,-6|null
+tip|(26000,10000)|-8,0|Reset
+tip|(26000,10000)|-8,4|null
+tip|(26000,10000)|-8,11|null
+tip|(26000,10000)|-5,-6|null
+tip|(26000,10000)|-5,0|Reset
+tip|(26000,10000)|-5,4|Reset
+tip|(26000,10000)|-5,11|null
+tip|(26000,10000)|-2,-6|Reset
+tip|(26000,10000)|-2,0|Reset
+tip|(26000,10000)|-2,4|Reset
+tip|(26000,10000)|-2,11|null
+tip|(26000,10000)|1,-6|Reset
+tip|(26000,10000)|1,0|Clock
+tip|(26000,10000)|1,4|Reset
+tip|(26000,10000)|1,11|null
+tip|(26000,10000)|4,-6|null
+tip|(26000,10000)|4,0|Clock
+tip|(26000,10000)|4,4|Reset
+tip|(26000,10000)|4,11|null
+tip|(26000,10000)|7,-6|Clock
+tip|(26000,10000)|7,0|Clock
+tip|(26000,10000)|7,4|Clock
+tip|(26000,10000)|7,11|null
+tip|(26000,10000)|10,-6|Clock
+tip|(26000,10000)|10,0|Clock
+tip|(26000,10000)|10,4|Clock
+tip|(26000,10000)|10,11|null
+tip|(26000,10000)|13,-6|Clock
+tip|(26000,10000)|13,0|Write Enable
+tip|(26000,10000)|13,4|Clock
+tip|(26000,10000)|13,11|null
+tip|(26000,10000)|16,-6|null
+tip|(26000,10000)|16,0|Write Enable
+tip|(26000,10000)|16,4|Write Enable
+tip|(26000,10000)|16,11|null
+tip|(26000,10000)|19,-6|Write Enable
+tip|(26000,10000)|19,0|Write Enable
+tip|(26000,10000)|19,4|Write Enable
+tip|(26000,10000)|19,11|null
+tip|(26000,10000)|22,-6|Write Enable
+tip|(26000,10000)|22,0|Write Enable
+tip|(26000,10000)|22,4|Write Enable
+tip|(26000,10000)|22,11|null
+tip|(26000,10000)|25,-6|null
+tip|(26000,10000)|25,0|Write Enable
+tip|(26000,10000)|25,4|Write Enable
+tip|(26000,10000)|25,11|null
+tip|(26000,10000)|28,-6|null
+tip|(26000,10000)|28,0|Write Enable
+tip|(26000,10000)|28,4|null
+tip|(26000,10000)|28,11|null
+tip|(26000,10000)|31,-6|null
+tip|(26000,10000)|31,0|X Coordinate
+tip|(26000,10000)|31,4|null
+tip|(26000,10000)|31,11|null
+tip|(26000,10000)|34,-6|null
+tip|(26000,10000)|34,0|X Coordinate
+tip|(26000,10000)|34,4|null
+tip|(26000,10000)|34,11|null
+tip|(26000,10000)|37,-6|X Coordinate
+tip|(26000,10000)|37,0|X Coordinate
+tip|(26000,10000)|37,4|X Coordinate
+tip|(26000,10000)|37,11|null
+tip|(26000,10000)|40,-6|X Coordinate
+tip|(26000,10000)|40,0|X Coordinate
+tip|(26000,10000)|40,4|X Coordinate
+tip|(26000,10000)|40,11|null
+tip|(26000,10000)|43,-6|X Coordinate
+tip|(26000,10000)|43,0|Y Coordinate
+tip|(26000,10000)|43,4|X Coordinate
+tip|(26000,10000)|43,11|null
+tip|(26000,10000)|46,-6|null
+tip|(26000,10000)|46,0|Y Coordinate
+tip|(26000,10000)|46,4|Y Coordinate
+tip|(26000,10000)|46,11|null
+tip|(26000,10000)|49,-6|Y Coordinate
+tip|(26000,10000)|49,0|Y Coordinate
+tip|(26000,10000)|49,4|Y Coordinate
+tip|(26000,10000)|49,11|null
+tip|(26000,10000)|52,-6|Y Coordinate
+tip|(26000,10000)|52,0|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|52,4|Y Coordinate
+tip|(26000,10000)|52,11|null
+tip|(26000,10000)|55,-6|null
+tip|(26000,10000)|55,0|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|55,4|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|55,11|null
+tip|(26000,10000)|58,-6|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|58,0|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|58,4|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|58,11|null
+tip|(26000,10000)|61,-6|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|61,0|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|61,4|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|61,11|null
+tip|(26000,10000)|64,-6|null
+tip|(26000,10000)|64,0|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|64,4|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|64,11|null
+tip|(26000,10000)|67,-6|null
+tip|(26000,10000)|67,0|Data in 444 RGB (12 bit) format
+tip|(26000,10000)|67,4|null
+tip|(26000,10000)|67,11|null
+tip|(26000,10000)|70,-6|null
+tip|(26000,10000)|70,0|null
+tip|(26000,10000)|70,4|null
+tip|(26000,10000)|70,11|null
+geom|(31000,10000)|30970,9974,782,26|(31000,10000):1 (31010,10000):1 (31020,10000):1 (31040,10000):7 (31050,10000):1 (31060,10000):7 |cursor=Blinking Dot;reset=Synchronous;color=Atari 2600 (7 bit);resolution=Custom;width=128;height=2;scale=6;
+tip|(31000,10000)|-8,-6|null
+tip|(31000,10000)|-8,0|Reset
+tip|(31000,10000)|-8,4|null
+tip|(31000,10000)|-8,11|null
+tip|(31000,10000)|-5,-6|null
+tip|(31000,10000)|-5,0|Reset
+tip|(31000,10000)|-5,4|Reset
+tip|(31000,10000)|-5,11|null
+tip|(31000,10000)|-2,-6|Reset
+tip|(31000,10000)|-2,0|Reset
+tip|(31000,10000)|-2,4|Reset
+tip|(31000,10000)|-2,11|null
+tip|(31000,10000)|1,-6|Reset
+tip|(31000,10000)|1,0|Clock
+tip|(31000,10000)|1,4|Reset
+tip|(31000,10000)|1,11|null
+tip|(31000,10000)|4,-6|null
+tip|(31000,10000)|4,0|Clock
+tip|(31000,10000)|4,4|Reset
+tip|(31000,10000)|4,11|null
+tip|(31000,10000)|7,-6|Clock
+tip|(31000,10000)|7,0|Clock
+tip|(31000,10000)|7,4|Clock
+tip|(31000,10000)|7,11|null
+tip|(31000,10000)|10,-6|Clock
+tip|(31000,10000)|10,0|Clock
+tip|(31000,10000)|10,4|Clock
+tip|(31000,10000)|10,11|null
+tip|(31000,10000)|13,-6|Clock
+tip|(31000,10000)|13,0|Write Enable
+tip|(31000,10000)|13,4|Clock
+tip|(31000,10000)|13,11|null
+tip|(31000,10000)|16,-6|null
+tip|(31000,10000)|16,0|Write Enable
+tip|(31000,10000)|16,4|Write Enable
+tip|(31000,10000)|16,11|null
+tip|(31000,10000)|19,-6|Write Enable
+tip|(31000,10000)|19,0|Write Enable
+tip|(31000,10000)|19,4|Write Enable
+tip|(31000,10000)|19,11|null
+tip|(31000,10000)|22,-6|Write Enable
+tip|(31000,10000)|22,0|Write Enable
+tip|(31000,10000)|22,4|Write Enable
+tip|(31000,10000)|22,11|null
+tip|(31000,10000)|25,-6|null
+tip|(31000,10000)|25,0|Write Enable
+tip|(31000,10000)|25,4|Write Enable
+tip|(31000,10000)|25,11|null
+tip|(31000,10000)|28,-6|null
+tip|(31000,10000)|28,0|Write Enable
+tip|(31000,10000)|28,4|null
+tip|(31000,10000)|28,11|null
+tip|(31000,10000)|31,-6|null
+tip|(31000,10000)|31,0|X Coordinate
+tip|(31000,10000)|31,4|null
+tip|(31000,10000)|31,11|null
+tip|(31000,10000)|34,-6|null
+tip|(31000,10000)|34,0|X Coordinate
+tip|(31000,10000)|34,4|null
+tip|(31000,10000)|34,11|null
+tip|(31000,10000)|37,-6|X Coordinate
+tip|(31000,10000)|37,0|X Coordinate
+tip|(31000,10000)|37,4|X Coordinate
+tip|(31000,10000)|37,11|null
+tip|(31000,10000)|40,-6|X Coordinate
+tip|(31000,10000)|40,0|X Coordinate
+tip|(31000,10000)|40,4|X Coordinate
+tip|(31000,10000)|40,11|null
+tip|(31000,10000)|43,-6|X Coordinate
+tip|(31000,10000)|43,0|Y Coordinate
+tip|(31000,10000)|43,4|X Coordinate
+tip|(31000,10000)|43,11|null
+tip|(31000,10000)|46,-6|null
+tip|(31000,10000)|46,0|Y Coordinate
+tip|(31000,10000)|46,4|Y Coordinate
+tip|(31000,10000)|46,11|null
+tip|(31000,10000)|49,-6|Y Coordinate
+tip|(31000,10000)|49,0|Y Coordinate
+tip|(31000,10000)|49,4|Y Coordinate
+tip|(31000,10000)|49,11|null
+tip|(31000,10000)|52,-6|Y Coordinate
+tip|(31000,10000)|52,0|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|52,4|Y Coordinate
+tip|(31000,10000)|52,11|null
+tip|(31000,10000)|55,-6|null
+tip|(31000,10000)|55,0|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|55,4|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|55,11|null
+tip|(31000,10000)|58,-6|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|58,0|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|58,4|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|58,11|null
+tip|(31000,10000)|61,-6|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|61,0|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|61,4|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|61,11|null
+tip|(31000,10000)|64,-6|null
+tip|(31000,10000)|64,0|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|64,4|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|64,11|null
+tip|(31000,10000)|67,-6|null
+tip|(31000,10000)|67,0|Data in Atari 2600 (7 bit) format
+tip|(31000,10000)|67,4|null
+tip|(31000,10000)|67,11|null
+tip|(31000,10000)|70,-6|null
+tip|(31000,10000)|70,0|null
+tip|(31000,10000)|70,4|null
+tip|(31000,10000)|70,11|null
+geom|(36000,10000)|35970,9746,334,254|(36000,10000):1 (36010,10000):1 (36020,10000):1 (36040,10000):9 (36050,10000):8 (36060,10000):15 |cursor=Blinking Dot;reset=Synchronous;color=555 RGB (15 bit);resolution=320x240;scale=1;
+tip|(36000,10000)|-8,-6|null
+tip|(36000,10000)|-8,0|Reset
+tip|(36000,10000)|-8,4|null
+tip|(36000,10000)|-8,11|null
+tip|(36000,10000)|-5,-6|null
+tip|(36000,10000)|-5,0|Reset
+tip|(36000,10000)|-5,4|Reset
+tip|(36000,10000)|-5,11|null
+tip|(36000,10000)|-2,-6|Reset
+tip|(36000,10000)|-2,0|Reset
+tip|(36000,10000)|-2,4|Reset
+tip|(36000,10000)|-2,11|null
+tip|(36000,10000)|1,-6|Reset
+tip|(36000,10000)|1,0|Clock
+tip|(36000,10000)|1,4|Reset
+tip|(36000,10000)|1,11|null
+tip|(36000,10000)|4,-6|null
+tip|(36000,10000)|4,0|Clock
+tip|(36000,10000)|4,4|Reset
+tip|(36000,10000)|4,11|null
+tip|(36000,10000)|7,-6|Clock
+tip|(36000,10000)|7,0|Clock
+tip|(36000,10000)|7,4|Clock
+tip|(36000,10000)|7,11|null
+tip|(36000,10000)|10,-6|Clock
+tip|(36000,10000)|10,0|Clock
+tip|(36000,10000)|10,4|Clock
+tip|(36000,10000)|10,11|null
+tip|(36000,10000)|13,-6|Clock
+tip|(36000,10000)|13,0|Write Enable
+tip|(36000,10000)|13,4|Clock
+tip|(36000,10000)|13,11|null
+tip|(36000,10000)|16,-6|null
+tip|(36000,10000)|16,0|Write Enable
+tip|(36000,10000)|16,4|Write Enable
+tip|(36000,10000)|16,11|null
+tip|(36000,10000)|19,-6|Write Enable
+tip|(36000,10000)|19,0|Write Enable
+tip|(36000,10000)|19,4|Write Enable
+tip|(36000,10000)|19,11|null
+tip|(36000,10000)|22,-6|Write Enable
+tip|(36000,10000)|22,0|Write Enable
+tip|(36000,10000)|22,4|Write Enable
+tip|(36000,10000)|22,11|null
+tip|(36000,10000)|25,-6|null
+tip|(36000,10000)|25,0|Write Enable
+tip|(36000,10000)|25,4|Write Enable
+tip|(36000,10000)|25,11|null
+tip|(36000,10000)|28,-6|null
+tip|(36000,10000)|28,0|Write Enable
+tip|(36000,10000)|28,4|null
+tip|(36000,10000)|28,11|null
+tip|(36000,10000)|31,-6|null
+tip|(36000,10000)|31,0|X Coordinate
+tip|(36000,10000)|31,4|null
+tip|(36000,10000)|31,11|null
+tip|(36000,10000)|34,-6|null
+tip|(36000,10000)|34,0|X Coordinate
+tip|(36000,10000)|34,4|null
+tip|(36000,10000)|34,11|null
+tip|(36000,10000)|37,-6|X Coordinate
+tip|(36000,10000)|37,0|X Coordinate
+tip|(36000,10000)|37,4|X Coordinate
+tip|(36000,10000)|37,11|null
+tip|(36000,10000)|40,-6|X Coordinate
+tip|(36000,10000)|40,0|X Coordinate
+tip|(36000,10000)|40,4|X Coordinate
+tip|(36000,10000)|40,11|null
+tip|(36000,10000)|43,-6|X Coordinate
+tip|(36000,10000)|43,0|Y Coordinate
+tip|(36000,10000)|43,4|X Coordinate
+tip|(36000,10000)|43,11|null
+tip|(36000,10000)|46,-6|null
+tip|(36000,10000)|46,0|Y Coordinate
+tip|(36000,10000)|46,4|Y Coordinate
+tip|(36000,10000)|46,11|null
+tip|(36000,10000)|49,-6|Y Coordinate
+tip|(36000,10000)|49,0|Y Coordinate
+tip|(36000,10000)|49,4|Y Coordinate
+tip|(36000,10000)|49,11|null
+tip|(36000,10000)|52,-6|Y Coordinate
+tip|(36000,10000)|52,0|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|52,4|Y Coordinate
+tip|(36000,10000)|52,11|null
+tip|(36000,10000)|55,-6|null
+tip|(36000,10000)|55,0|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|55,4|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|55,11|null
+tip|(36000,10000)|58,-6|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|58,0|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|58,4|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|58,11|null
+tip|(36000,10000)|61,-6|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|61,0|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|61,4|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|61,11|null
+tip|(36000,10000)|64,-6|null
+tip|(36000,10000)|64,0|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|64,4|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|64,11|null
+tip|(36000,10000)|67,-6|null
+tip|(36000,10000)|67,0|Data in 555 RGB (15 bit) format
+tip|(36000,10000)|67,4|null
+tip|(36000,10000)|67,11|null
+tip|(36000,10000)|70,-6|null
+tip|(36000,10000)|70,0|null
+tip|(36000,10000)|70,4|null
+tip|(36000,10000)|70,11|null
+geom|(1000,15000)|970,14966,526,34|(1000,15000):1 (1010,15000):1 (1020,15000):1 (1040,15000):7 (1050,15000):3 (1060,15000):7 |cursor=Blinking Dot;reset=Asynchronous;color=Atari 2600 (7 bit);resolution=Custom;width=128;height=5;scale=4;
+tip|(1000,15000)|-8,-6|null
+tip|(1000,15000)|-8,0|Reset
+tip|(1000,15000)|-8,4|null
+tip|(1000,15000)|-8,11|null
+tip|(1000,15000)|-5,-6|null
+tip|(1000,15000)|-5,0|Reset
+tip|(1000,15000)|-5,4|Reset
+tip|(1000,15000)|-5,11|null
+tip|(1000,15000)|-2,-6|Reset
+tip|(1000,15000)|-2,0|Reset
+tip|(1000,15000)|-2,4|Reset
+tip|(1000,15000)|-2,11|null
+tip|(1000,15000)|1,-6|Reset
+tip|(1000,15000)|1,0|Clock
+tip|(1000,15000)|1,4|Reset
+tip|(1000,15000)|1,11|null
+tip|(1000,15000)|4,-6|null
+tip|(1000,15000)|4,0|Clock
+tip|(1000,15000)|4,4|Reset
+tip|(1000,15000)|4,11|null
+tip|(1000,15000)|7,-6|Clock
+tip|(1000,15000)|7,0|Clock
+tip|(1000,15000)|7,4|Clock
+tip|(1000,15000)|7,11|null
+tip|(1000,15000)|10,-6|Clock
+tip|(1000,15000)|10,0|Clock
+tip|(1000,15000)|10,4|Clock
+tip|(1000,15000)|10,11|null
+tip|(1000,15000)|13,-6|Clock
+tip|(1000,15000)|13,0|Write Enable
+tip|(1000,15000)|13,4|Clock
+tip|(1000,15000)|13,11|null
+tip|(1000,15000)|16,-6|null
+tip|(1000,15000)|16,0|Write Enable
+tip|(1000,15000)|16,4|Write Enable
+tip|(1000,15000)|16,11|null
+tip|(1000,15000)|19,-6|Write Enable
+tip|(1000,15000)|19,0|Write Enable
+tip|(1000,15000)|19,4|Write Enable
+tip|(1000,15000)|19,11|null
+tip|(1000,15000)|22,-6|Write Enable
+tip|(1000,15000)|22,0|Write Enable
+tip|(1000,15000)|22,4|Write Enable
+tip|(1000,15000)|22,11|null
+tip|(1000,15000)|25,-6|null
+tip|(1000,15000)|25,0|Write Enable
+tip|(1000,15000)|25,4|Write Enable
+tip|(1000,15000)|25,11|null
+tip|(1000,15000)|28,-6|null
+tip|(1000,15000)|28,0|Write Enable
+tip|(1000,15000)|28,4|null
+tip|(1000,15000)|28,11|null
+tip|(1000,15000)|31,-6|null
+tip|(1000,15000)|31,0|X Coordinate
+tip|(1000,15000)|31,4|null
+tip|(1000,15000)|31,11|null
+tip|(1000,15000)|34,-6|null
+tip|(1000,15000)|34,0|X Coordinate
+tip|(1000,15000)|34,4|null
+tip|(1000,15000)|34,11|null
+tip|(1000,15000)|37,-6|X Coordinate
+tip|(1000,15000)|37,0|X Coordinate
+tip|(1000,15000)|37,4|X Coordinate
+tip|(1000,15000)|37,11|null
+tip|(1000,15000)|40,-6|X Coordinate
+tip|(1000,15000)|40,0|X Coordinate
+tip|(1000,15000)|40,4|X Coordinate
+tip|(1000,15000)|40,11|null
+tip|(1000,15000)|43,-6|X Coordinate
+tip|(1000,15000)|43,0|Y Coordinate
+tip|(1000,15000)|43,4|X Coordinate
+tip|(1000,15000)|43,11|null
+tip|(1000,15000)|46,-6|null
+tip|(1000,15000)|46,0|Y Coordinate
+tip|(1000,15000)|46,4|Y Coordinate
+tip|(1000,15000)|46,11|null
+tip|(1000,15000)|49,-6|Y Coordinate
+tip|(1000,15000)|49,0|Y Coordinate
+tip|(1000,15000)|49,4|Y Coordinate
+tip|(1000,15000)|49,11|null
+tip|(1000,15000)|52,-6|Y Coordinate
+tip|(1000,15000)|52,0|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|52,4|Y Coordinate
+tip|(1000,15000)|52,11|null
+tip|(1000,15000)|55,-6|null
+tip|(1000,15000)|55,0|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|55,4|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|55,11|null
+tip|(1000,15000)|58,-6|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|58,0|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|58,4|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|58,11|null
+tip|(1000,15000)|61,-6|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|61,0|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|61,4|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|61,11|null
+tip|(1000,15000)|64,-6|null
+tip|(1000,15000)|64,0|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|64,4|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|64,11|null
+tip|(1000,15000)|67,-6|null
+tip|(1000,15000)|67,0|Data in Atari 2600 (7 bit) format
+tip|(1000,15000)|67,4|null
+tip|(1000,15000)|67,11|null
+tip|(1000,15000)|70,-6|null
+tip|(1000,15000)|70,0|null
+tip|(1000,15000)|70,4|null
+tip|(1000,15000)|70,11|null
+geom|(6000,15000)|5970,14346,654,654|(6000,15000):1 (6010,15000):1 (6020,15000):1 (6040,15000):7 (6050,15000):7 (6060,15000):8 |cursor=Blinking Dot;reset=Asynchronous;color=XTerm256 (8 bit);resolution=128x128;scale=5;
+tip|(6000,15000)|-8,-6|null
+tip|(6000,15000)|-8,0|Reset
+tip|(6000,15000)|-8,4|null
+tip|(6000,15000)|-8,11|null
+tip|(6000,15000)|-5,-6|null
+tip|(6000,15000)|-5,0|Reset
+tip|(6000,15000)|-5,4|Reset
+tip|(6000,15000)|-5,11|null
+tip|(6000,15000)|-2,-6|Reset
+tip|(6000,15000)|-2,0|Reset
+tip|(6000,15000)|-2,4|Reset
+tip|(6000,15000)|-2,11|null
+tip|(6000,15000)|1,-6|Reset
+tip|(6000,15000)|1,0|Clock
+tip|(6000,15000)|1,4|Reset
+tip|(6000,15000)|1,11|null
+tip|(6000,15000)|4,-6|null
+tip|(6000,15000)|4,0|Clock
+tip|(6000,15000)|4,4|Reset
+tip|(6000,15000)|4,11|null
+tip|(6000,15000)|7,-6|Clock
+tip|(6000,15000)|7,0|Clock
+tip|(6000,15000)|7,4|Clock
+tip|(6000,15000)|7,11|null
+tip|(6000,15000)|10,-6|Clock
+tip|(6000,15000)|10,0|Clock
+tip|(6000,15000)|10,4|Clock
+tip|(6000,15000)|10,11|null
+tip|(6000,15000)|13,-6|Clock
+tip|(6000,15000)|13,0|Write Enable
+tip|(6000,15000)|13,4|Clock
+tip|(6000,15000)|13,11|null
+tip|(6000,15000)|16,-6|null
+tip|(6000,15000)|16,0|Write Enable
+tip|(6000,15000)|16,4|Write Enable
+tip|(6000,15000)|16,11|null
+tip|(6000,15000)|19,-6|Write Enable
+tip|(6000,15000)|19,0|Write Enable
+tip|(6000,15000)|19,4|Write Enable
+tip|(6000,15000)|19,11|null
+tip|(6000,15000)|22,-6|Write Enable
+tip|(6000,15000)|22,0|Write Enable
+tip|(6000,15000)|22,4|Write Enable
+tip|(6000,15000)|22,11|null
+tip|(6000,15000)|25,-6|null
+tip|(6000,15000)|25,0|Write Enable
+tip|(6000,15000)|25,4|Write Enable
+tip|(6000,15000)|25,11|null
+tip|(6000,15000)|28,-6|null
+tip|(6000,15000)|28,0|Write Enable
+tip|(6000,15000)|28,4|null
+tip|(6000,15000)|28,11|null
+tip|(6000,15000)|31,-6|null
+tip|(6000,15000)|31,0|X Coordinate
+tip|(6000,15000)|31,4|null
+tip|(6000,15000)|31,11|null
+tip|(6000,15000)|34,-6|null
+tip|(6000,15000)|34,0|X Coordinate
+tip|(6000,15000)|34,4|null
+tip|(6000,15000)|34,11|null
+tip|(6000,15000)|37,-6|X Coordinate
+tip|(6000,15000)|37,0|X Coordinate
+tip|(6000,15000)|37,4|X Coordinate
+tip|(6000,15000)|37,11|null
+tip|(6000,15000)|40,-6|X Coordinate
+tip|(6000,15000)|40,0|X Coordinate
+tip|(6000,15000)|40,4|X Coordinate
+tip|(6000,15000)|40,11|null
+tip|(6000,15000)|43,-6|X Coordinate
+tip|(6000,15000)|43,0|Y Coordinate
+tip|(6000,15000)|43,4|X Coordinate
+tip|(6000,15000)|43,11|null
+tip|(6000,15000)|46,-6|null
+tip|(6000,15000)|46,0|Y Coordinate
+tip|(6000,15000)|46,4|Y Coordinate
+tip|(6000,15000)|46,11|null
+tip|(6000,15000)|49,-6|Y Coordinate
+tip|(6000,15000)|49,0|Y Coordinate
+tip|(6000,15000)|49,4|Y Coordinate
+tip|(6000,15000)|49,11|null
+tip|(6000,15000)|52,-6|Y Coordinate
+tip|(6000,15000)|52,0|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|52,4|Y Coordinate
+tip|(6000,15000)|52,11|null
+tip|(6000,15000)|55,-6|null
+tip|(6000,15000)|55,0|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|55,4|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|55,11|null
+tip|(6000,15000)|58,-6|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|58,0|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|58,4|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|58,11|null
+tip|(6000,15000)|61,-6|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|61,0|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|61,4|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|61,11|null
+tip|(6000,15000)|64,-6|null
+tip|(6000,15000)|64,0|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|64,4|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|64,11|null
+tip|(6000,15000)|67,-6|null
+tip|(6000,15000)|67,0|Data in XTerm256 (8 bit) format
+tip|(6000,15000)|67,4|null
+tip|(6000,15000)|67,11|null
+tip|(6000,15000)|70,-6|null
+tip|(6000,15000)|70,0|null
+tip|(6000,15000)|70,4|null
+tip|(6000,15000)|70,11|null
+geom|(11000,15000)|10970,14618,270,382|(11000,15000):1 (11010,15000):1 (11020,15000):1 (11040,15000):7 (11050,15000):8 (11060,15000):8 |cursor=Blinking Dot;reset=Synchronous;color=VGA256 (8 bit);resolution=Custom;width=128;height=184;scale=2;
+tip|(11000,15000)|-8,-6|null
+tip|(11000,15000)|-8,0|Reset
+tip|(11000,15000)|-8,4|null
+tip|(11000,15000)|-8,11|null
+tip|(11000,15000)|-5,-6|null
+tip|(11000,15000)|-5,0|Reset
+tip|(11000,15000)|-5,4|Reset
+tip|(11000,15000)|-5,11|null
+tip|(11000,15000)|-2,-6|Reset
+tip|(11000,15000)|-2,0|Reset
+tip|(11000,15000)|-2,4|Reset
+tip|(11000,15000)|-2,11|null
+tip|(11000,15000)|1,-6|Reset
+tip|(11000,15000)|1,0|Clock
+tip|(11000,15000)|1,4|Reset
+tip|(11000,15000)|1,11|null
+tip|(11000,15000)|4,-6|null
+tip|(11000,15000)|4,0|Clock
+tip|(11000,15000)|4,4|Reset
+tip|(11000,15000)|4,11|null
+tip|(11000,15000)|7,-6|Clock
+tip|(11000,15000)|7,0|Clock
+tip|(11000,15000)|7,4|Clock
+tip|(11000,15000)|7,11|null
+tip|(11000,15000)|10,-6|Clock
+tip|(11000,15000)|10,0|Clock
+tip|(11000,15000)|10,4|Clock
+tip|(11000,15000)|10,11|null
+tip|(11000,15000)|13,-6|Clock
+tip|(11000,15000)|13,0|Write Enable
+tip|(11000,15000)|13,4|Clock
+tip|(11000,15000)|13,11|null
+tip|(11000,15000)|16,-6|null
+tip|(11000,15000)|16,0|Write Enable
+tip|(11000,15000)|16,4|Write Enable
+tip|(11000,15000)|16,11|null
+tip|(11000,15000)|19,-6|Write Enable
+tip|(11000,15000)|19,0|Write Enable
+tip|(11000,15000)|19,4|Write Enable
+tip|(11000,15000)|19,11|null
+tip|(11000,15000)|22,-6|Write Enable
+tip|(11000,15000)|22,0|Write Enable
+tip|(11000,15000)|22,4|Write Enable
+tip|(11000,15000)|22,11|null
+tip|(11000,15000)|25,-6|null
+tip|(11000,15000)|25,0|Write Enable
+tip|(11000,15000)|25,4|Write Enable
+tip|(11000,15000)|25,11|null
+tip|(11000,15000)|28,-6|null
+tip|(11000,15000)|28,0|Write Enable
+tip|(11000,15000)|28,4|null
+tip|(11000,15000)|28,11|null
+tip|(11000,15000)|31,-6|null
+tip|(11000,15000)|31,0|X Coordinate
+tip|(11000,15000)|31,4|null
+tip|(11000,15000)|31,11|null
+tip|(11000,15000)|34,-6|null
+tip|(11000,15000)|34,0|X Coordinate
+tip|(11000,15000)|34,4|null
+tip|(11000,15000)|34,11|null
+tip|(11000,15000)|37,-6|X Coordinate
+tip|(11000,15000)|37,0|X Coordinate
+tip|(11000,15000)|37,4|X Coordinate
+tip|(11000,15000)|37,11|null
+tip|(11000,15000)|40,-6|X Coordinate
+tip|(11000,15000)|40,0|X Coordinate
+tip|(11000,15000)|40,4|X Coordinate
+tip|(11000,15000)|40,11|null
+tip|(11000,15000)|43,-6|X Coordinate
+tip|(11000,15000)|43,0|Y Coordinate
+tip|(11000,15000)|43,4|X Coordinate
+tip|(11000,15000)|43,11|null
+tip|(11000,15000)|46,-6|null
+tip|(11000,15000)|46,0|Y Coordinate
+tip|(11000,15000)|46,4|Y Coordinate
+tip|(11000,15000)|46,11|null
+tip|(11000,15000)|49,-6|Y Coordinate
+tip|(11000,15000)|49,0|Y Coordinate
+tip|(11000,15000)|49,4|Y Coordinate
+tip|(11000,15000)|49,11|null
+tip|(11000,15000)|52,-6|Y Coordinate
+tip|(11000,15000)|52,0|Data in VGA256 (8 bit) format
+tip|(11000,15000)|52,4|Y Coordinate
+tip|(11000,15000)|52,11|null
+tip|(11000,15000)|55,-6|null
+tip|(11000,15000)|55,0|Data in VGA256 (8 bit) format
+tip|(11000,15000)|55,4|Data in VGA256 (8 bit) format
+tip|(11000,15000)|55,11|null
+tip|(11000,15000)|58,-6|Data in VGA256 (8 bit) format
+tip|(11000,15000)|58,0|Data in VGA256 (8 bit) format
+tip|(11000,15000)|58,4|Data in VGA256 (8 bit) format
+tip|(11000,15000)|58,11|null
+tip|(11000,15000)|61,-6|Data in VGA256 (8 bit) format
+tip|(11000,15000)|61,0|Data in VGA256 (8 bit) format
+tip|(11000,15000)|61,4|Data in VGA256 (8 bit) format
+tip|(11000,15000)|61,11|null
+tip|(11000,15000)|64,-6|null
+tip|(11000,15000)|64,0|Data in VGA256 (8 bit) format
+tip|(11000,15000)|64,4|Data in VGA256 (8 bit) format
+tip|(11000,15000)|64,11|null
+tip|(11000,15000)|67,-6|null
+tip|(11000,15000)|67,0|Data in VGA256 (8 bit) format
+tip|(11000,15000)|67,4|null
+tip|(11000,15000)|67,11|null
+tip|(11000,15000)|70,-6|null
+tip|(11000,15000)|70,0|null
+tip|(11000,15000)|70,4|null
+tip|(11000,15000)|70,11|null
+geom|(16000,15000)|15970,14556,470,444|(16000,15000):1 (16010,15000):1 (16020,15000):1 (16040,15000):8 (16050,15000):8 (16060,15000):7 |cursor=Blinking Dot;reset=Asynchronous;color=Atari 2600 (7 bit);resolution=Custom;width=228;height=215;scale=2;
+tip|(16000,15000)|-8,-6|null
+tip|(16000,15000)|-8,0|Reset
+tip|(16000,15000)|-8,4|null
+tip|(16000,15000)|-8,11|null
+tip|(16000,15000)|-5,-6|null
+tip|(16000,15000)|-5,0|Reset
+tip|(16000,15000)|-5,4|Reset
+tip|(16000,15000)|-5,11|null
+tip|(16000,15000)|-2,-6|Reset
+tip|(16000,15000)|-2,0|Reset
+tip|(16000,15000)|-2,4|Reset
+tip|(16000,15000)|-2,11|null
+tip|(16000,15000)|1,-6|Reset
+tip|(16000,15000)|1,0|Clock
+tip|(16000,15000)|1,4|Reset
+tip|(16000,15000)|1,11|null
+tip|(16000,15000)|4,-6|null
+tip|(16000,15000)|4,0|Clock
+tip|(16000,15000)|4,4|Reset
+tip|(16000,15000)|4,11|null
+tip|(16000,15000)|7,-6|Clock
+tip|(16000,15000)|7,0|Clock
+tip|(16000,15000)|7,4|Clock
+tip|(16000,15000)|7,11|null
+tip|(16000,15000)|10,-6|Clock
+tip|(16000,15000)|10,0|Clock
+tip|(16000,15000)|10,4|Clock
+tip|(16000,15000)|10,11|null
+tip|(16000,15000)|13,-6|Clock
+tip|(16000,15000)|13,0|Write Enable
+tip|(16000,15000)|13,4|Clock
+tip|(16000,15000)|13,11|null
+tip|(16000,15000)|16,-6|null
+tip|(16000,15000)|16,0|Write Enable
+tip|(16000,15000)|16,4|Write Enable
+tip|(16000,15000)|16,11|null
+tip|(16000,15000)|19,-6|Write Enable
+tip|(16000,15000)|19,0|Write Enable
+tip|(16000,15000)|19,4|Write Enable
+tip|(16000,15000)|19,11|null
+tip|(16000,15000)|22,-6|Write Enable
+tip|(16000,15000)|22,0|Write Enable
+tip|(16000,15000)|22,4|Write Enable
+tip|(16000,15000)|22,11|null
+tip|(16000,15000)|25,-6|null
+tip|(16000,15000)|25,0|Write Enable
+tip|(16000,15000)|25,4|Write Enable
+tip|(16000,15000)|25,11|null
+tip|(16000,15000)|28,-6|null
+tip|(16000,15000)|28,0|Write Enable
+tip|(16000,15000)|28,4|null
+tip|(16000,15000)|28,11|null
+tip|(16000,15000)|31,-6|null
+tip|(16000,15000)|31,0|X Coordinate
+tip|(16000,15000)|31,4|null
+tip|(16000,15000)|31,11|null
+tip|(16000,15000)|34,-6|null
+tip|(16000,15000)|34,0|X Coordinate
+tip|(16000,15000)|34,4|null
+tip|(16000,15000)|34,11|null
+tip|(16000,15000)|37,-6|X Coordinate
+tip|(16000,15000)|37,0|X Coordinate
+tip|(16000,15000)|37,4|X Coordinate
+tip|(16000,15000)|37,11|null
+tip|(16000,15000)|40,-6|X Coordinate
+tip|(16000,15000)|40,0|X Coordinate
+tip|(16000,15000)|40,4|X Coordinate
+tip|(16000,15000)|40,11|null
+tip|(16000,15000)|43,-6|X Coordinate
+tip|(16000,15000)|43,0|Y Coordinate
+tip|(16000,15000)|43,4|X Coordinate
+tip|(16000,15000)|43,11|null
+tip|(16000,15000)|46,-6|null
+tip|(16000,15000)|46,0|Y Coordinate
+tip|(16000,15000)|46,4|Y Coordinate
+tip|(16000,15000)|46,11|null
+tip|(16000,15000)|49,-6|Y Coordinate
+tip|(16000,15000)|49,0|Y Coordinate
+tip|(16000,15000)|49,4|Y Coordinate
+tip|(16000,15000)|49,11|null
+tip|(16000,15000)|52,-6|Y Coordinate
+tip|(16000,15000)|52,0|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|52,4|Y Coordinate
+tip|(16000,15000)|52,11|null
+tip|(16000,15000)|55,-6|null
+tip|(16000,15000)|55,0|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|55,4|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|55,11|null
+tip|(16000,15000)|58,-6|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|58,0|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|58,4|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|58,11|null
+tip|(16000,15000)|61,-6|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|61,0|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|61,4|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|61,11|null
+tip|(16000,15000)|64,-6|null
+tip|(16000,15000)|64,0|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|64,4|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|64,11|null
+tip|(16000,15000)|67,-6|null
+tip|(16000,15000)|67,0|Data in Atari 2600 (7 bit) format
+tip|(16000,15000)|67,4|null
+tip|(16000,15000)|67,11|null
+tip|(16000,15000)|70,-6|null
+tip|(16000,15000)|70,0|null
+tip|(16000,15000)|70,4|null
+tip|(16000,15000)|70,11|null
+geom|(21000,15000)|20970,14970,526,30|(21000,15000):1 (21010,15000):1 (21020,15000):1 (21040,15000):7 (21050,15000):2 (21060,15000):12 |cursor=Blinking Dot;reset=Asynchronous;color=444 RGB (12 bit);resolution=Custom;width=128;height=4;scale=4;
+tip|(21000,15000)|-8,-6|null
+tip|(21000,15000)|-8,0|Reset
+tip|(21000,15000)|-8,4|null
+tip|(21000,15000)|-8,11|null
+tip|(21000,15000)|-5,-6|null
+tip|(21000,15000)|-5,0|Reset
+tip|(21000,15000)|-5,4|Reset
+tip|(21000,15000)|-5,11|null
+tip|(21000,15000)|-2,-6|Reset
+tip|(21000,15000)|-2,0|Reset
+tip|(21000,15000)|-2,4|Reset
+tip|(21000,15000)|-2,11|null
+tip|(21000,15000)|1,-6|Reset
+tip|(21000,15000)|1,0|Clock
+tip|(21000,15000)|1,4|Reset
+tip|(21000,15000)|1,11|null
+tip|(21000,15000)|4,-6|null
+tip|(21000,15000)|4,0|Clock
+tip|(21000,15000)|4,4|Reset
+tip|(21000,15000)|4,11|null
+tip|(21000,15000)|7,-6|Clock
+tip|(21000,15000)|7,0|Clock
+tip|(21000,15000)|7,4|Clock
+tip|(21000,15000)|7,11|null
+tip|(21000,15000)|10,-6|Clock
+tip|(21000,15000)|10,0|Clock
+tip|(21000,15000)|10,4|Clock
+tip|(21000,15000)|10,11|null
+tip|(21000,15000)|13,-6|Clock
+tip|(21000,15000)|13,0|Write Enable
+tip|(21000,15000)|13,4|Clock
+tip|(21000,15000)|13,11|null
+tip|(21000,15000)|16,-6|null
+tip|(21000,15000)|16,0|Write Enable
+tip|(21000,15000)|16,4|Write Enable
+tip|(21000,15000)|16,11|null
+tip|(21000,15000)|19,-6|Write Enable
+tip|(21000,15000)|19,0|Write Enable
+tip|(21000,15000)|19,4|Write Enable
+tip|(21000,15000)|19,11|null
+tip|(21000,15000)|22,-6|Write Enable
+tip|(21000,15000)|22,0|Write Enable
+tip|(21000,15000)|22,4|Write Enable
+tip|(21000,15000)|22,11|null
+tip|(21000,15000)|25,-6|null
+tip|(21000,15000)|25,0|Write Enable
+tip|(21000,15000)|25,4|Write Enable
+tip|(21000,15000)|25,11|null
+tip|(21000,15000)|28,-6|null
+tip|(21000,15000)|28,0|Write Enable
+tip|(21000,15000)|28,4|null
+tip|(21000,15000)|28,11|null
+tip|(21000,15000)|31,-6|null
+tip|(21000,15000)|31,0|X Coordinate
+tip|(21000,15000)|31,4|null
+tip|(21000,15000)|31,11|null
+tip|(21000,15000)|34,-6|null
+tip|(21000,15000)|34,0|X Coordinate
+tip|(21000,15000)|34,4|null
+tip|(21000,15000)|34,11|null
+tip|(21000,15000)|37,-6|X Coordinate
+tip|(21000,15000)|37,0|X Coordinate
+tip|(21000,15000)|37,4|X Coordinate
+tip|(21000,15000)|37,11|null
+tip|(21000,15000)|40,-6|X Coordinate
+tip|(21000,15000)|40,0|X Coordinate
+tip|(21000,15000)|40,4|X Coordinate
+tip|(21000,15000)|40,11|null
+tip|(21000,15000)|43,-6|X Coordinate
+tip|(21000,15000)|43,0|Y Coordinate
+tip|(21000,15000)|43,4|X Coordinate
+tip|(21000,15000)|43,11|null
+tip|(21000,15000)|46,-6|null
+tip|(21000,15000)|46,0|Y Coordinate
+tip|(21000,15000)|46,4|Y Coordinate
+tip|(21000,15000)|46,11|null
+tip|(21000,15000)|49,-6|Y Coordinate
+tip|(21000,15000)|49,0|Y Coordinate
+tip|(21000,15000)|49,4|Y Coordinate
+tip|(21000,15000)|49,11|null
+tip|(21000,15000)|52,-6|Y Coordinate
+tip|(21000,15000)|52,0|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|52,4|Y Coordinate
+tip|(21000,15000)|52,11|null
+tip|(21000,15000)|55,-6|null
+tip|(21000,15000)|55,0|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|55,4|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|55,11|null
+tip|(21000,15000)|58,-6|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|58,0|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|58,4|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|58,11|null
+tip|(21000,15000)|61,-6|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|61,0|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|61,4|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|61,11|null
+tip|(21000,15000)|64,-6|null
+tip|(21000,15000)|64,0|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|64,4|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|64,11|null
+tip|(21000,15000)|67,-6|null
+tip|(21000,15000)|67,0|Data in 444 RGB (12 bit) format
+tip|(21000,15000)|67,4|null
+tip|(21000,15000)|67,11|null
+tip|(21000,15000)|70,-6|null
+tip|(21000,15000)|70,0|null
+tip|(21000,15000)|70,4|null
+tip|(21000,15000)|70,11|null
+geom|(26000,15000)|25970,14146,1438,854|(26000,15000):1 (26010,15000):1 (26020,15000):1 (26040,15000):8 (26050,15000):7 (26060,15000):24 |cursor=Blinking Dot;reset=Asynchronous;color=888 RGB (24 bit);resolution=Custom;width=178;height=105;scale=8;
+tip|(26000,15000)|-8,-6|null
+tip|(26000,15000)|-8,0|Reset
+tip|(26000,15000)|-8,4|null
+tip|(26000,15000)|-8,11|null
+tip|(26000,15000)|-5,-6|null
+tip|(26000,15000)|-5,0|Reset
+tip|(26000,15000)|-5,4|Reset
+tip|(26000,15000)|-5,11|null
+tip|(26000,15000)|-2,-6|Reset
+tip|(26000,15000)|-2,0|Reset
+tip|(26000,15000)|-2,4|Reset
+tip|(26000,15000)|-2,11|null
+tip|(26000,15000)|1,-6|Reset
+tip|(26000,15000)|1,0|Clock
+tip|(26000,15000)|1,4|Reset
+tip|(26000,15000)|1,11|null
+tip|(26000,15000)|4,-6|null
+tip|(26000,15000)|4,0|Clock
+tip|(26000,15000)|4,4|Reset
+tip|(26000,15000)|4,11|null
+tip|(26000,15000)|7,-6|Clock
+tip|(26000,15000)|7,0|Clock
+tip|(26000,15000)|7,4|Clock
+tip|(26000,15000)|7,11|null
+tip|(26000,15000)|10,-6|Clock
+tip|(26000,15000)|10,0|Clock
+tip|(26000,15000)|10,4|Clock
+tip|(26000,15000)|10,11|null
+tip|(26000,15000)|13,-6|Clock
+tip|(26000,15000)|13,0|Write Enable
+tip|(26000,15000)|13,4|Clock
+tip|(26000,15000)|13,11|null
+tip|(26000,15000)|16,-6|null
+tip|(26000,15000)|16,0|Write Enable
+tip|(26000,15000)|16,4|Write Enable
+tip|(26000,15000)|16,11|null
+tip|(26000,15000)|19,-6|Write Enable
+tip|(26000,15000)|19,0|Write Enable
+tip|(26000,15000)|19,4|Write Enable
+tip|(26000,15000)|19,11|null
+tip|(26000,15000)|22,-6|Write Enable
+tip|(26000,15000)|22,0|Write Enable
+tip|(26000,15000)|22,4|Write Enable
+tip|(26000,15000)|22,11|null
+tip|(26000,15000)|25,-6|null
+tip|(26000,15000)|25,0|Write Enable
+tip|(26000,15000)|25,4|Write Enable
+tip|(26000,15000)|25,11|null
+tip|(26000,15000)|28,-6|null
+tip|(26000,15000)|28,0|Write Enable
+tip|(26000,15000)|28,4|null
+tip|(26000,15000)|28,11|null
+tip|(26000,15000)|31,-6|null
+tip|(26000,15000)|31,0|X Coordinate
+tip|(26000,15000)|31,4|null
+tip|(26000,15000)|31,11|null
+tip|(26000,15000)|34,-6|null
+tip|(26000,15000)|34,0|X Coordinate
+tip|(26000,15000)|34,4|null
+tip|(26000,15000)|34,11|null
+tip|(26000,15000)|37,-6|X Coordinate
+tip|(26000,15000)|37,0|X Coordinate
+tip|(26000,15000)|37,4|X Coordinate
+tip|(26000,15000)|37,11|null
+tip|(26000,15000)|40,-6|X Coordinate
+tip|(26000,15000)|40,0|X Coordinate
+tip|(26000,15000)|40,4|X Coordinate
+tip|(26000,15000)|40,11|null
+tip|(26000,15000)|43,-6|X Coordinate
+tip|(26000,15000)|43,0|Y Coordinate
+tip|(26000,15000)|43,4|X Coordinate
+tip|(26000,15000)|43,11|null
+tip|(26000,15000)|46,-6|null
+tip|(26000,15000)|46,0|Y Coordinate
+tip|(26000,15000)|46,4|Y Coordinate
+tip|(26000,15000)|46,11|null
+tip|(26000,15000)|49,-6|Y Coordinate
+tip|(26000,15000)|49,0|Y Coordinate
+tip|(26000,15000)|49,4|Y Coordinate
+tip|(26000,15000)|49,11|null
+tip|(26000,15000)|52,-6|Y Coordinate
+tip|(26000,15000)|52,0|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|52,4|Y Coordinate
+tip|(26000,15000)|52,11|null
+tip|(26000,15000)|55,-6|null
+tip|(26000,15000)|55,0|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|55,4|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|55,11|null
+tip|(26000,15000)|58,-6|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|58,0|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|58,4|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|58,11|null
+tip|(26000,15000)|61,-6|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|61,0|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|61,4|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|61,11|null
+tip|(26000,15000)|64,-6|null
+tip|(26000,15000)|64,0|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|64,4|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|64,11|null
+tip|(26000,15000)|67,-6|null
+tip|(26000,15000)|67,0|Data in 888 RGB (24 bit) format
+tip|(26000,15000)|67,4|null
+tip|(26000,15000)|67,11|null
+tip|(26000,15000)|70,-6|null
+tip|(26000,15000)|70,0|null
+tip|(26000,15000)|70,4|null
+tip|(26000,15000)|70,11|null
+geom|(31000,15000)|30970,14974,398,26|(31000,15000):1 (31010,15000):1 (31020,15000):1 (31040,15000):7 (31050,15000):2 (31060,15000):7 |cursor=No Cursor;reset=Asynchronous;color=Atari 2600 (7 bit);resolution=Custom;width=128;height=4;scale=3;
+tip|(31000,15000)|-8,-6|null
+tip|(31000,15000)|-8,0|Reset
+tip|(31000,15000)|-8,4|null
+tip|(31000,15000)|-8,11|null
+tip|(31000,15000)|-5,-6|null
+tip|(31000,15000)|-5,0|Reset
+tip|(31000,15000)|-5,4|Reset
+tip|(31000,15000)|-5,11|null
+tip|(31000,15000)|-2,-6|Reset
+tip|(31000,15000)|-2,0|Reset
+tip|(31000,15000)|-2,4|Reset
+tip|(31000,15000)|-2,11|null
+tip|(31000,15000)|1,-6|Reset
+tip|(31000,15000)|1,0|Clock
+tip|(31000,15000)|1,4|Reset
+tip|(31000,15000)|1,11|null
+tip|(31000,15000)|4,-6|null
+tip|(31000,15000)|4,0|Clock
+tip|(31000,15000)|4,4|Reset
+tip|(31000,15000)|4,11|null
+tip|(31000,15000)|7,-6|Clock
+tip|(31000,15000)|7,0|Clock
+tip|(31000,15000)|7,4|Clock
+tip|(31000,15000)|7,11|null
+tip|(31000,15000)|10,-6|Clock
+tip|(31000,15000)|10,0|Clock
+tip|(31000,15000)|10,4|Clock
+tip|(31000,15000)|10,11|null
+tip|(31000,15000)|13,-6|Clock
+tip|(31000,15000)|13,0|Write Enable
+tip|(31000,15000)|13,4|Clock
+tip|(31000,15000)|13,11|null
+tip|(31000,15000)|16,-6|null
+tip|(31000,15000)|16,0|Write Enable
+tip|(31000,15000)|16,4|Write Enable
+tip|(31000,15000)|16,11|null
+tip|(31000,15000)|19,-6|Write Enable
+tip|(31000,15000)|19,0|Write Enable
+tip|(31000,15000)|19,4|Write Enable
+tip|(31000,15000)|19,11|null
+tip|(31000,15000)|22,-6|Write Enable
+tip|(31000,15000)|22,0|Write Enable
+tip|(31000,15000)|22,4|Write Enable
+tip|(31000,15000)|22,11|null
+tip|(31000,15000)|25,-6|null
+tip|(31000,15000)|25,0|Write Enable
+tip|(31000,15000)|25,4|Write Enable
+tip|(31000,15000)|25,11|null
+tip|(31000,15000)|28,-6|null
+tip|(31000,15000)|28,0|Write Enable
+tip|(31000,15000)|28,4|null
+tip|(31000,15000)|28,11|null
+tip|(31000,15000)|31,-6|null
+tip|(31000,15000)|31,0|X Coordinate
+tip|(31000,15000)|31,4|null
+tip|(31000,15000)|31,11|null
+tip|(31000,15000)|34,-6|null
+tip|(31000,15000)|34,0|X Coordinate
+tip|(31000,15000)|34,4|null
+tip|(31000,15000)|34,11|null
+tip|(31000,15000)|37,-6|X Coordinate
+tip|(31000,15000)|37,0|X Coordinate
+tip|(31000,15000)|37,4|X Coordinate
+tip|(31000,15000)|37,11|null
+tip|(31000,15000)|40,-6|X Coordinate
+tip|(31000,15000)|40,0|X Coordinate
+tip|(31000,15000)|40,4|X Coordinate
+tip|(31000,15000)|40,11|null
+tip|(31000,15000)|43,-6|X Coordinate
+tip|(31000,15000)|43,0|Y Coordinate
+tip|(31000,15000)|43,4|X Coordinate
+tip|(31000,15000)|43,11|null
+tip|(31000,15000)|46,-6|null
+tip|(31000,15000)|46,0|Y Coordinate
+tip|(31000,15000)|46,4|Y Coordinate
+tip|(31000,15000)|46,11|null
+tip|(31000,15000)|49,-6|Y Coordinate
+tip|(31000,15000)|49,0|Y Coordinate
+tip|(31000,15000)|49,4|Y Coordinate
+tip|(31000,15000)|49,11|null
+tip|(31000,15000)|52,-6|Y Coordinate
+tip|(31000,15000)|52,0|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|52,4|Y Coordinate
+tip|(31000,15000)|52,11|null
+tip|(31000,15000)|55,-6|null
+tip|(31000,15000)|55,0|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|55,4|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|55,11|null
+tip|(31000,15000)|58,-6|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|58,0|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|58,4|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|58,11|null
+tip|(31000,15000)|61,-6|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|61,0|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|61,4|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|61,11|null
+tip|(31000,15000)|64,-6|null
+tip|(31000,15000)|64,0|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|64,4|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|64,11|null
+tip|(31000,15000)|67,-6|null
+tip|(31000,15000)|67,0|Data in Atari 2600 (7 bit) format
+tip|(31000,15000)|67,4|null
+tip|(31000,15000)|67,11|null
+tip|(31000,15000)|70,-6|null
+tip|(31000,15000)|70,0|null
+tip|(31000,15000)|70,4|null
+tip|(31000,15000)|70,11|null
+geom|(36000,15000)|35970,14730,286,270|(36000,15000):1 (36010,15000):1 (36020,15000):1 (36040,15000):8 (36050,15000):7 (36060,15000):12 |cursor=Blinking Dot;reset=Synchronous;color=444 RGB (12 bit);resolution=Custom;width=136;height=128;scale=2;
+tip|(36000,15000)|-8,-6|null
+tip|(36000,15000)|-8,0|Reset
+tip|(36000,15000)|-8,4|null
+tip|(36000,15000)|-8,11|null
+tip|(36000,15000)|-5,-6|null
+tip|(36000,15000)|-5,0|Reset
+tip|(36000,15000)|-5,4|Reset
+tip|(36000,15000)|-5,11|null
+tip|(36000,15000)|-2,-6|Reset
+tip|(36000,15000)|-2,0|Reset
+tip|(36000,15000)|-2,4|Reset
+tip|(36000,15000)|-2,11|null
+tip|(36000,15000)|1,-6|Reset
+tip|(36000,15000)|1,0|Clock
+tip|(36000,15000)|1,4|Reset
+tip|(36000,15000)|1,11|null
+tip|(36000,15000)|4,-6|null
+tip|(36000,15000)|4,0|Clock
+tip|(36000,15000)|4,4|Reset
+tip|(36000,15000)|4,11|null
+tip|(36000,15000)|7,-6|Clock
+tip|(36000,15000)|7,0|Clock
+tip|(36000,15000)|7,4|Clock
+tip|(36000,15000)|7,11|null
+tip|(36000,15000)|10,-6|Clock
+tip|(36000,15000)|10,0|Clock
+tip|(36000,15000)|10,4|Clock
+tip|(36000,15000)|10,11|null
+tip|(36000,15000)|13,-6|Clock
+tip|(36000,15000)|13,0|Write Enable
+tip|(36000,15000)|13,4|Clock
+tip|(36000,15000)|13,11|null
+tip|(36000,15000)|16,-6|null
+tip|(36000,15000)|16,0|Write Enable
+tip|(36000,15000)|16,4|Write Enable
+tip|(36000,15000)|16,11|null
+tip|(36000,15000)|19,-6|Write Enable
+tip|(36000,15000)|19,0|Write Enable
+tip|(36000,15000)|19,4|Write Enable
+tip|(36000,15000)|19,11|null
+tip|(36000,15000)|22,-6|Write Enable
+tip|(36000,15000)|22,0|Write Enable
+tip|(36000,15000)|22,4|Write Enable
+tip|(36000,15000)|22,11|null
+tip|(36000,15000)|25,-6|null
+tip|(36000,15000)|25,0|Write Enable
+tip|(36000,15000)|25,4|Write Enable
+tip|(36000,15000)|25,11|null
+tip|(36000,15000)|28,-6|null
+tip|(36000,15000)|28,0|Write Enable
+tip|(36000,15000)|28,4|null
+tip|(36000,15000)|28,11|null
+tip|(36000,15000)|31,-6|null
+tip|(36000,15000)|31,0|X Coordinate
+tip|(36000,15000)|31,4|null
+tip|(36000,15000)|31,11|null
+tip|(36000,15000)|34,-6|null
+tip|(36000,15000)|34,0|X Coordinate
+tip|(36000,15000)|34,4|null
+tip|(36000,15000)|34,11|null
+tip|(36000,15000)|37,-6|X Coordinate
+tip|(36000,15000)|37,0|X Coordinate
+tip|(36000,15000)|37,4|X Coordinate
+tip|(36000,15000)|37,11|null
+tip|(36000,15000)|40,-6|X Coordinate
+tip|(36000,15000)|40,0|X Coordinate
+tip|(36000,15000)|40,4|X Coordinate
+tip|(36000,15000)|40,11|null
+tip|(36000,15000)|43,-6|X Coordinate
+tip|(36000,15000)|43,0|Y Coordinate
+tip|(36000,15000)|43,4|X Coordinate
+tip|(36000,15000)|43,11|null
+tip|(36000,15000)|46,-6|null
+tip|(36000,15000)|46,0|Y Coordinate
+tip|(36000,15000)|46,4|Y Coordinate
+tip|(36000,15000)|46,11|null
+tip|(36000,15000)|49,-6|Y Coordinate
+tip|(36000,15000)|49,0|Y Coordinate
+tip|(36000,15000)|49,4|Y Coordinate
+tip|(36000,15000)|49,11|null
+tip|(36000,15000)|52,-6|Y Coordinate
+tip|(36000,15000)|52,0|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|52,4|Y Coordinate
+tip|(36000,15000)|52,11|null
+tip|(36000,15000)|55,-6|null
+tip|(36000,15000)|55,0|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|55,4|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|55,11|null
+tip|(36000,15000)|58,-6|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|58,0|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|58,4|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|58,11|null
+tip|(36000,15000)|61,-6|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|61,0|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|61,4|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|61,11|null
+tip|(36000,15000)|64,-6|null
+tip|(36000,15000)|64,0|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|64,4|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|64,11|null
+tip|(36000,15000)|67,-6|null
+tip|(36000,15000)|67,0|Data in 444 RGB (12 bit) format
+tip|(36000,15000)|67,4|null
+tip|(36000,15000)|67,11|null
+tip|(36000,15000)|70,-6|null
+tip|(36000,15000)|70,0|null
+tip|(36000,15000)|70,4|null
+tip|(36000,15000)|70,11|null
+geom|(1000,20000)|970,18938,894,1062|(1000,20000):1 (1010,20000):1 (1020,20000):1 (1040,20000):7 (1050,20000):8 (1060,20000):24 |cursor=Blinking Dot;reset=Synchronous;color=888 RGB (24 bit);resolution=Custom;width=110;height=131;scale=8;
+tip|(1000,20000)|-8,-6|null
+tip|(1000,20000)|-8,0|Reset
+tip|(1000,20000)|-8,4|null
+tip|(1000,20000)|-8,11|null
+tip|(1000,20000)|-5,-6|null
+tip|(1000,20000)|-5,0|Reset
+tip|(1000,20000)|-5,4|Reset
+tip|(1000,20000)|-5,11|null
+tip|(1000,20000)|-2,-6|Reset
+tip|(1000,20000)|-2,0|Reset
+tip|(1000,20000)|-2,4|Reset
+tip|(1000,20000)|-2,11|null
+tip|(1000,20000)|1,-6|Reset
+tip|(1000,20000)|1,0|Clock
+tip|(1000,20000)|1,4|Reset
+tip|(1000,20000)|1,11|null
+tip|(1000,20000)|4,-6|null
+tip|(1000,20000)|4,0|Clock
+tip|(1000,20000)|4,4|Reset
+tip|(1000,20000)|4,11|null
+tip|(1000,20000)|7,-6|Clock
+tip|(1000,20000)|7,0|Clock
+tip|(1000,20000)|7,4|Clock
+tip|(1000,20000)|7,11|null
+tip|(1000,20000)|10,-6|Clock
+tip|(1000,20000)|10,0|Clock
+tip|(1000,20000)|10,4|Clock
+tip|(1000,20000)|10,11|null
+tip|(1000,20000)|13,-6|Clock
+tip|(1000,20000)|13,0|Write Enable
+tip|(1000,20000)|13,4|Clock
+tip|(1000,20000)|13,11|null
+tip|(1000,20000)|16,-6|null
+tip|(1000,20000)|16,0|Write Enable
+tip|(1000,20000)|16,4|Write Enable
+tip|(1000,20000)|16,11|null
+tip|(1000,20000)|19,-6|Write Enable
+tip|(1000,20000)|19,0|Write Enable
+tip|(1000,20000)|19,4|Write Enable
+tip|(1000,20000)|19,11|null
+tip|(1000,20000)|22,-6|Write Enable
+tip|(1000,20000)|22,0|Write Enable
+tip|(1000,20000)|22,4|Write Enable
+tip|(1000,20000)|22,11|null
+tip|(1000,20000)|25,-6|null
+tip|(1000,20000)|25,0|Write Enable
+tip|(1000,20000)|25,4|Write Enable
+tip|(1000,20000)|25,11|null
+tip|(1000,20000)|28,-6|null
+tip|(1000,20000)|28,0|Write Enable
+tip|(1000,20000)|28,4|null
+tip|(1000,20000)|28,11|null
+tip|(1000,20000)|31,-6|null
+tip|(1000,20000)|31,0|X Coordinate
+tip|(1000,20000)|31,4|null
+tip|(1000,20000)|31,11|null
+tip|(1000,20000)|34,-6|null
+tip|(1000,20000)|34,0|X Coordinate
+tip|(1000,20000)|34,4|null
+tip|(1000,20000)|34,11|null
+tip|(1000,20000)|37,-6|X Coordinate
+tip|(1000,20000)|37,0|X Coordinate
+tip|(1000,20000)|37,4|X Coordinate
+tip|(1000,20000)|37,11|null
+tip|(1000,20000)|40,-6|X Coordinate
+tip|(1000,20000)|40,0|X Coordinate
+tip|(1000,20000)|40,4|X Coordinate
+tip|(1000,20000)|40,11|null
+tip|(1000,20000)|43,-6|X Coordinate
+tip|(1000,20000)|43,0|Y Coordinate
+tip|(1000,20000)|43,4|X Coordinate
+tip|(1000,20000)|43,11|null
+tip|(1000,20000)|46,-6|null
+tip|(1000,20000)|46,0|Y Coordinate
+tip|(1000,20000)|46,4|Y Coordinate
+tip|(1000,20000)|46,11|null
+tip|(1000,20000)|49,-6|Y Coordinate
+tip|(1000,20000)|49,0|Y Coordinate
+tip|(1000,20000)|49,4|Y Coordinate
+tip|(1000,20000)|49,11|null
+tip|(1000,20000)|52,-6|Y Coordinate
+tip|(1000,20000)|52,0|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|52,4|Y Coordinate
+tip|(1000,20000)|52,11|null
+tip|(1000,20000)|55,-6|null
+tip|(1000,20000)|55,0|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|55,4|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|55,11|null
+tip|(1000,20000)|58,-6|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|58,0|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|58,4|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|58,11|null
+tip|(1000,20000)|61,-6|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|61,0|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|61,4|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|61,11|null
+tip|(1000,20000)|64,-6|null
+tip|(1000,20000)|64,0|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|64,4|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|64,11|null
+tip|(1000,20000)|67,-6|null
+tip|(1000,20000)|67,0|Data in 888 RGB (24 bit) format
+tip|(1000,20000)|67,4|null
+tip|(1000,20000)|67,11|null
+tip|(1000,20000)|70,-6|null
+tip|(1000,20000)|70,0|null
+tip|(1000,20000)|70,4|null
+tip|(1000,20000)|70,11|null
+geom|(6000,20000)|5970,19730,270,270|(6000,20000):1 (6010,20000):1 (6020,20000):1 (6040,20000):7 (6050,20000):7 (6060,20000):16 |cursor=No Cursor;reset=Asynchronous;color=565 RGB (16 bit);resolution=128x128;scale=2;
+tip|(6000,20000)|-8,-6|null
+tip|(6000,20000)|-8,0|Reset
+tip|(6000,20000)|-8,4|null
+tip|(6000,20000)|-8,11|null
+tip|(6000,20000)|-5,-6|null
+tip|(6000,20000)|-5,0|Reset
+tip|(6000,20000)|-5,4|Reset
+tip|(6000,20000)|-5,11|null
+tip|(6000,20000)|-2,-6|Reset
+tip|(6000,20000)|-2,0|Reset
+tip|(6000,20000)|-2,4|Reset
+tip|(6000,20000)|-2,11|null
+tip|(6000,20000)|1,-6|Reset
+tip|(6000,20000)|1,0|Clock
+tip|(6000,20000)|1,4|Reset
+tip|(6000,20000)|1,11|null
+tip|(6000,20000)|4,-6|null
+tip|(6000,20000)|4,0|Clock
+tip|(6000,20000)|4,4|Reset
+tip|(6000,20000)|4,11|null
+tip|(6000,20000)|7,-6|Clock
+tip|(6000,20000)|7,0|Clock
+tip|(6000,20000)|7,4|Clock
+tip|(6000,20000)|7,11|null
+tip|(6000,20000)|10,-6|Clock
+tip|(6000,20000)|10,0|Clock
+tip|(6000,20000)|10,4|Clock
+tip|(6000,20000)|10,11|null
+tip|(6000,20000)|13,-6|Clock
+tip|(6000,20000)|13,0|Write Enable
+tip|(6000,20000)|13,4|Clock
+tip|(6000,20000)|13,11|null
+tip|(6000,20000)|16,-6|null
+tip|(6000,20000)|16,0|Write Enable
+tip|(6000,20000)|16,4|Write Enable
+tip|(6000,20000)|16,11|null
+tip|(6000,20000)|19,-6|Write Enable
+tip|(6000,20000)|19,0|Write Enable
+tip|(6000,20000)|19,4|Write Enable
+tip|(6000,20000)|19,11|null
+tip|(6000,20000)|22,-6|Write Enable
+tip|(6000,20000)|22,0|Write Enable
+tip|(6000,20000)|22,4|Write Enable
+tip|(6000,20000)|22,11|null
+tip|(6000,20000)|25,-6|null
+tip|(6000,20000)|25,0|Write Enable
+tip|(6000,20000)|25,4|Write Enable
+tip|(6000,20000)|25,11|null
+tip|(6000,20000)|28,-6|null
+tip|(6000,20000)|28,0|Write Enable
+tip|(6000,20000)|28,4|null
+tip|(6000,20000)|28,11|null
+tip|(6000,20000)|31,-6|null
+tip|(6000,20000)|31,0|X Coordinate
+tip|(6000,20000)|31,4|null
+tip|(6000,20000)|31,11|null
+tip|(6000,20000)|34,-6|null
+tip|(6000,20000)|34,0|X Coordinate
+tip|(6000,20000)|34,4|null
+tip|(6000,20000)|34,11|null
+tip|(6000,20000)|37,-6|X Coordinate
+tip|(6000,20000)|37,0|X Coordinate
+tip|(6000,20000)|37,4|X Coordinate
+tip|(6000,20000)|37,11|null
+tip|(6000,20000)|40,-6|X Coordinate
+tip|(6000,20000)|40,0|X Coordinate
+tip|(6000,20000)|40,4|X Coordinate
+tip|(6000,20000)|40,11|null
+tip|(6000,20000)|43,-6|X Coordinate
+tip|(6000,20000)|43,0|Y Coordinate
+tip|(6000,20000)|43,4|X Coordinate
+tip|(6000,20000)|43,11|null
+tip|(6000,20000)|46,-6|null
+tip|(6000,20000)|46,0|Y Coordinate
+tip|(6000,20000)|46,4|Y Coordinate
+tip|(6000,20000)|46,11|null
+tip|(6000,20000)|49,-6|Y Coordinate
+tip|(6000,20000)|49,0|Y Coordinate
+tip|(6000,20000)|49,4|Y Coordinate
+tip|(6000,20000)|49,11|null
+tip|(6000,20000)|52,-6|Y Coordinate
+tip|(6000,20000)|52,0|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|52,4|Y Coordinate
+tip|(6000,20000)|52,11|null
+tip|(6000,20000)|55,-6|null
+tip|(6000,20000)|55,0|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|55,4|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|55,11|null
+tip|(6000,20000)|58,-6|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|58,0|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|58,4|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|58,11|null
+tip|(6000,20000)|61,-6|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|61,0|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|61,4|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|61,11|null
+tip|(6000,20000)|64,-6|null
+tip|(6000,20000)|64,0|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|64,4|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|64,11|null
+tip|(6000,20000)|67,-6|null
+tip|(6000,20000)|67,0|Data in 565 RGB (16 bit) format
+tip|(6000,20000)|67,4|null
+tip|(6000,20000)|67,11|null
+tip|(6000,20000)|70,-6|null
+tip|(6000,20000)|70,0|null
+tip|(6000,20000)|70,4|null
+tip|(6000,20000)|70,11|null
+geom|(11000,20000)|10970,19544,7800,456|(11000,20000):1 (11010,20000):1 (11020,20000):1 (11040,20000):12 (11050,20000):8 (11060,20000):16 |cursor=Blinking Dot;reset=Asynchronous;color=565 RGB (16 bit);resolution=Custom;width=3893;height=221;scale=2;
+tip|(11000,20000)|-8,-6|null
+tip|(11000,20000)|-8,0|Reset
+tip|(11000,20000)|-8,4|null
+tip|(11000,20000)|-8,11|null
+tip|(11000,20000)|-5,-6|null
+tip|(11000,20000)|-5,0|Reset
+tip|(11000,20000)|-5,4|Reset
+tip|(11000,20000)|-5,11|null
+tip|(11000,20000)|-2,-6|Reset
+tip|(11000,20000)|-2,0|Reset
+tip|(11000,20000)|-2,4|Reset
+tip|(11000,20000)|-2,11|null
+tip|(11000,20000)|1,-6|Reset
+tip|(11000,20000)|1,0|Clock
+tip|(11000,20000)|1,4|Reset
+tip|(11000,20000)|1,11|null
+tip|(11000,20000)|4,-6|null
+tip|(11000,20000)|4,0|Clock
+tip|(11000,20000)|4,4|Reset
+tip|(11000,20000)|4,11|null
+tip|(11000,20000)|7,-6|Clock
+tip|(11000,20000)|7,0|Clock
+tip|(11000,20000)|7,4|Clock
+tip|(11000,20000)|7,11|null
+tip|(11000,20000)|10,-6|Clock
+tip|(11000,20000)|10,0|Clock
+tip|(11000,20000)|10,4|Clock
+tip|(11000,20000)|10,11|null
+tip|(11000,20000)|13,-6|Clock
+tip|(11000,20000)|13,0|Write Enable
+tip|(11000,20000)|13,4|Clock
+tip|(11000,20000)|13,11|null
+tip|(11000,20000)|16,-6|null
+tip|(11000,20000)|16,0|Write Enable
+tip|(11000,20000)|16,4|Write Enable
+tip|(11000,20000)|16,11|null
+tip|(11000,20000)|19,-6|Write Enable
+tip|(11000,20000)|19,0|Write Enable
+tip|(11000,20000)|19,4|Write Enable
+tip|(11000,20000)|19,11|null
+tip|(11000,20000)|22,-6|Write Enable
+tip|(11000,20000)|22,0|Write Enable
+tip|(11000,20000)|22,4|Write Enable
+tip|(11000,20000)|22,11|null
+tip|(11000,20000)|25,-6|null
+tip|(11000,20000)|25,0|Write Enable
+tip|(11000,20000)|25,4|Write Enable
+tip|(11000,20000)|25,11|null
+tip|(11000,20000)|28,-6|null
+tip|(11000,20000)|28,0|Write Enable
+tip|(11000,20000)|28,4|null
+tip|(11000,20000)|28,11|null
+tip|(11000,20000)|31,-6|null
+tip|(11000,20000)|31,0|X Coordinate
+tip|(11000,20000)|31,4|null
+tip|(11000,20000)|31,11|null
+tip|(11000,20000)|34,-6|null
+tip|(11000,20000)|34,0|X Coordinate
+tip|(11000,20000)|34,4|null
+tip|(11000,20000)|34,11|null
+tip|(11000,20000)|37,-6|X Coordinate
+tip|(11000,20000)|37,0|X Coordinate
+tip|(11000,20000)|37,4|X Coordinate
+tip|(11000,20000)|37,11|null
+tip|(11000,20000)|40,-6|X Coordinate
+tip|(11000,20000)|40,0|X Coordinate
+tip|(11000,20000)|40,4|X Coordinate
+tip|(11000,20000)|40,11|null
+tip|(11000,20000)|43,-6|X Coordinate
+tip|(11000,20000)|43,0|Y Coordinate
+tip|(11000,20000)|43,4|X Coordinate
+tip|(11000,20000)|43,11|null
+tip|(11000,20000)|46,-6|null
+tip|(11000,20000)|46,0|Y Coordinate
+tip|(11000,20000)|46,4|Y Coordinate
+tip|(11000,20000)|46,11|null
+tip|(11000,20000)|49,-6|Y Coordinate
+tip|(11000,20000)|49,0|Y Coordinate
+tip|(11000,20000)|49,4|Y Coordinate
+tip|(11000,20000)|49,11|null
+tip|(11000,20000)|52,-6|Y Coordinate
+tip|(11000,20000)|52,0|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|52,4|Y Coordinate
+tip|(11000,20000)|52,11|null
+tip|(11000,20000)|55,-6|null
+tip|(11000,20000)|55,0|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|55,4|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|55,11|null
+tip|(11000,20000)|58,-6|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|58,0|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|58,4|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|58,11|null
+tip|(11000,20000)|61,-6|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|61,0|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|61,4|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|61,11|null
+tip|(11000,20000)|64,-6|null
+tip|(11000,20000)|64,0|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|64,4|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|64,11|null
+tip|(11000,20000)|67,-6|null
+tip|(11000,20000)|67,0|Data in 565 RGB (16 bit) format
+tip|(11000,20000)|67,4|null
+tip|(11000,20000)|67,11|null
+tip|(11000,20000)|70,-6|null
+tip|(11000,20000)|70,0|null
+tip|(11000,20000)|70,4|null
+tip|(11000,20000)|70,11|null
+geom|(16000,20000)|15970,19026,1294,974|(16000,20000):1 (16010,20000):1 (16020,20000):1 (16040,20000):9 (16050,20000):8 (16060,20000):3 |cursor=No Cursor;reset=Asynchronous;color=8-Color RGB (3 bit);resolution=320x240;scale=4;
+tip|(16000,20000)|-8,-6|null
+tip|(16000,20000)|-8,0|Reset
+tip|(16000,20000)|-8,4|null
+tip|(16000,20000)|-8,11|null
+tip|(16000,20000)|-5,-6|null
+tip|(16000,20000)|-5,0|Reset
+tip|(16000,20000)|-5,4|Reset
+tip|(16000,20000)|-5,11|null
+tip|(16000,20000)|-2,-6|Reset
+tip|(16000,20000)|-2,0|Reset
+tip|(16000,20000)|-2,4|Reset
+tip|(16000,20000)|-2,11|null
+tip|(16000,20000)|1,-6|Reset
+tip|(16000,20000)|1,0|Clock
+tip|(16000,20000)|1,4|Reset
+tip|(16000,20000)|1,11|null
+tip|(16000,20000)|4,-6|null
+tip|(16000,20000)|4,0|Clock
+tip|(16000,20000)|4,4|Reset
+tip|(16000,20000)|4,11|null
+tip|(16000,20000)|7,-6|Clock
+tip|(16000,20000)|7,0|Clock
+tip|(16000,20000)|7,4|Clock
+tip|(16000,20000)|7,11|null
+tip|(16000,20000)|10,-6|Clock
+tip|(16000,20000)|10,0|Clock
+tip|(16000,20000)|10,4|Clock
+tip|(16000,20000)|10,11|null
+tip|(16000,20000)|13,-6|Clock
+tip|(16000,20000)|13,0|Write Enable
+tip|(16000,20000)|13,4|Clock
+tip|(16000,20000)|13,11|null
+tip|(16000,20000)|16,-6|null
+tip|(16000,20000)|16,0|Write Enable
+tip|(16000,20000)|16,4|Write Enable
+tip|(16000,20000)|16,11|null
+tip|(16000,20000)|19,-6|Write Enable
+tip|(16000,20000)|19,0|Write Enable
+tip|(16000,20000)|19,4|Write Enable
+tip|(16000,20000)|19,11|null
+tip|(16000,20000)|22,-6|Write Enable
+tip|(16000,20000)|22,0|Write Enable
+tip|(16000,20000)|22,4|Write Enable
+tip|(16000,20000)|22,11|null
+tip|(16000,20000)|25,-6|null
+tip|(16000,20000)|25,0|Write Enable
+tip|(16000,20000)|25,4|Write Enable
+tip|(16000,20000)|25,11|null
+tip|(16000,20000)|28,-6|null
+tip|(16000,20000)|28,0|Write Enable
+tip|(16000,20000)|28,4|null
+tip|(16000,20000)|28,11|null
+tip|(16000,20000)|31,-6|null
+tip|(16000,20000)|31,0|X Coordinate
+tip|(16000,20000)|31,4|null
+tip|(16000,20000)|31,11|null
+tip|(16000,20000)|34,-6|null
+tip|(16000,20000)|34,0|X Coordinate
+tip|(16000,20000)|34,4|null
+tip|(16000,20000)|34,11|null
+tip|(16000,20000)|37,-6|X Coordinate
+tip|(16000,20000)|37,0|X Coordinate
+tip|(16000,20000)|37,4|X Coordinate
+tip|(16000,20000)|37,11|null
+tip|(16000,20000)|40,-6|X Coordinate
+tip|(16000,20000)|40,0|X Coordinate
+tip|(16000,20000)|40,4|X Coordinate
+tip|(16000,20000)|40,11|null
+tip|(16000,20000)|43,-6|X Coordinate
+tip|(16000,20000)|43,0|Y Coordinate
+tip|(16000,20000)|43,4|X Coordinate
+tip|(16000,20000)|43,11|null
+tip|(16000,20000)|46,-6|null
+tip|(16000,20000)|46,0|Y Coordinate
+tip|(16000,20000)|46,4|Y Coordinate
+tip|(16000,20000)|46,11|null
+tip|(16000,20000)|49,-6|Y Coordinate
+tip|(16000,20000)|49,0|Y Coordinate
+tip|(16000,20000)|49,4|Y Coordinate
+tip|(16000,20000)|49,11|null
+tip|(16000,20000)|52,-6|Y Coordinate
+tip|(16000,20000)|52,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|52,4|Y Coordinate
+tip|(16000,20000)|52,11|null
+tip|(16000,20000)|55,-6|null
+tip|(16000,20000)|55,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|55,4|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|55,11|null
+tip|(16000,20000)|58,-6|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|58,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|58,4|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|58,11|null
+tip|(16000,20000)|61,-6|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|61,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|61,4|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|61,11|null
+tip|(16000,20000)|64,-6|null
+tip|(16000,20000)|64,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|64,4|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|64,11|null
+tip|(16000,20000)|67,-6|null
+tip|(16000,20000)|67,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,20000)|67,4|null
+tip|(16000,20000)|67,11|null
+tip|(16000,20000)|70,-6|null
+tip|(16000,20000)|70,0|null
+tip|(16000,20000)|70,4|null
+tip|(16000,20000)|70,11|null
+geom|(21000,20000)|20970,19474,2720,526|(21000,20000):1 (21010,20000):1 (21020,20000):1 (21040,20000):11 (21050,20000):8 (21060,20000):24 |cursor=Blinking Dot;reset=Asynchronous;color=888 RGB (24 bit);resolution=Custom;width=1353;height=256;scale=2;
+tip|(21000,20000)|-8,-6|null
+tip|(21000,20000)|-8,0|Reset
+tip|(21000,20000)|-8,4|null
+tip|(21000,20000)|-8,11|null
+tip|(21000,20000)|-5,-6|null
+tip|(21000,20000)|-5,0|Reset
+tip|(21000,20000)|-5,4|Reset
+tip|(21000,20000)|-5,11|null
+tip|(21000,20000)|-2,-6|Reset
+tip|(21000,20000)|-2,0|Reset
+tip|(21000,20000)|-2,4|Reset
+tip|(21000,20000)|-2,11|null
+tip|(21000,20000)|1,-6|Reset
+tip|(21000,20000)|1,0|Clock
+tip|(21000,20000)|1,4|Reset
+tip|(21000,20000)|1,11|null
+tip|(21000,20000)|4,-6|null
+tip|(21000,20000)|4,0|Clock
+tip|(21000,20000)|4,4|Reset
+tip|(21000,20000)|4,11|null
+tip|(21000,20000)|7,-6|Clock
+tip|(21000,20000)|7,0|Clock
+tip|(21000,20000)|7,4|Clock
+tip|(21000,20000)|7,11|null
+tip|(21000,20000)|10,-6|Clock
+tip|(21000,20000)|10,0|Clock
+tip|(21000,20000)|10,4|Clock
+tip|(21000,20000)|10,11|null
+tip|(21000,20000)|13,-6|Clock
+tip|(21000,20000)|13,0|Write Enable
+tip|(21000,20000)|13,4|Clock
+tip|(21000,20000)|13,11|null
+tip|(21000,20000)|16,-6|null
+tip|(21000,20000)|16,0|Write Enable
+tip|(21000,20000)|16,4|Write Enable
+tip|(21000,20000)|16,11|null
+tip|(21000,20000)|19,-6|Write Enable
+tip|(21000,20000)|19,0|Write Enable
+tip|(21000,20000)|19,4|Write Enable
+tip|(21000,20000)|19,11|null
+tip|(21000,20000)|22,-6|Write Enable
+tip|(21000,20000)|22,0|Write Enable
+tip|(21000,20000)|22,4|Write Enable
+tip|(21000,20000)|22,11|null
+tip|(21000,20000)|25,-6|null
+tip|(21000,20000)|25,0|Write Enable
+tip|(21000,20000)|25,4|Write Enable
+tip|(21000,20000)|25,11|null
+tip|(21000,20000)|28,-6|null
+tip|(21000,20000)|28,0|Write Enable
+tip|(21000,20000)|28,4|null
+tip|(21000,20000)|28,11|null
+tip|(21000,20000)|31,-6|null
+tip|(21000,20000)|31,0|X Coordinate
+tip|(21000,20000)|31,4|null
+tip|(21000,20000)|31,11|null
+tip|(21000,20000)|34,-6|null
+tip|(21000,20000)|34,0|X Coordinate
+tip|(21000,20000)|34,4|null
+tip|(21000,20000)|34,11|null
+tip|(21000,20000)|37,-6|X Coordinate
+tip|(21000,20000)|37,0|X Coordinate
+tip|(21000,20000)|37,4|X Coordinate
+tip|(21000,20000)|37,11|null
+tip|(21000,20000)|40,-6|X Coordinate
+tip|(21000,20000)|40,0|X Coordinate
+tip|(21000,20000)|40,4|X Coordinate
+tip|(21000,20000)|40,11|null
+tip|(21000,20000)|43,-6|X Coordinate
+tip|(21000,20000)|43,0|Y Coordinate
+tip|(21000,20000)|43,4|X Coordinate
+tip|(21000,20000)|43,11|null
+tip|(21000,20000)|46,-6|null
+tip|(21000,20000)|46,0|Y Coordinate
+tip|(21000,20000)|46,4|Y Coordinate
+tip|(21000,20000)|46,11|null
+tip|(21000,20000)|49,-6|Y Coordinate
+tip|(21000,20000)|49,0|Y Coordinate
+tip|(21000,20000)|49,4|Y Coordinate
+tip|(21000,20000)|49,11|null
+tip|(21000,20000)|52,-6|Y Coordinate
+tip|(21000,20000)|52,0|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|52,4|Y Coordinate
+tip|(21000,20000)|52,11|null
+tip|(21000,20000)|55,-6|null
+tip|(21000,20000)|55,0|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|55,4|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|55,11|null
+tip|(21000,20000)|58,-6|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|58,0|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|58,4|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|58,11|null
+tip|(21000,20000)|61,-6|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|61,0|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|61,4|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|61,11|null
+tip|(21000,20000)|64,-6|null
+tip|(21000,20000)|64,0|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|64,4|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|64,11|null
+tip|(21000,20000)|67,-6|null
+tip|(21000,20000)|67,0|Data in 888 RGB (24 bit) format
+tip|(21000,20000)|67,4|null
+tip|(21000,20000)|67,11|null
+tip|(21000,20000)|70,-6|null
+tip|(21000,20000)|70,0|null
+tip|(21000,20000)|70,4|null
+tip|(21000,20000)|70,11|null
+geom|(26000,20000)|25970,19506,654,494|(26000,20000):1 (26010,20000):1 (26020,20000):1 (26040,20000):9 (26050,20000):8 (26060,20000):7 |cursor=Blinking Dot;reset=Asynchronous;color=Atari 2600 (7 bit);resolution=320x240;scale=2;
+tip|(26000,20000)|-8,-6|null
+tip|(26000,20000)|-8,0|Reset
+tip|(26000,20000)|-8,4|null
+tip|(26000,20000)|-8,11|null
+tip|(26000,20000)|-5,-6|null
+tip|(26000,20000)|-5,0|Reset
+tip|(26000,20000)|-5,4|Reset
+tip|(26000,20000)|-5,11|null
+tip|(26000,20000)|-2,-6|Reset
+tip|(26000,20000)|-2,0|Reset
+tip|(26000,20000)|-2,4|Reset
+tip|(26000,20000)|-2,11|null
+tip|(26000,20000)|1,-6|Reset
+tip|(26000,20000)|1,0|Clock
+tip|(26000,20000)|1,4|Reset
+tip|(26000,20000)|1,11|null
+tip|(26000,20000)|4,-6|null
+tip|(26000,20000)|4,0|Clock
+tip|(26000,20000)|4,4|Reset
+tip|(26000,20000)|4,11|null
+tip|(26000,20000)|7,-6|Clock
+tip|(26000,20000)|7,0|Clock
+tip|(26000,20000)|7,4|Clock
+tip|(26000,20000)|7,11|null
+tip|(26000,20000)|10,-6|Clock
+tip|(26000,20000)|10,0|Clock
+tip|(26000,20000)|10,4|Clock
+tip|(26000,20000)|10,11|null
+tip|(26000,20000)|13,-6|Clock
+tip|(26000,20000)|13,0|Write Enable
+tip|(26000,20000)|13,4|Clock
+tip|(26000,20000)|13,11|null
+tip|(26000,20000)|16,-6|null
+tip|(26000,20000)|16,0|Write Enable
+tip|(26000,20000)|16,4|Write Enable
+tip|(26000,20000)|16,11|null
+tip|(26000,20000)|19,-6|Write Enable
+tip|(26000,20000)|19,0|Write Enable
+tip|(26000,20000)|19,4|Write Enable
+tip|(26000,20000)|19,11|null
+tip|(26000,20000)|22,-6|Write Enable
+tip|(26000,20000)|22,0|Write Enable
+tip|(26000,20000)|22,4|Write Enable
+tip|(26000,20000)|22,11|null
+tip|(26000,20000)|25,-6|null
+tip|(26000,20000)|25,0|Write Enable
+tip|(26000,20000)|25,4|Write Enable
+tip|(26000,20000)|25,11|null
+tip|(26000,20000)|28,-6|null
+tip|(26000,20000)|28,0|Write Enable
+tip|(26000,20000)|28,4|null
+tip|(26000,20000)|28,11|null
+tip|(26000,20000)|31,-6|null
+tip|(26000,20000)|31,0|X Coordinate
+tip|(26000,20000)|31,4|null
+tip|(26000,20000)|31,11|null
+tip|(26000,20000)|34,-6|null
+tip|(26000,20000)|34,0|X Coordinate
+tip|(26000,20000)|34,4|null
+tip|(26000,20000)|34,11|null
+tip|(26000,20000)|37,-6|X Coordinate
+tip|(26000,20000)|37,0|X Coordinate
+tip|(26000,20000)|37,4|X Coordinate
+tip|(26000,20000)|37,11|null
+tip|(26000,20000)|40,-6|X Coordinate
+tip|(26000,20000)|40,0|X Coordinate
+tip|(26000,20000)|40,4|X Coordinate
+tip|(26000,20000)|40,11|null
+tip|(26000,20000)|43,-6|X Coordinate
+tip|(26000,20000)|43,0|Y Coordinate
+tip|(26000,20000)|43,4|X Coordinate
+tip|(26000,20000)|43,11|null
+tip|(26000,20000)|46,-6|null
+tip|(26000,20000)|46,0|Y Coordinate
+tip|(26000,20000)|46,4|Y Coordinate
+tip|(26000,20000)|46,11|null
+tip|(26000,20000)|49,-6|Y Coordinate
+tip|(26000,20000)|49,0|Y Coordinate
+tip|(26000,20000)|49,4|Y Coordinate
+tip|(26000,20000)|49,11|null
+tip|(26000,20000)|52,-6|Y Coordinate
+tip|(26000,20000)|52,0|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|52,4|Y Coordinate
+tip|(26000,20000)|52,11|null
+tip|(26000,20000)|55,-6|null
+tip|(26000,20000)|55,0|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|55,4|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|55,11|null
+tip|(26000,20000)|58,-6|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|58,0|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|58,4|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|58,11|null
+tip|(26000,20000)|61,-6|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|61,0|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|61,4|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|61,11|null
+tip|(26000,20000)|64,-6|null
+tip|(26000,20000)|64,0|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|64,4|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|64,11|null
+tip|(26000,20000)|67,-6|null
+tip|(26000,20000)|67,0|Data in Atari 2600 (7 bit) format
+tip|(26000,20000)|67,4|null
+tip|(26000,20000)|67,11|null
+tip|(26000,20000)|70,-6|null
+tip|(26000,20000)|70,0|null
+tip|(26000,20000)|70,4|null
+tip|(26000,20000)|70,11|null
+geom|(31000,20000)|30970,19032,845,968|(31000,20000):1 (31010,20000):1 (31020,20000):1 (31040,20000):9 (31050,20000):9 (31060,20000):12 |cursor=No Cursor;reset=Synchronous;color=444 RGB (12 bit);resolution=Custom;width=277;height=318;scale=3;
+tip|(31000,20000)|-8,-6|null
+tip|(31000,20000)|-8,0|Reset
+tip|(31000,20000)|-8,4|null
+tip|(31000,20000)|-8,11|null
+tip|(31000,20000)|-5,-6|null
+tip|(31000,20000)|-5,0|Reset
+tip|(31000,20000)|-5,4|Reset
+tip|(31000,20000)|-5,11|null
+tip|(31000,20000)|-2,-6|Reset
+tip|(31000,20000)|-2,0|Reset
+tip|(31000,20000)|-2,4|Reset
+tip|(31000,20000)|-2,11|null
+tip|(31000,20000)|1,-6|Reset
+tip|(31000,20000)|1,0|Clock
+tip|(31000,20000)|1,4|Reset
+tip|(31000,20000)|1,11|null
+tip|(31000,20000)|4,-6|null
+tip|(31000,20000)|4,0|Clock
+tip|(31000,20000)|4,4|Reset
+tip|(31000,20000)|4,11|null
+tip|(31000,20000)|7,-6|Clock
+tip|(31000,20000)|7,0|Clock
+tip|(31000,20000)|7,4|Clock
+tip|(31000,20000)|7,11|null
+tip|(31000,20000)|10,-6|Clock
+tip|(31000,20000)|10,0|Clock
+tip|(31000,20000)|10,4|Clock
+tip|(31000,20000)|10,11|null
+tip|(31000,20000)|13,-6|Clock
+tip|(31000,20000)|13,0|Write Enable
+tip|(31000,20000)|13,4|Clock
+tip|(31000,20000)|13,11|null
+tip|(31000,20000)|16,-6|null
+tip|(31000,20000)|16,0|Write Enable
+tip|(31000,20000)|16,4|Write Enable
+tip|(31000,20000)|16,11|null
+tip|(31000,20000)|19,-6|Write Enable
+tip|(31000,20000)|19,0|Write Enable
+tip|(31000,20000)|19,4|Write Enable
+tip|(31000,20000)|19,11|null
+tip|(31000,20000)|22,-6|Write Enable
+tip|(31000,20000)|22,0|Write Enable
+tip|(31000,20000)|22,4|Write Enable
+tip|(31000,20000)|22,11|null
+tip|(31000,20000)|25,-6|null
+tip|(31000,20000)|25,0|Write Enable
+tip|(31000,20000)|25,4|Write Enable
+tip|(31000,20000)|25,11|null
+tip|(31000,20000)|28,-6|null
+tip|(31000,20000)|28,0|Write Enable
+tip|(31000,20000)|28,4|null
+tip|(31000,20000)|28,11|null
+tip|(31000,20000)|31,-6|null
+tip|(31000,20000)|31,0|X Coordinate
+tip|(31000,20000)|31,4|null
+tip|(31000,20000)|31,11|null
+tip|(31000,20000)|34,-6|null
+tip|(31000,20000)|34,0|X Coordinate
+tip|(31000,20000)|34,4|null
+tip|(31000,20000)|34,11|null
+tip|(31000,20000)|37,-6|X Coordinate
+tip|(31000,20000)|37,0|X Coordinate
+tip|(31000,20000)|37,4|X Coordinate
+tip|(31000,20000)|37,11|null
+tip|(31000,20000)|40,-6|X Coordinate
+tip|(31000,20000)|40,0|X Coordinate
+tip|(31000,20000)|40,4|X Coordinate
+tip|(31000,20000)|40,11|null
+tip|(31000,20000)|43,-6|X Coordinate
+tip|(31000,20000)|43,0|Y Coordinate
+tip|(31000,20000)|43,4|X Coordinate
+tip|(31000,20000)|43,11|null
+tip|(31000,20000)|46,-6|null
+tip|(31000,20000)|46,0|Y Coordinate
+tip|(31000,20000)|46,4|Y Coordinate
+tip|(31000,20000)|46,11|null
+tip|(31000,20000)|49,-6|Y Coordinate
+tip|(31000,20000)|49,0|Y Coordinate
+tip|(31000,20000)|49,4|Y Coordinate
+tip|(31000,20000)|49,11|null
+tip|(31000,20000)|52,-6|Y Coordinate
+tip|(31000,20000)|52,0|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|52,4|Y Coordinate
+tip|(31000,20000)|52,11|null
+tip|(31000,20000)|55,-6|null
+tip|(31000,20000)|55,0|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|55,4|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|55,11|null
+tip|(31000,20000)|58,-6|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|58,0|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|58,4|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|58,11|null
+tip|(31000,20000)|61,-6|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|61,0|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|61,4|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|61,11|null
+tip|(31000,20000)|64,-6|null
+tip|(31000,20000)|64,0|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|64,4|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|64,11|null
+tip|(31000,20000)|67,-6|null
+tip|(31000,20000)|67,0|Data in 444 RGB (12 bit) format
+tip|(31000,20000)|67,4|null
+tip|(31000,20000)|67,11|null
+tip|(31000,20000)|70,-6|null
+tip|(31000,20000)|70,0|null
+tip|(31000,20000)|70,4|null
+tip|(31000,20000)|70,11|null
+geom|(36000,20000)|35970,19778,404,222|(36000,20000):1 (36010,20000):1 (36020,20000):1 (36040,20000):8 (36050,20000):7 (36060,20000):3 |cursor=Blinking Dot;reset=Asynchronous;color=8-Color RGB (3 bit);resolution=Custom;width=195;height=104;scale=2;
+tip|(36000,20000)|-8,-6|null
+tip|(36000,20000)|-8,0|Reset
+tip|(36000,20000)|-8,4|null
+tip|(36000,20000)|-8,11|null
+tip|(36000,20000)|-5,-6|null
+tip|(36000,20000)|-5,0|Reset
+tip|(36000,20000)|-5,4|Reset
+tip|(36000,20000)|-5,11|null
+tip|(36000,20000)|-2,-6|Reset
+tip|(36000,20000)|-2,0|Reset
+tip|(36000,20000)|-2,4|Reset
+tip|(36000,20000)|-2,11|null
+tip|(36000,20000)|1,-6|Reset
+tip|(36000,20000)|1,0|Clock
+tip|(36000,20000)|1,4|Reset
+tip|(36000,20000)|1,11|null
+tip|(36000,20000)|4,-6|null
+tip|(36000,20000)|4,0|Clock
+tip|(36000,20000)|4,4|Reset
+tip|(36000,20000)|4,11|null
+tip|(36000,20000)|7,-6|Clock
+tip|(36000,20000)|7,0|Clock
+tip|(36000,20000)|7,4|Clock
+tip|(36000,20000)|7,11|null
+tip|(36000,20000)|10,-6|Clock
+tip|(36000,20000)|10,0|Clock
+tip|(36000,20000)|10,4|Clock
+tip|(36000,20000)|10,11|null
+tip|(36000,20000)|13,-6|Clock
+tip|(36000,20000)|13,0|Write Enable
+tip|(36000,20000)|13,4|Clock
+tip|(36000,20000)|13,11|null
+tip|(36000,20000)|16,-6|null
+tip|(36000,20000)|16,0|Write Enable
+tip|(36000,20000)|16,4|Write Enable
+tip|(36000,20000)|16,11|null
+tip|(36000,20000)|19,-6|Write Enable
+tip|(36000,20000)|19,0|Write Enable
+tip|(36000,20000)|19,4|Write Enable
+tip|(36000,20000)|19,11|null
+tip|(36000,20000)|22,-6|Write Enable
+tip|(36000,20000)|22,0|Write Enable
+tip|(36000,20000)|22,4|Write Enable
+tip|(36000,20000)|22,11|null
+tip|(36000,20000)|25,-6|null
+tip|(36000,20000)|25,0|Write Enable
+tip|(36000,20000)|25,4|Write Enable
+tip|(36000,20000)|25,11|null
+tip|(36000,20000)|28,-6|null
+tip|(36000,20000)|28,0|Write Enable
+tip|(36000,20000)|28,4|null
+tip|(36000,20000)|28,11|null
+tip|(36000,20000)|31,-6|null
+tip|(36000,20000)|31,0|X Coordinate
+tip|(36000,20000)|31,4|null
+tip|(36000,20000)|31,11|null
+tip|(36000,20000)|34,-6|null
+tip|(36000,20000)|34,0|X Coordinate
+tip|(36000,20000)|34,4|null
+tip|(36000,20000)|34,11|null
+tip|(36000,20000)|37,-6|X Coordinate
+tip|(36000,20000)|37,0|X Coordinate
+tip|(36000,20000)|37,4|X Coordinate
+tip|(36000,20000)|37,11|null
+tip|(36000,20000)|40,-6|X Coordinate
+tip|(36000,20000)|40,0|X Coordinate
+tip|(36000,20000)|40,4|X Coordinate
+tip|(36000,20000)|40,11|null
+tip|(36000,20000)|43,-6|X Coordinate
+tip|(36000,20000)|43,0|Y Coordinate
+tip|(36000,20000)|43,4|X Coordinate
+tip|(36000,20000)|43,11|null
+tip|(36000,20000)|46,-6|null
+tip|(36000,20000)|46,0|Y Coordinate
+tip|(36000,20000)|46,4|Y Coordinate
+tip|(36000,20000)|46,11|null
+tip|(36000,20000)|49,-6|Y Coordinate
+tip|(36000,20000)|49,0|Y Coordinate
+tip|(36000,20000)|49,4|Y Coordinate
+tip|(36000,20000)|49,11|null
+tip|(36000,20000)|52,-6|Y Coordinate
+tip|(36000,20000)|52,0|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|52,4|Y Coordinate
+tip|(36000,20000)|52,11|null
+tip|(36000,20000)|55,-6|null
+tip|(36000,20000)|55,0|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|55,4|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|55,11|null
+tip|(36000,20000)|58,-6|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|58,0|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|58,4|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|58,11|null
+tip|(36000,20000)|61,-6|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|61,0|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|61,4|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|61,11|null
+tip|(36000,20000)|64,-6|null
+tip|(36000,20000)|64,0|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|64,4|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|64,11|null
+tip|(36000,20000)|67,-6|null
+tip|(36000,20000)|67,0|Data in 8-Color RGB (3 bit) format
+tip|(36000,20000)|67,4|null
+tip|(36000,20000)|67,11|null
+tip|(36000,20000)|70,-6|null
+tip|(36000,20000)|70,0|null
+tip|(36000,20000)|70,4|null
+tip|(36000,20000)|70,11|null
+geom|(1000,25000)|970,24296,654,704|(1000,25000):1 (1010,25000):1 (1020,25000):1 (1040,25000):7 (1050,25000):8 (1060,25000):8 |cursor=Blinking Dot;reset=Asynchronous;color=VGA256 (8 bit);resolution=Custom;width=128;height=138;scale=5;
+tip|(1000,25000)|-8,-6|null
+tip|(1000,25000)|-8,0|Reset
+tip|(1000,25000)|-8,4|null
+tip|(1000,25000)|-8,11|null
+tip|(1000,25000)|-5,-6|null
+tip|(1000,25000)|-5,0|Reset
+tip|(1000,25000)|-5,4|Reset
+tip|(1000,25000)|-5,11|null
+tip|(1000,25000)|-2,-6|Reset
+tip|(1000,25000)|-2,0|Reset
+tip|(1000,25000)|-2,4|Reset
+tip|(1000,25000)|-2,11|null
+tip|(1000,25000)|1,-6|Reset
+tip|(1000,25000)|1,0|Clock
+tip|(1000,25000)|1,4|Reset
+tip|(1000,25000)|1,11|null
+tip|(1000,25000)|4,-6|null
+tip|(1000,25000)|4,0|Clock
+tip|(1000,25000)|4,4|Reset
+tip|(1000,25000)|4,11|null
+tip|(1000,25000)|7,-6|Clock
+tip|(1000,25000)|7,0|Clock
+tip|(1000,25000)|7,4|Clock
+tip|(1000,25000)|7,11|null
+tip|(1000,25000)|10,-6|Clock
+tip|(1000,25000)|10,0|Clock
+tip|(1000,25000)|10,4|Clock
+tip|(1000,25000)|10,11|null
+tip|(1000,25000)|13,-6|Clock
+tip|(1000,25000)|13,0|Write Enable
+tip|(1000,25000)|13,4|Clock
+tip|(1000,25000)|13,11|null
+tip|(1000,25000)|16,-6|null
+tip|(1000,25000)|16,0|Write Enable
+tip|(1000,25000)|16,4|Write Enable
+tip|(1000,25000)|16,11|null
+tip|(1000,25000)|19,-6|Write Enable
+tip|(1000,25000)|19,0|Write Enable
+tip|(1000,25000)|19,4|Write Enable
+tip|(1000,25000)|19,11|null
+tip|(1000,25000)|22,-6|Write Enable
+tip|(1000,25000)|22,0|Write Enable
+tip|(1000,25000)|22,4|Write Enable
+tip|(1000,25000)|22,11|null
+tip|(1000,25000)|25,-6|null
+tip|(1000,25000)|25,0|Write Enable
+tip|(1000,25000)|25,4|Write Enable
+tip|(1000,25000)|25,11|null
+tip|(1000,25000)|28,-6|null
+tip|(1000,25000)|28,0|Write Enable
+tip|(1000,25000)|28,4|null
+tip|(1000,25000)|28,11|null
+tip|(1000,25000)|31,-6|null
+tip|(1000,25000)|31,0|X Coordinate
+tip|(1000,25000)|31,4|null
+tip|(1000,25000)|31,11|null
+tip|(1000,25000)|34,-6|null
+tip|(1000,25000)|34,0|X Coordinate
+tip|(1000,25000)|34,4|null
+tip|(1000,25000)|34,11|null
+tip|(1000,25000)|37,-6|X Coordinate
+tip|(1000,25000)|37,0|X Coordinate
+tip|(1000,25000)|37,4|X Coordinate
+tip|(1000,25000)|37,11|null
+tip|(1000,25000)|40,-6|X Coordinate
+tip|(1000,25000)|40,0|X Coordinate
+tip|(1000,25000)|40,4|X Coordinate
+tip|(1000,25000)|40,11|null
+tip|(1000,25000)|43,-6|X Coordinate
+tip|(1000,25000)|43,0|Y Coordinate
+tip|(1000,25000)|43,4|X Coordinate
+tip|(1000,25000)|43,11|null
+tip|(1000,25000)|46,-6|null
+tip|(1000,25000)|46,0|Y Coordinate
+tip|(1000,25000)|46,4|Y Coordinate
+tip|(1000,25000)|46,11|null
+tip|(1000,25000)|49,-6|Y Coordinate
+tip|(1000,25000)|49,0|Y Coordinate
+tip|(1000,25000)|49,4|Y Coordinate
+tip|(1000,25000)|49,11|null
+tip|(1000,25000)|52,-6|Y Coordinate
+tip|(1000,25000)|52,0|Data in VGA256 (8 bit) format
+tip|(1000,25000)|52,4|Y Coordinate
+tip|(1000,25000)|52,11|null
+tip|(1000,25000)|55,-6|null
+tip|(1000,25000)|55,0|Data in VGA256 (8 bit) format
+tip|(1000,25000)|55,4|Data in VGA256 (8 bit) format
+tip|(1000,25000)|55,11|null
+tip|(1000,25000)|58,-6|Data in VGA256 (8 bit) format
+tip|(1000,25000)|58,0|Data in VGA256 (8 bit) format
+tip|(1000,25000)|58,4|Data in VGA256 (8 bit) format
+tip|(1000,25000)|58,11|null
+tip|(1000,25000)|61,-6|Data in VGA256 (8 bit) format
+tip|(1000,25000)|61,0|Data in VGA256 (8 bit) format
+tip|(1000,25000)|61,4|Data in VGA256 (8 bit) format
+tip|(1000,25000)|61,11|null
+tip|(1000,25000)|64,-6|null
+tip|(1000,25000)|64,0|Data in VGA256 (8 bit) format
+tip|(1000,25000)|64,4|Data in VGA256 (8 bit) format
+tip|(1000,25000)|64,11|null
+tip|(1000,25000)|67,-6|null
+tip|(1000,25000)|67,0|Data in VGA256 (8 bit) format
+tip|(1000,25000)|67,4|null
+tip|(1000,25000)|67,11|null
+tip|(1000,25000)|70,-6|null
+tip|(1000,25000)|70,0|null
+tip|(1000,25000)|70,4|null
+tip|(1000,25000)|70,11|null
+geom|(6000,25000)|5970,24762,548,238|(6000,25000):1 (6010,25000):1 (6020,25000):1 (6040,25000):9 (6050,25000):7 (6060,25000):12 |cursor=Blinking Dot;reset=Asynchronous;color=444 RGB (12 bit);resolution=Custom;width=267;height=112;scale=2;
+tip|(6000,25000)|-8,-6|null
+tip|(6000,25000)|-8,0|Reset
+tip|(6000,25000)|-8,4|null
+tip|(6000,25000)|-8,11|null
+tip|(6000,25000)|-5,-6|null
+tip|(6000,25000)|-5,0|Reset
+tip|(6000,25000)|-5,4|Reset
+tip|(6000,25000)|-5,11|null
+tip|(6000,25000)|-2,-6|Reset
+tip|(6000,25000)|-2,0|Reset
+tip|(6000,25000)|-2,4|Reset
+tip|(6000,25000)|-2,11|null
+tip|(6000,25000)|1,-6|Reset
+tip|(6000,25000)|1,0|Clock
+tip|(6000,25000)|1,4|Reset
+tip|(6000,25000)|1,11|null
+tip|(6000,25000)|4,-6|null
+tip|(6000,25000)|4,0|Clock
+tip|(6000,25000)|4,4|Reset
+tip|(6000,25000)|4,11|null
+tip|(6000,25000)|7,-6|Clock
+tip|(6000,25000)|7,0|Clock
+tip|(6000,25000)|7,4|Clock
+tip|(6000,25000)|7,11|null
+tip|(6000,25000)|10,-6|Clock
+tip|(6000,25000)|10,0|Clock
+tip|(6000,25000)|10,4|Clock
+tip|(6000,25000)|10,11|null
+tip|(6000,25000)|13,-6|Clock
+tip|(6000,25000)|13,0|Write Enable
+tip|(6000,25000)|13,4|Clock
+tip|(6000,25000)|13,11|null
+tip|(6000,25000)|16,-6|null
+tip|(6000,25000)|16,0|Write Enable
+tip|(6000,25000)|16,4|Write Enable
+tip|(6000,25000)|16,11|null
+tip|(6000,25000)|19,-6|Write Enable
+tip|(6000,25000)|19,0|Write Enable
+tip|(6000,25000)|19,4|Write Enable
+tip|(6000,25000)|19,11|null
+tip|(6000,25000)|22,-6|Write Enable
+tip|(6000,25000)|22,0|Write Enable
+tip|(6000,25000)|22,4|Write Enable
+tip|(6000,25000)|22,11|null
+tip|(6000,25000)|25,-6|null
+tip|(6000,25000)|25,0|Write Enable
+tip|(6000,25000)|25,4|Write Enable
+tip|(6000,25000)|25,11|null
+tip|(6000,25000)|28,-6|null
+tip|(6000,25000)|28,0|Write Enable
+tip|(6000,25000)|28,4|null
+tip|(6000,25000)|28,11|null
+tip|(6000,25000)|31,-6|null
+tip|(6000,25000)|31,0|X Coordinate
+tip|(6000,25000)|31,4|null
+tip|(6000,25000)|31,11|null
+tip|(6000,25000)|34,-6|null
+tip|(6000,25000)|34,0|X Coordinate
+tip|(6000,25000)|34,4|null
+tip|(6000,25000)|34,11|null
+tip|(6000,25000)|37,-6|X Coordinate
+tip|(6000,25000)|37,0|X Coordinate
+tip|(6000,25000)|37,4|X Coordinate
+tip|(6000,25000)|37,11|null
+tip|(6000,25000)|40,-6|X Coordinate
+tip|(6000,25000)|40,0|X Coordinate
+tip|(6000,25000)|40,4|X Coordinate
+tip|(6000,25000)|40,11|null
+tip|(6000,25000)|43,-6|X Coordinate
+tip|(6000,25000)|43,0|Y Coordinate
+tip|(6000,25000)|43,4|X Coordinate
+tip|(6000,25000)|43,11|null
+tip|(6000,25000)|46,-6|null
+tip|(6000,25000)|46,0|Y Coordinate
+tip|(6000,25000)|46,4|Y Coordinate
+tip|(6000,25000)|46,11|null
+tip|(6000,25000)|49,-6|Y Coordinate
+tip|(6000,25000)|49,0|Y Coordinate
+tip|(6000,25000)|49,4|Y Coordinate
+tip|(6000,25000)|49,11|null
+tip|(6000,25000)|52,-6|Y Coordinate
+tip|(6000,25000)|52,0|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|52,4|Y Coordinate
+tip|(6000,25000)|52,11|null
+tip|(6000,25000)|55,-6|null
+tip|(6000,25000)|55,0|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|55,4|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|55,11|null
+tip|(6000,25000)|58,-6|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|58,0|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|58,4|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|58,11|null
+tip|(6000,25000)|61,-6|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|61,0|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|61,4|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|61,11|null
+tip|(6000,25000)|64,-6|null
+tip|(6000,25000)|64,0|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|64,4|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|64,11|null
+tip|(6000,25000)|67,-6|null
+tip|(6000,25000)|67,0|Data in 444 RGB (12 bit) format
+tip|(6000,25000)|67,4|null
+tip|(6000,25000)|67,11|null
+tip|(6000,25000)|70,-6|null
+tip|(6000,25000)|70,0|null
+tip|(6000,25000)|70,4|null
+tip|(6000,25000)|70,11|null
+geom|(11000,25000)|10970,24968,782,32|(11000,25000):1 (11010,25000):1 (11020,25000):1 (11040,25000):7 (11050,25000):2 (11060,25000):8 |cursor=No Cursor;reset=Synchronous;color=VGA256 (8 bit);resolution=Custom;width=128;height=3;scale=6;
+tip|(11000,25000)|-8,-6|null
+tip|(11000,25000)|-8,0|Reset
+tip|(11000,25000)|-8,4|null
+tip|(11000,25000)|-8,11|null
+tip|(11000,25000)|-5,-6|null
+tip|(11000,25000)|-5,0|Reset
+tip|(11000,25000)|-5,4|Reset
+tip|(11000,25000)|-5,11|null
+tip|(11000,25000)|-2,-6|Reset
+tip|(11000,25000)|-2,0|Reset
+tip|(11000,25000)|-2,4|Reset
+tip|(11000,25000)|-2,11|null
+tip|(11000,25000)|1,-6|Reset
+tip|(11000,25000)|1,0|Clock
+tip|(11000,25000)|1,4|Reset
+tip|(11000,25000)|1,11|null
+tip|(11000,25000)|4,-6|null
+tip|(11000,25000)|4,0|Clock
+tip|(11000,25000)|4,4|Reset
+tip|(11000,25000)|4,11|null
+tip|(11000,25000)|7,-6|Clock
+tip|(11000,25000)|7,0|Clock
+tip|(11000,25000)|7,4|Clock
+tip|(11000,25000)|7,11|null
+tip|(11000,25000)|10,-6|Clock
+tip|(11000,25000)|10,0|Clock
+tip|(11000,25000)|10,4|Clock
+tip|(11000,25000)|10,11|null
+tip|(11000,25000)|13,-6|Clock
+tip|(11000,25000)|13,0|Write Enable
+tip|(11000,25000)|13,4|Clock
+tip|(11000,25000)|13,11|null
+tip|(11000,25000)|16,-6|null
+tip|(11000,25000)|16,0|Write Enable
+tip|(11000,25000)|16,4|Write Enable
+tip|(11000,25000)|16,11|null
+tip|(11000,25000)|19,-6|Write Enable
+tip|(11000,25000)|19,0|Write Enable
+tip|(11000,25000)|19,4|Write Enable
+tip|(11000,25000)|19,11|null
+tip|(11000,25000)|22,-6|Write Enable
+tip|(11000,25000)|22,0|Write Enable
+tip|(11000,25000)|22,4|Write Enable
+tip|(11000,25000)|22,11|null
+tip|(11000,25000)|25,-6|null
+tip|(11000,25000)|25,0|Write Enable
+tip|(11000,25000)|25,4|Write Enable
+tip|(11000,25000)|25,11|null
+tip|(11000,25000)|28,-6|null
+tip|(11000,25000)|28,0|Write Enable
+tip|(11000,25000)|28,4|null
+tip|(11000,25000)|28,11|null
+tip|(11000,25000)|31,-6|null
+tip|(11000,25000)|31,0|X Coordinate
+tip|(11000,25000)|31,4|null
+tip|(11000,25000)|31,11|null
+tip|(11000,25000)|34,-6|null
+tip|(11000,25000)|34,0|X Coordinate
+tip|(11000,25000)|34,4|null
+tip|(11000,25000)|34,11|null
+tip|(11000,25000)|37,-6|X Coordinate
+tip|(11000,25000)|37,0|X Coordinate
+tip|(11000,25000)|37,4|X Coordinate
+tip|(11000,25000)|37,11|null
+tip|(11000,25000)|40,-6|X Coordinate
+tip|(11000,25000)|40,0|X Coordinate
+tip|(11000,25000)|40,4|X Coordinate
+tip|(11000,25000)|40,11|null
+tip|(11000,25000)|43,-6|X Coordinate
+tip|(11000,25000)|43,0|Y Coordinate
+tip|(11000,25000)|43,4|X Coordinate
+tip|(11000,25000)|43,11|null
+tip|(11000,25000)|46,-6|null
+tip|(11000,25000)|46,0|Y Coordinate
+tip|(11000,25000)|46,4|Y Coordinate
+tip|(11000,25000)|46,11|null
+tip|(11000,25000)|49,-6|Y Coordinate
+tip|(11000,25000)|49,0|Y Coordinate
+tip|(11000,25000)|49,4|Y Coordinate
+tip|(11000,25000)|49,11|null
+tip|(11000,25000)|52,-6|Y Coordinate
+tip|(11000,25000)|52,0|Data in VGA256 (8 bit) format
+tip|(11000,25000)|52,4|Y Coordinate
+tip|(11000,25000)|52,11|null
+tip|(11000,25000)|55,-6|null
+tip|(11000,25000)|55,0|Data in VGA256 (8 bit) format
+tip|(11000,25000)|55,4|Data in VGA256 (8 bit) format
+tip|(11000,25000)|55,11|null
+tip|(11000,25000)|58,-6|Data in VGA256 (8 bit) format
+tip|(11000,25000)|58,0|Data in VGA256 (8 bit) format
+tip|(11000,25000)|58,4|Data in VGA256 (8 bit) format
+tip|(11000,25000)|58,11|null
+tip|(11000,25000)|61,-6|Data in VGA256 (8 bit) format
+tip|(11000,25000)|61,0|Data in VGA256 (8 bit) format
+tip|(11000,25000)|61,4|Data in VGA256 (8 bit) format
+tip|(11000,25000)|61,11|null
+tip|(11000,25000)|64,-6|null
+tip|(11000,25000)|64,0|Data in VGA256 (8 bit) format
+tip|(11000,25000)|64,4|Data in VGA256 (8 bit) format
+tip|(11000,25000)|64,11|null
+tip|(11000,25000)|67,-6|null
+tip|(11000,25000)|67,0|Data in VGA256 (8 bit) format
+tip|(11000,25000)|67,4|null
+tip|(11000,25000)|67,11|null
+tip|(11000,25000)|70,-6|null
+tip|(11000,25000)|70,0|null
+tip|(11000,25000)|70,4|null
+tip|(11000,25000)|70,11|null
+geom|(16000,25000)|15970,23906,1934,1094|(16000,25000):1 (16010,25000):1 (16020,25000):1 (16040,25000):10 (16050,25000):10 (16060,25000):24 |cursor=Blinking Dot;reset=Asynchronous;color=888 RGB (24 bit);resolution=960x540;scale=2;
+tip|(16000,25000)|-8,-6|null
+tip|(16000,25000)|-8,0|Reset
+tip|(16000,25000)|-8,4|null
+tip|(16000,25000)|-8,11|null
+tip|(16000,25000)|-5,-6|null
+tip|(16000,25000)|-5,0|Reset
+tip|(16000,25000)|-5,4|Reset
+tip|(16000,25000)|-5,11|null
+tip|(16000,25000)|-2,-6|Reset
+tip|(16000,25000)|-2,0|Reset
+tip|(16000,25000)|-2,4|Reset
+tip|(16000,25000)|-2,11|null
+tip|(16000,25000)|1,-6|Reset
+tip|(16000,25000)|1,0|Clock
+tip|(16000,25000)|1,4|Reset
+tip|(16000,25000)|1,11|null
+tip|(16000,25000)|4,-6|null
+tip|(16000,25000)|4,0|Clock
+tip|(16000,25000)|4,4|Reset
+tip|(16000,25000)|4,11|null
+tip|(16000,25000)|7,-6|Clock
+tip|(16000,25000)|7,0|Clock
+tip|(16000,25000)|7,4|Clock
+tip|(16000,25000)|7,11|null
+tip|(16000,25000)|10,-6|Clock
+tip|(16000,25000)|10,0|Clock
+tip|(16000,25000)|10,4|Clock
+tip|(16000,25000)|10,11|null
+tip|(16000,25000)|13,-6|Clock
+tip|(16000,25000)|13,0|Write Enable
+tip|(16000,25000)|13,4|Clock
+tip|(16000,25000)|13,11|null
+tip|(16000,25000)|16,-6|null
+tip|(16000,25000)|16,0|Write Enable
+tip|(16000,25000)|16,4|Write Enable
+tip|(16000,25000)|16,11|null
+tip|(16000,25000)|19,-6|Write Enable
+tip|(16000,25000)|19,0|Write Enable
+tip|(16000,25000)|19,4|Write Enable
+tip|(16000,25000)|19,11|null
+tip|(16000,25000)|22,-6|Write Enable
+tip|(16000,25000)|22,0|Write Enable
+tip|(16000,25000)|22,4|Write Enable
+tip|(16000,25000)|22,11|null
+tip|(16000,25000)|25,-6|null
+tip|(16000,25000)|25,0|Write Enable
+tip|(16000,25000)|25,4|Write Enable
+tip|(16000,25000)|25,11|null
+tip|(16000,25000)|28,-6|null
+tip|(16000,25000)|28,0|Write Enable
+tip|(16000,25000)|28,4|null
+tip|(16000,25000)|28,11|null
+tip|(16000,25000)|31,-6|null
+tip|(16000,25000)|31,0|X Coordinate
+tip|(16000,25000)|31,4|null
+tip|(16000,25000)|31,11|null
+tip|(16000,25000)|34,-6|null
+tip|(16000,25000)|34,0|X Coordinate
+tip|(16000,25000)|34,4|null
+tip|(16000,25000)|34,11|null
+tip|(16000,25000)|37,-6|X Coordinate
+tip|(16000,25000)|37,0|X Coordinate
+tip|(16000,25000)|37,4|X Coordinate
+tip|(16000,25000)|37,11|null
+tip|(16000,25000)|40,-6|X Coordinate
+tip|(16000,25000)|40,0|X Coordinate
+tip|(16000,25000)|40,4|X Coordinate
+tip|(16000,25000)|40,11|null
+tip|(16000,25000)|43,-6|X Coordinate
+tip|(16000,25000)|43,0|Y Coordinate
+tip|(16000,25000)|43,4|X Coordinate
+tip|(16000,25000)|43,11|null
+tip|(16000,25000)|46,-6|null
+tip|(16000,25000)|46,0|Y Coordinate
+tip|(16000,25000)|46,4|Y Coordinate
+tip|(16000,25000)|46,11|null
+tip|(16000,25000)|49,-6|Y Coordinate
+tip|(16000,25000)|49,0|Y Coordinate
+tip|(16000,25000)|49,4|Y Coordinate
+tip|(16000,25000)|49,11|null
+tip|(16000,25000)|52,-6|Y Coordinate
+tip|(16000,25000)|52,0|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|52,4|Y Coordinate
+tip|(16000,25000)|52,11|null
+tip|(16000,25000)|55,-6|null
+tip|(16000,25000)|55,0|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|55,4|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|55,11|null
+tip|(16000,25000)|58,-6|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|58,0|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|58,4|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|58,11|null
+tip|(16000,25000)|61,-6|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|61,0|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|61,4|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|61,11|null
+tip|(16000,25000)|64,-6|null
+tip|(16000,25000)|64,0|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|64,4|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|64,11|null
+tip|(16000,25000)|67,-6|null
+tip|(16000,25000)|67,0|Data in 888 RGB (24 bit) format
+tip|(16000,25000)|67,4|null
+tip|(16000,25000)|67,11|null
+tip|(16000,25000)|70,-6|null
+tip|(16000,25000)|70,0|null
+tip|(16000,25000)|70,4|null
+tip|(16000,25000)|70,11|null
+geom|(21000,25000)|20970,24730,324,270|(21000,25000):1 (21010,25000):1 (21020,25000):1 (21040,25000):8 (21050,25000):7 (21060,25000):3 |cursor=Blinking Dot;reset=Asynchronous;color=8-Color RGB (3 bit);resolution=Custom;width=155;height=128;scale=2;
+tip|(21000,25000)|-8,-6|null
+tip|(21000,25000)|-8,0|Reset
+tip|(21000,25000)|-8,4|null
+tip|(21000,25000)|-8,11|null
+tip|(21000,25000)|-5,-6|null
+tip|(21000,25000)|-5,0|Reset
+tip|(21000,25000)|-5,4|Reset
+tip|(21000,25000)|-5,11|null
+tip|(21000,25000)|-2,-6|Reset
+tip|(21000,25000)|-2,0|Reset
+tip|(21000,25000)|-2,4|Reset
+tip|(21000,25000)|-2,11|null
+tip|(21000,25000)|1,-6|Reset
+tip|(21000,25000)|1,0|Clock
+tip|(21000,25000)|1,4|Reset
+tip|(21000,25000)|1,11|null
+tip|(21000,25000)|4,-6|null
+tip|(21000,25000)|4,0|Clock
+tip|(21000,25000)|4,4|Reset
+tip|(21000,25000)|4,11|null
+tip|(21000,25000)|7,-6|Clock
+tip|(21000,25000)|7,0|Clock
+tip|(21000,25000)|7,4|Clock
+tip|(21000,25000)|7,11|null
+tip|(21000,25000)|10,-6|Clock
+tip|(21000,25000)|10,0|Clock
+tip|(21000,25000)|10,4|Clock
+tip|(21000,25000)|10,11|null
+tip|(21000,25000)|13,-6|Clock
+tip|(21000,25000)|13,0|Write Enable
+tip|(21000,25000)|13,4|Clock
+tip|(21000,25000)|13,11|null
+tip|(21000,25000)|16,-6|null
+tip|(21000,25000)|16,0|Write Enable
+tip|(21000,25000)|16,4|Write Enable
+tip|(21000,25000)|16,11|null
+tip|(21000,25000)|19,-6|Write Enable
+tip|(21000,25000)|19,0|Write Enable
+tip|(21000,25000)|19,4|Write Enable
+tip|(21000,25000)|19,11|null
+tip|(21000,25000)|22,-6|Write Enable
+tip|(21000,25000)|22,0|Write Enable
+tip|(21000,25000)|22,4|Write Enable
+tip|(21000,25000)|22,11|null
+tip|(21000,25000)|25,-6|null
+tip|(21000,25000)|25,0|Write Enable
+tip|(21000,25000)|25,4|Write Enable
+tip|(21000,25000)|25,11|null
+tip|(21000,25000)|28,-6|null
+tip|(21000,25000)|28,0|Write Enable
+tip|(21000,25000)|28,4|null
+tip|(21000,25000)|28,11|null
+tip|(21000,25000)|31,-6|null
+tip|(21000,25000)|31,0|X Coordinate
+tip|(21000,25000)|31,4|null
+tip|(21000,25000)|31,11|null
+tip|(21000,25000)|34,-6|null
+tip|(21000,25000)|34,0|X Coordinate
+tip|(21000,25000)|34,4|null
+tip|(21000,25000)|34,11|null
+tip|(21000,25000)|37,-6|X Coordinate
+tip|(21000,25000)|37,0|X Coordinate
+tip|(21000,25000)|37,4|X Coordinate
+tip|(21000,25000)|37,11|null
+tip|(21000,25000)|40,-6|X Coordinate
+tip|(21000,25000)|40,0|X Coordinate
+tip|(21000,25000)|40,4|X Coordinate
+tip|(21000,25000)|40,11|null
+tip|(21000,25000)|43,-6|X Coordinate
+tip|(21000,25000)|43,0|Y Coordinate
+tip|(21000,25000)|43,4|X Coordinate
+tip|(21000,25000)|43,11|null
+tip|(21000,25000)|46,-6|null
+tip|(21000,25000)|46,0|Y Coordinate
+tip|(21000,25000)|46,4|Y Coordinate
+tip|(21000,25000)|46,11|null
+tip|(21000,25000)|49,-6|Y Coordinate
+tip|(21000,25000)|49,0|Y Coordinate
+tip|(21000,25000)|49,4|Y Coordinate
+tip|(21000,25000)|49,11|null
+tip|(21000,25000)|52,-6|Y Coordinate
+tip|(21000,25000)|52,0|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|52,4|Y Coordinate
+tip|(21000,25000)|52,11|null
+tip|(21000,25000)|55,-6|null
+tip|(21000,25000)|55,0|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|55,4|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|55,11|null
+tip|(21000,25000)|58,-6|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|58,0|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|58,4|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|58,11|null
+tip|(21000,25000)|61,-6|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|61,0|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|61,4|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|61,11|null
+tip|(21000,25000)|64,-6|null
+tip|(21000,25000)|64,0|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|64,4|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|64,11|null
+tip|(21000,25000)|67,-6|null
+tip|(21000,25000)|67,0|Data in 8-Color RGB (3 bit) format
+tip|(21000,25000)|67,4|null
+tip|(21000,25000)|67,11|null
+tip|(21000,25000)|70,-6|null
+tip|(21000,25000)|70,0|null
+tip|(21000,25000)|70,4|null
+tip|(21000,25000)|70,11|null
+geom|(26000,25000)|25970,24961,654,39|(26000,25000):1 (26010,25000):1 (26020,25000):1 (26040,25000):7 (26050,25000):3 (26060,25000):7 |cursor=Blinking Dot;reset=Asynchronous;color=Atari 2600 (7 bit);resolution=Custom;width=128;height=5;scale=5;
+tip|(26000,25000)|-8,-6|null
+tip|(26000,25000)|-8,0|Reset
+tip|(26000,25000)|-8,4|null
+tip|(26000,25000)|-8,11|null
+tip|(26000,25000)|-5,-6|null
+tip|(26000,25000)|-5,0|Reset
+tip|(26000,25000)|-5,4|Reset
+tip|(26000,25000)|-5,11|null
+tip|(26000,25000)|-2,-6|Reset
+tip|(26000,25000)|-2,0|Reset
+tip|(26000,25000)|-2,4|Reset
+tip|(26000,25000)|-2,11|null
+tip|(26000,25000)|1,-6|Reset
+tip|(26000,25000)|1,0|Clock
+tip|(26000,25000)|1,4|Reset
+tip|(26000,25000)|1,11|null
+tip|(26000,25000)|4,-6|null
+tip|(26000,25000)|4,0|Clock
+tip|(26000,25000)|4,4|Reset
+tip|(26000,25000)|4,11|null
+tip|(26000,25000)|7,-6|Clock
+tip|(26000,25000)|7,0|Clock
+tip|(26000,25000)|7,4|Clock
+tip|(26000,25000)|7,11|null
+tip|(26000,25000)|10,-6|Clock
+tip|(26000,25000)|10,0|Clock
+tip|(26000,25000)|10,4|Clock
+tip|(26000,25000)|10,11|null
+tip|(26000,25000)|13,-6|Clock
+tip|(26000,25000)|13,0|Write Enable
+tip|(26000,25000)|13,4|Clock
+tip|(26000,25000)|13,11|null
+tip|(26000,25000)|16,-6|null
+tip|(26000,25000)|16,0|Write Enable
+tip|(26000,25000)|16,4|Write Enable
+tip|(26000,25000)|16,11|null
+tip|(26000,25000)|19,-6|Write Enable
+tip|(26000,25000)|19,0|Write Enable
+tip|(26000,25000)|19,4|Write Enable
+tip|(26000,25000)|19,11|null
+tip|(26000,25000)|22,-6|Write Enable
+tip|(26000,25000)|22,0|Write Enable
+tip|(26000,25000)|22,4|Write Enable
+tip|(26000,25000)|22,11|null
+tip|(26000,25000)|25,-6|null
+tip|(26000,25000)|25,0|Write Enable
+tip|(26000,25000)|25,4|Write Enable
+tip|(26000,25000)|25,11|null
+tip|(26000,25000)|28,-6|null
+tip|(26000,25000)|28,0|Write Enable
+tip|(26000,25000)|28,4|null
+tip|(26000,25000)|28,11|null
+tip|(26000,25000)|31,-6|null
+tip|(26000,25000)|31,0|X Coordinate
+tip|(26000,25000)|31,4|null
+tip|(26000,25000)|31,11|null
+tip|(26000,25000)|34,-6|null
+tip|(26000,25000)|34,0|X Coordinate
+tip|(26000,25000)|34,4|null
+tip|(26000,25000)|34,11|null
+tip|(26000,25000)|37,-6|X Coordinate
+tip|(26000,25000)|37,0|X Coordinate
+tip|(26000,25000)|37,4|X Coordinate
+tip|(26000,25000)|37,11|null
+tip|(26000,25000)|40,-6|X Coordinate
+tip|(26000,25000)|40,0|X Coordinate
+tip|(26000,25000)|40,4|X Coordinate
+tip|(26000,25000)|40,11|null
+tip|(26000,25000)|43,-6|X Coordinate
+tip|(26000,25000)|43,0|Y Coordinate
+tip|(26000,25000)|43,4|X Coordinate
+tip|(26000,25000)|43,11|null
+tip|(26000,25000)|46,-6|null
+tip|(26000,25000)|46,0|Y Coordinate
+tip|(26000,25000)|46,4|Y Coordinate
+tip|(26000,25000)|46,11|null
+tip|(26000,25000)|49,-6|Y Coordinate
+tip|(26000,25000)|49,0|Y Coordinate
+tip|(26000,25000)|49,4|Y Coordinate
+tip|(26000,25000)|49,11|null
+tip|(26000,25000)|52,-6|Y Coordinate
+tip|(26000,25000)|52,0|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|52,4|Y Coordinate
+tip|(26000,25000)|52,11|null
+tip|(26000,25000)|55,-6|null
+tip|(26000,25000)|55,0|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|55,4|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|55,11|null
+tip|(26000,25000)|58,-6|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|58,0|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|58,4|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|58,11|null
+tip|(26000,25000)|61,-6|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|61,0|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|61,4|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|61,11|null
+tip|(26000,25000)|64,-6|null
+tip|(26000,25000)|64,0|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|64,4|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|64,11|null
+tip|(26000,25000)|67,-6|null
+tip|(26000,25000)|67,0|Data in Atari 2600 (7 bit) format
+tip|(26000,25000)|67,4|null
+tip|(26000,25000)|67,11|null
+tip|(26000,25000)|70,-6|null
+tip|(26000,25000)|70,0|null
+tip|(26000,25000)|70,4|null
+tip|(26000,25000)|70,11|null
+geom|(31000,25000)|30970,24602,398,398|(31000,25000):1 (31010,25000):1 (31020,25000):1 (31040,25000):7 (31050,25000):7 (31060,25000):7 |cursor=Blinking Dot;reset=Asynchronous;color=Atari 2600 (7 bit);resolution=128x128;scale=3;
+tip|(31000,25000)|-8,-6|null
+tip|(31000,25000)|-8,0|Reset
+tip|(31000,25000)|-8,4|null
+tip|(31000,25000)|-8,11|null
+tip|(31000,25000)|-5,-6|null
+tip|(31000,25000)|-5,0|Reset
+tip|(31000,25000)|-5,4|Reset
+tip|(31000,25000)|-5,11|null
+tip|(31000,25000)|-2,-6|Reset
+tip|(31000,25000)|-2,0|Reset
+tip|(31000,25000)|-2,4|Reset
+tip|(31000,25000)|-2,11|null
+tip|(31000,25000)|1,-6|Reset
+tip|(31000,25000)|1,0|Clock
+tip|(31000,25000)|1,4|Reset
+tip|(31000,25000)|1,11|null
+tip|(31000,25000)|4,-6|null
+tip|(31000,25000)|4,0|Clock
+tip|(31000,25000)|4,4|Reset
+tip|(31000,25000)|4,11|null
+tip|(31000,25000)|7,-6|Clock
+tip|(31000,25000)|7,0|Clock
+tip|(31000,25000)|7,4|Clock
+tip|(31000,25000)|7,11|null
+tip|(31000,25000)|10,-6|Clock
+tip|(31000,25000)|10,0|Clock
+tip|(31000,25000)|10,4|Clock
+tip|(31000,25000)|10,11|null
+tip|(31000,25000)|13,-6|Clock
+tip|(31000,25000)|13,0|Write Enable
+tip|(31000,25000)|13,4|Clock
+tip|(31000,25000)|13,11|null
+tip|(31000,25000)|16,-6|null
+tip|(31000,25000)|16,0|Write Enable
+tip|(31000,25000)|16,4|Write Enable
+tip|(31000,25000)|16,11|null
+tip|(31000,25000)|19,-6|Write Enable
+tip|(31000,25000)|19,0|Write Enable
+tip|(31000,25000)|19,4|Write Enable
+tip|(31000,25000)|19,11|null
+tip|(31000,25000)|22,-6|Write Enable
+tip|(31000,25000)|22,0|Write Enable
+tip|(31000,25000)|22,4|Write Enable
+tip|(31000,25000)|22,11|null
+tip|(31000,25000)|25,-6|null
+tip|(31000,25000)|25,0|Write Enable
+tip|(31000,25000)|25,4|Write Enable
+tip|(31000,25000)|25,11|null
+tip|(31000,25000)|28,-6|null
+tip|(31000,25000)|28,0|Write Enable
+tip|(31000,25000)|28,4|null
+tip|(31000,25000)|28,11|null
+tip|(31000,25000)|31,-6|null
+tip|(31000,25000)|31,0|X Coordinate
+tip|(31000,25000)|31,4|null
+tip|(31000,25000)|31,11|null
+tip|(31000,25000)|34,-6|null
+tip|(31000,25000)|34,0|X Coordinate
+tip|(31000,25000)|34,4|null
+tip|(31000,25000)|34,11|null
+tip|(31000,25000)|37,-6|X Coordinate
+tip|(31000,25000)|37,0|X Coordinate
+tip|(31000,25000)|37,4|X Coordinate
+tip|(31000,25000)|37,11|null
+tip|(31000,25000)|40,-6|X Coordinate
+tip|(31000,25000)|40,0|X Coordinate
+tip|(31000,25000)|40,4|X Coordinate
+tip|(31000,25000)|40,11|null
+tip|(31000,25000)|43,-6|X Coordinate
+tip|(31000,25000)|43,0|Y Coordinate
+tip|(31000,25000)|43,4|X Coordinate
+tip|(31000,25000)|43,11|null
+tip|(31000,25000)|46,-6|null
+tip|(31000,25000)|46,0|Y Coordinate
+tip|(31000,25000)|46,4|Y Coordinate
+tip|(31000,25000)|46,11|null
+tip|(31000,25000)|49,-6|Y Coordinate
+tip|(31000,25000)|49,0|Y Coordinate
+tip|(31000,25000)|49,4|Y Coordinate
+tip|(31000,25000)|49,11|null
+tip|(31000,25000)|52,-6|Y Coordinate
+tip|(31000,25000)|52,0|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|52,4|Y Coordinate
+tip|(31000,25000)|52,11|null
+tip|(31000,25000)|55,-6|null
+tip|(31000,25000)|55,0|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|55,4|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|55,11|null
+tip|(31000,25000)|58,-6|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|58,0|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|58,4|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|58,11|null
+tip|(31000,25000)|61,-6|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|61,0|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|61,4|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|61,11|null
+tip|(31000,25000)|64,-6|null
+tip|(31000,25000)|64,0|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|64,4|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|64,11|null
+tip|(31000,25000)|67,-6|null
+tip|(31000,25000)|67,0|Data in Atari 2600 (7 bit) format
+tip|(31000,25000)|67,4|null
+tip|(31000,25000)|67,11|null
+tip|(31000,25000)|70,-6|null
+tip|(31000,25000)|70,0|null
+tip|(31000,25000)|70,4|null
+tip|(31000,25000)|70,11|null
+geom|(36000,25000)|35970,24570,100,430|(36000,25000):1 (36010,25000):1 (36020,25000):1 (36040,25000):5 (36050,25000):8 (36060,25000):8 |cursor=Blinking Dot;reset=Asynchronous;color=VGA256 (8 bit);resolution=Custom;width=19;height=208;scale=2;
+tip|(36000,25000)|-8,-6|null
+tip|(36000,25000)|-8,0|Reset
+tip|(36000,25000)|-8,4|null
+tip|(36000,25000)|-8,11|null
+tip|(36000,25000)|-5,-6|null
+tip|(36000,25000)|-5,0|Reset
+tip|(36000,25000)|-5,4|Reset
+tip|(36000,25000)|-5,11|null
+tip|(36000,25000)|-2,-6|Reset
+tip|(36000,25000)|-2,0|Reset
+tip|(36000,25000)|-2,4|Reset
+tip|(36000,25000)|-2,11|null
+tip|(36000,25000)|1,-6|Reset
+tip|(36000,25000)|1,0|Clock
+tip|(36000,25000)|1,4|Reset
+tip|(36000,25000)|1,11|null
+tip|(36000,25000)|4,-6|null
+tip|(36000,25000)|4,0|Clock
+tip|(36000,25000)|4,4|Reset
+tip|(36000,25000)|4,11|null
+tip|(36000,25000)|7,-6|Clock
+tip|(36000,25000)|7,0|Clock
+tip|(36000,25000)|7,4|Clock
+tip|(36000,25000)|7,11|null
+tip|(36000,25000)|10,-6|Clock
+tip|(36000,25000)|10,0|Clock
+tip|(36000,25000)|10,4|Clock
+tip|(36000,25000)|10,11|null
+tip|(36000,25000)|13,-6|Clock
+tip|(36000,25000)|13,0|Write Enable
+tip|(36000,25000)|13,4|Clock
+tip|(36000,25000)|13,11|null
+tip|(36000,25000)|16,-6|null
+tip|(36000,25000)|16,0|Write Enable
+tip|(36000,25000)|16,4|Write Enable
+tip|(36000,25000)|16,11|null
+tip|(36000,25000)|19,-6|Write Enable
+tip|(36000,25000)|19,0|Write Enable
+tip|(36000,25000)|19,4|Write Enable
+tip|(36000,25000)|19,11|null
+tip|(36000,25000)|22,-6|Write Enable
+tip|(36000,25000)|22,0|Write Enable
+tip|(36000,25000)|22,4|Write Enable
+tip|(36000,25000)|22,11|null
+tip|(36000,25000)|25,-6|null
+tip|(36000,25000)|25,0|Write Enable
+tip|(36000,25000)|25,4|Write Enable
+tip|(36000,25000)|25,11|null
+tip|(36000,25000)|28,-6|null
+tip|(36000,25000)|28,0|Write Enable
+tip|(36000,25000)|28,4|null
+tip|(36000,25000)|28,11|null
+tip|(36000,25000)|31,-6|null
+tip|(36000,25000)|31,0|X Coordinate
+tip|(36000,25000)|31,4|null
+tip|(36000,25000)|31,11|null
+tip|(36000,25000)|34,-6|null
+tip|(36000,25000)|34,0|X Coordinate
+tip|(36000,25000)|34,4|null
+tip|(36000,25000)|34,11|null
+tip|(36000,25000)|37,-6|X Coordinate
+tip|(36000,25000)|37,0|X Coordinate
+tip|(36000,25000)|37,4|X Coordinate
+tip|(36000,25000)|37,11|null
+tip|(36000,25000)|40,-6|X Coordinate
+tip|(36000,25000)|40,0|X Coordinate
+tip|(36000,25000)|40,4|X Coordinate
+tip|(36000,25000)|40,11|null
+tip|(36000,25000)|43,-6|X Coordinate
+tip|(36000,25000)|43,0|Y Coordinate
+tip|(36000,25000)|43,4|X Coordinate
+tip|(36000,25000)|43,11|null
+tip|(36000,25000)|46,-6|null
+tip|(36000,25000)|46,0|Y Coordinate
+tip|(36000,25000)|46,4|Y Coordinate
+tip|(36000,25000)|46,11|null
+tip|(36000,25000)|49,-6|Y Coordinate
+tip|(36000,25000)|49,0|Y Coordinate
+tip|(36000,25000)|49,4|Y Coordinate
+tip|(36000,25000)|49,11|null
+tip|(36000,25000)|52,-6|Y Coordinate
+tip|(36000,25000)|52,0|Data in VGA256 (8 bit) format
+tip|(36000,25000)|52,4|Y Coordinate
+tip|(36000,25000)|52,11|null
+tip|(36000,25000)|55,-6|null
+tip|(36000,25000)|55,0|Data in VGA256 (8 bit) format
+tip|(36000,25000)|55,4|Data in VGA256 (8 bit) format
+tip|(36000,25000)|55,11|null
+tip|(36000,25000)|58,-6|Data in VGA256 (8 bit) format
+tip|(36000,25000)|58,0|Data in VGA256 (8 bit) format
+tip|(36000,25000)|58,4|Data in VGA256 (8 bit) format
+tip|(36000,25000)|58,11|null
+tip|(36000,25000)|61,-6|Data in VGA256 (8 bit) format
+tip|(36000,25000)|61,0|Data in VGA256 (8 bit) format
+tip|(36000,25000)|61,4|Data in VGA256 (8 bit) format
+tip|(36000,25000)|61,11|null
+tip|(36000,25000)|64,-6|null
+tip|(36000,25000)|64,0|Data in VGA256 (8 bit) format
+tip|(36000,25000)|64,4|Data in VGA256 (8 bit) format
+tip|(36000,25000)|64,11|null
+tip|(36000,25000)|67,-6|null
+tip|(36000,25000)|67,0|Data in VGA256 (8 bit) format
+tip|(36000,25000)|67,4|null
+tip|(36000,25000)|67,11|null
+tip|(36000,25000)|70,-6|null
+tip|(36000,25000)|70,0|null
+tip|(36000,25000)|70,4|null
+tip|(36000,25000)|70,11|null
+geom|(1000,30000)|970,29491,2174,509|(1000,30000):1 (1010,30000):1 (1020,30000):1 (1040,30000):9 (1050,30000):7 (1060,30000):4 |cursor=Blinking Dot;reset=Asynchronous;color=Grayscale (4 bit);resolution=Custom;width=432;height=99;scale=5;
+tip|(1000,30000)|-8,-6|null
+tip|(1000,30000)|-8,0|Reset
+tip|(1000,30000)|-8,4|null
+tip|(1000,30000)|-8,11|null
+tip|(1000,30000)|-5,-6|null
+tip|(1000,30000)|-5,0|Reset
+tip|(1000,30000)|-5,4|Reset
+tip|(1000,30000)|-5,11|null
+tip|(1000,30000)|-2,-6|Reset
+tip|(1000,30000)|-2,0|Reset
+tip|(1000,30000)|-2,4|Reset
+tip|(1000,30000)|-2,11|null
+tip|(1000,30000)|1,-6|Reset
+tip|(1000,30000)|1,0|Clock
+tip|(1000,30000)|1,4|Reset
+tip|(1000,30000)|1,11|null
+tip|(1000,30000)|4,-6|null
+tip|(1000,30000)|4,0|Clock
+tip|(1000,30000)|4,4|Reset
+tip|(1000,30000)|4,11|null
+tip|(1000,30000)|7,-6|Clock
+tip|(1000,30000)|7,0|Clock
+tip|(1000,30000)|7,4|Clock
+tip|(1000,30000)|7,11|null
+tip|(1000,30000)|10,-6|Clock
+tip|(1000,30000)|10,0|Clock
+tip|(1000,30000)|10,4|Clock
+tip|(1000,30000)|10,11|null
+tip|(1000,30000)|13,-6|Clock
+tip|(1000,30000)|13,0|Write Enable
+tip|(1000,30000)|13,4|Clock
+tip|(1000,30000)|13,11|null
+tip|(1000,30000)|16,-6|null
+tip|(1000,30000)|16,0|Write Enable
+tip|(1000,30000)|16,4|Write Enable
+tip|(1000,30000)|16,11|null
+tip|(1000,30000)|19,-6|Write Enable
+tip|(1000,30000)|19,0|Write Enable
+tip|(1000,30000)|19,4|Write Enable
+tip|(1000,30000)|19,11|null
+tip|(1000,30000)|22,-6|Write Enable
+tip|(1000,30000)|22,0|Write Enable
+tip|(1000,30000)|22,4|Write Enable
+tip|(1000,30000)|22,11|null
+tip|(1000,30000)|25,-6|null
+tip|(1000,30000)|25,0|Write Enable
+tip|(1000,30000)|25,4|Write Enable
+tip|(1000,30000)|25,11|null
+tip|(1000,30000)|28,-6|null
+tip|(1000,30000)|28,0|Write Enable
+tip|(1000,30000)|28,4|null
+tip|(1000,30000)|28,11|null
+tip|(1000,30000)|31,-6|null
+tip|(1000,30000)|31,0|X Coordinate
+tip|(1000,30000)|31,4|null
+tip|(1000,30000)|31,11|null
+tip|(1000,30000)|34,-6|null
+tip|(1000,30000)|34,0|X Coordinate
+tip|(1000,30000)|34,4|null
+tip|(1000,30000)|34,11|null
+tip|(1000,30000)|37,-6|X Coordinate
+tip|(1000,30000)|37,0|X Coordinate
+tip|(1000,30000)|37,4|X Coordinate
+tip|(1000,30000)|37,11|null
+tip|(1000,30000)|40,-6|X Coordinate
+tip|(1000,30000)|40,0|X Coordinate
+tip|(1000,30000)|40,4|X Coordinate
+tip|(1000,30000)|40,11|null
+tip|(1000,30000)|43,-6|X Coordinate
+tip|(1000,30000)|43,0|Y Coordinate
+tip|(1000,30000)|43,4|X Coordinate
+tip|(1000,30000)|43,11|null
+tip|(1000,30000)|46,-6|null
+tip|(1000,30000)|46,0|Y Coordinate
+tip|(1000,30000)|46,4|Y Coordinate
+tip|(1000,30000)|46,11|null
+tip|(1000,30000)|49,-6|Y Coordinate
+tip|(1000,30000)|49,0|Y Coordinate
+tip|(1000,30000)|49,4|Y Coordinate
+tip|(1000,30000)|49,11|null
+tip|(1000,30000)|52,-6|Y Coordinate
+tip|(1000,30000)|52,0|Data in Grayscale (4 bit) format
+tip|(1000,30000)|52,4|Y Coordinate
+tip|(1000,30000)|52,11|null
+tip|(1000,30000)|55,-6|null
+tip|(1000,30000)|55,0|Data in Grayscale (4 bit) format
+tip|(1000,30000)|55,4|Data in Grayscale (4 bit) format
+tip|(1000,30000)|55,11|null
+tip|(1000,30000)|58,-6|Data in Grayscale (4 bit) format
+tip|(1000,30000)|58,0|Data in Grayscale (4 bit) format
+tip|(1000,30000)|58,4|Data in Grayscale (4 bit) format
+tip|(1000,30000)|58,11|null
+tip|(1000,30000)|61,-6|Data in Grayscale (4 bit) format
+tip|(1000,30000)|61,0|Data in Grayscale (4 bit) format
+tip|(1000,30000)|61,4|Data in Grayscale (4 bit) format
+tip|(1000,30000)|61,11|null
+tip|(1000,30000)|64,-6|null
+tip|(1000,30000)|64,0|Data in Grayscale (4 bit) format
+tip|(1000,30000)|64,4|Data in Grayscale (4 bit) format
+tip|(1000,30000)|64,11|null
+tip|(1000,30000)|67,-6|null
+tip|(1000,30000)|67,0|Data in Grayscale (4 bit) format
+tip|(1000,30000)|67,4|null
+tip|(1000,30000)|67,11|null
+tip|(1000,30000)|70,-6|null
+tip|(1000,30000)|70,0|null
+tip|(1000,30000)|70,4|null
+tip|(1000,30000)|70,11|null
+geom|(6000,30000)|5970,29730,472,270|(6000,30000):1 (6010,30000):1 (6020,30000):1 (6040,30000):8 (6050,30000):7 (6060,30000):7 |cursor=Blinking Dot;reset=Asynchronous;color=Atari 2600 (7 bit);resolution=Custom;width=229;height=128;scale=2;
+tip|(6000,30000)|-8,-6|null
+tip|(6000,30000)|-8,0|Reset
+tip|(6000,30000)|-8,4|null
+tip|(6000,30000)|-8,11|null
+tip|(6000,30000)|-5,-6|null
+tip|(6000,30000)|-5,0|Reset
+tip|(6000,30000)|-5,4|Reset
+tip|(6000,30000)|-5,11|null
+tip|(6000,30000)|-2,-6|Reset
+tip|(6000,30000)|-2,0|Reset
+tip|(6000,30000)|-2,4|Reset
+tip|(6000,30000)|-2,11|null
+tip|(6000,30000)|1,-6|Reset
+tip|(6000,30000)|1,0|Clock
+tip|(6000,30000)|1,4|Reset
+tip|(6000,30000)|1,11|null
+tip|(6000,30000)|4,-6|null
+tip|(6000,30000)|4,0|Clock
+tip|(6000,30000)|4,4|Reset
+tip|(6000,30000)|4,11|null
+tip|(6000,30000)|7,-6|Clock
+tip|(6000,30000)|7,0|Clock
+tip|(6000,30000)|7,4|Clock
+tip|(6000,30000)|7,11|null
+tip|(6000,30000)|10,-6|Clock
+tip|(6000,30000)|10,0|Clock
+tip|(6000,30000)|10,4|Clock
+tip|(6000,30000)|10,11|null
+tip|(6000,30000)|13,-6|Clock
+tip|(6000,30000)|13,0|Write Enable
+tip|(6000,30000)|13,4|Clock
+tip|(6000,30000)|13,11|null
+tip|(6000,30000)|16,-6|null
+tip|(6000,30000)|16,0|Write Enable
+tip|(6000,30000)|16,4|Write Enable
+tip|(6000,30000)|16,11|null
+tip|(6000,30000)|19,-6|Write Enable
+tip|(6000,30000)|19,0|Write Enable
+tip|(6000,30000)|19,4|Write Enable
+tip|(6000,30000)|19,11|null
+tip|(6000,30000)|22,-6|Write Enable
+tip|(6000,30000)|22,0|Write Enable
+tip|(6000,30000)|22,4|Write Enable
+tip|(6000,30000)|22,11|null
+tip|(6000,30000)|25,-6|null
+tip|(6000,30000)|25,0|Write Enable
+tip|(6000,30000)|25,4|Write Enable
+tip|(6000,30000)|25,11|null
+tip|(6000,30000)|28,-6|null
+tip|(6000,30000)|28,0|Write Enable
+tip|(6000,30000)|28,4|null
+tip|(6000,30000)|28,11|null
+tip|(6000,30000)|31,-6|null
+tip|(6000,30000)|31,0|X Coordinate
+tip|(6000,30000)|31,4|null
+tip|(6000,30000)|31,11|null
+tip|(6000,30000)|34,-6|null
+tip|(6000,30000)|34,0|X Coordinate
+tip|(6000,30000)|34,4|null
+tip|(6000,30000)|34,11|null
+tip|(6000,30000)|37,-6|X Coordinate
+tip|(6000,30000)|37,0|X Coordinate
+tip|(6000,30000)|37,4|X Coordinate
+tip|(6000,30000)|37,11|null
+tip|(6000,30000)|40,-6|X Coordinate
+tip|(6000,30000)|40,0|X Coordinate
+tip|(6000,30000)|40,4|X Coordinate
+tip|(6000,30000)|40,11|null
+tip|(6000,30000)|43,-6|X Coordinate
+tip|(6000,30000)|43,0|Y Coordinate
+tip|(6000,30000)|43,4|X Coordinate
+tip|(6000,30000)|43,11|null
+tip|(6000,30000)|46,-6|null
+tip|(6000,30000)|46,0|Y Coordinate
+tip|(6000,30000)|46,4|Y Coordinate
+tip|(6000,30000)|46,11|null
+tip|(6000,30000)|49,-6|Y Coordinate
+tip|(6000,30000)|49,0|Y Coordinate
+tip|(6000,30000)|49,4|Y Coordinate
+tip|(6000,30000)|49,11|null
+tip|(6000,30000)|52,-6|Y Coordinate
+tip|(6000,30000)|52,0|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|52,4|Y Coordinate
+tip|(6000,30000)|52,11|null
+tip|(6000,30000)|55,-6|null
+tip|(6000,30000)|55,0|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|55,4|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|55,11|null
+tip|(6000,30000)|58,-6|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|58,0|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|58,4|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|58,11|null
+tip|(6000,30000)|61,-6|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|61,0|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|61,4|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|61,11|null
+tip|(6000,30000)|64,-6|null
+tip|(6000,30000)|64,0|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|64,4|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|64,11|null
+tip|(6000,30000)|67,-6|null
+tip|(6000,30000)|67,0|Data in Atari 2600 (7 bit) format
+tip|(6000,30000)|67,4|null
+tip|(6000,30000)|67,11|null
+tip|(6000,30000)|70,-6|null
+tip|(6000,30000)|70,0|null
+tip|(6000,30000)|70,4|null
+tip|(6000,30000)|70,11|null
+geom|(11000,30000)|10970,29730,322,270|(11000,30000):1 (11010,30000):1 (11020,30000):1 (11040,30000):8 (11050,30000):7 (11060,30000):24 |cursor=Blinking Dot;reset=Asynchronous;color=888 RGB (24 bit);resolution=Custom;width=154;height=128;scale=2;
+tip|(11000,30000)|-8,-6|null
+tip|(11000,30000)|-8,0|Reset
+tip|(11000,30000)|-8,4|null
+tip|(11000,30000)|-8,11|null
+tip|(11000,30000)|-5,-6|null
+tip|(11000,30000)|-5,0|Reset
+tip|(11000,30000)|-5,4|Reset
+tip|(11000,30000)|-5,11|null
+tip|(11000,30000)|-2,-6|Reset
+tip|(11000,30000)|-2,0|Reset
+tip|(11000,30000)|-2,4|Reset
+tip|(11000,30000)|-2,11|null
+tip|(11000,30000)|1,-6|Reset
+tip|(11000,30000)|1,0|Clock
+tip|(11000,30000)|1,4|Reset
+tip|(11000,30000)|1,11|null
+tip|(11000,30000)|4,-6|null
+tip|(11000,30000)|4,0|Clock
+tip|(11000,30000)|4,4|Reset
+tip|(11000,30000)|4,11|null
+tip|(11000,30000)|7,-6|Clock
+tip|(11000,30000)|7,0|Clock
+tip|(11000,30000)|7,4|Clock
+tip|(11000,30000)|7,11|null
+tip|(11000,30000)|10,-6|Clock
+tip|(11000,30000)|10,0|Clock
+tip|(11000,30000)|10,4|Clock
+tip|(11000,30000)|10,11|null
+tip|(11000,30000)|13,-6|Clock
+tip|(11000,30000)|13,0|Write Enable
+tip|(11000,30000)|13,4|Clock
+tip|(11000,30000)|13,11|null
+tip|(11000,30000)|16,-6|null
+tip|(11000,30000)|16,0|Write Enable
+tip|(11000,30000)|16,4|Write Enable
+tip|(11000,30000)|16,11|null
+tip|(11000,30000)|19,-6|Write Enable
+tip|(11000,30000)|19,0|Write Enable
+tip|(11000,30000)|19,4|Write Enable
+tip|(11000,30000)|19,11|null
+tip|(11000,30000)|22,-6|Write Enable
+tip|(11000,30000)|22,0|Write Enable
+tip|(11000,30000)|22,4|Write Enable
+tip|(11000,30000)|22,11|null
+tip|(11000,30000)|25,-6|null
+tip|(11000,30000)|25,0|Write Enable
+tip|(11000,30000)|25,4|Write Enable
+tip|(11000,30000)|25,11|null
+tip|(11000,30000)|28,-6|null
+tip|(11000,30000)|28,0|Write Enable
+tip|(11000,30000)|28,4|null
+tip|(11000,30000)|28,11|null
+tip|(11000,30000)|31,-6|null
+tip|(11000,30000)|31,0|X Coordinate
+tip|(11000,30000)|31,4|null
+tip|(11000,30000)|31,11|null
+tip|(11000,30000)|34,-6|null
+tip|(11000,30000)|34,0|X Coordinate
+tip|(11000,30000)|34,4|null
+tip|(11000,30000)|34,11|null
+tip|(11000,30000)|37,-6|X Coordinate
+tip|(11000,30000)|37,0|X Coordinate
+tip|(11000,30000)|37,4|X Coordinate
+tip|(11000,30000)|37,11|null
+tip|(11000,30000)|40,-6|X Coordinate
+tip|(11000,30000)|40,0|X Coordinate
+tip|(11000,30000)|40,4|X Coordinate
+tip|(11000,30000)|40,11|null
+tip|(11000,30000)|43,-6|X Coordinate
+tip|(11000,30000)|43,0|Y Coordinate
+tip|(11000,30000)|43,4|X Coordinate
+tip|(11000,30000)|43,11|null
+tip|(11000,30000)|46,-6|null
+tip|(11000,30000)|46,0|Y Coordinate
+tip|(11000,30000)|46,4|Y Coordinate
+tip|(11000,30000)|46,11|null
+tip|(11000,30000)|49,-6|Y Coordinate
+tip|(11000,30000)|49,0|Y Coordinate
+tip|(11000,30000)|49,4|Y Coordinate
+tip|(11000,30000)|49,11|null
+tip|(11000,30000)|52,-6|Y Coordinate
+tip|(11000,30000)|52,0|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|52,4|Y Coordinate
+tip|(11000,30000)|52,11|null
+tip|(11000,30000)|55,-6|null
+tip|(11000,30000)|55,0|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|55,4|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|55,11|null
+tip|(11000,30000)|58,-6|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|58,0|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|58,4|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|58,11|null
+tip|(11000,30000)|61,-6|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|61,0|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|61,4|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|61,11|null
+tip|(11000,30000)|64,-6|null
+tip|(11000,30000)|64,0|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|64,4|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|64,11|null
+tip|(11000,30000)|67,-6|null
+tip|(11000,30000)|67,0|Data in 888 RGB (24 bit) format
+tip|(11000,30000)|67,4|null
+tip|(11000,30000)|67,11|null
+tip|(11000,30000)|70,-6|null
+tip|(11000,30000)|70,0|null
+tip|(11000,30000)|70,4|null
+tip|(11000,30000)|70,11|null
+geom|(16000,30000)|15970,29203,272,797|(16000,30000):1 (16010,30000):1 (16020,30000):1 (16040,30000):7 (16050,30000):9 (16060,30000):3 |cursor=Blinking Dot;reset=Asynchronous;color=8-Color RGB (3 bit);resolution=Custom;width=86;height=261;scale=3;
+tip|(16000,30000)|-8,-6|null
+tip|(16000,30000)|-8,0|Reset
+tip|(16000,30000)|-8,4|null
+tip|(16000,30000)|-8,11|null
+tip|(16000,30000)|-5,-6|null
+tip|(16000,30000)|-5,0|Reset
+tip|(16000,30000)|-5,4|Reset
+tip|(16000,30000)|-5,11|null
+tip|(16000,30000)|-2,-6|Reset
+tip|(16000,30000)|-2,0|Reset
+tip|(16000,30000)|-2,4|Reset
+tip|(16000,30000)|-2,11|null
+tip|(16000,30000)|1,-6|Reset
+tip|(16000,30000)|1,0|Clock
+tip|(16000,30000)|1,4|Reset
+tip|(16000,30000)|1,11|null
+tip|(16000,30000)|4,-6|null
+tip|(16000,30000)|4,0|Clock
+tip|(16000,30000)|4,4|Reset
+tip|(16000,30000)|4,11|null
+tip|(16000,30000)|7,-6|Clock
+tip|(16000,30000)|7,0|Clock
+tip|(16000,30000)|7,4|Clock
+tip|(16000,30000)|7,11|null
+tip|(16000,30000)|10,-6|Clock
+tip|(16000,30000)|10,0|Clock
+tip|(16000,30000)|10,4|Clock
+tip|(16000,30000)|10,11|null
+tip|(16000,30000)|13,-6|Clock
+tip|(16000,30000)|13,0|Write Enable
+tip|(16000,30000)|13,4|Clock
+tip|(16000,30000)|13,11|null
+tip|(16000,30000)|16,-6|null
+tip|(16000,30000)|16,0|Write Enable
+tip|(16000,30000)|16,4|Write Enable
+tip|(16000,30000)|16,11|null
+tip|(16000,30000)|19,-6|Write Enable
+tip|(16000,30000)|19,0|Write Enable
+tip|(16000,30000)|19,4|Write Enable
+tip|(16000,30000)|19,11|null
+tip|(16000,30000)|22,-6|Write Enable
+tip|(16000,30000)|22,0|Write Enable
+tip|(16000,30000)|22,4|Write Enable
+tip|(16000,30000)|22,11|null
+tip|(16000,30000)|25,-6|null
+tip|(16000,30000)|25,0|Write Enable
+tip|(16000,30000)|25,4|Write Enable
+tip|(16000,30000)|25,11|null
+tip|(16000,30000)|28,-6|null
+tip|(16000,30000)|28,0|Write Enable
+tip|(16000,30000)|28,4|null
+tip|(16000,30000)|28,11|null
+tip|(16000,30000)|31,-6|null
+tip|(16000,30000)|31,0|X Coordinate
+tip|(16000,30000)|31,4|null
+tip|(16000,30000)|31,11|null
+tip|(16000,30000)|34,-6|null
+tip|(16000,30000)|34,0|X Coordinate
+tip|(16000,30000)|34,4|null
+tip|(16000,30000)|34,11|null
+tip|(16000,30000)|37,-6|X Coordinate
+tip|(16000,30000)|37,0|X Coordinate
+tip|(16000,30000)|37,4|X Coordinate
+tip|(16000,30000)|37,11|null
+tip|(16000,30000)|40,-6|X Coordinate
+tip|(16000,30000)|40,0|X Coordinate
+tip|(16000,30000)|40,4|X Coordinate
+tip|(16000,30000)|40,11|null
+tip|(16000,30000)|43,-6|X Coordinate
+tip|(16000,30000)|43,0|Y Coordinate
+tip|(16000,30000)|43,4|X Coordinate
+tip|(16000,30000)|43,11|null
+tip|(16000,30000)|46,-6|null
+tip|(16000,30000)|46,0|Y Coordinate
+tip|(16000,30000)|46,4|Y Coordinate
+tip|(16000,30000)|46,11|null
+tip|(16000,30000)|49,-6|Y Coordinate
+tip|(16000,30000)|49,0|Y Coordinate
+tip|(16000,30000)|49,4|Y Coordinate
+tip|(16000,30000)|49,11|null
+tip|(16000,30000)|52,-6|Y Coordinate
+tip|(16000,30000)|52,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|52,4|Y Coordinate
+tip|(16000,30000)|52,11|null
+tip|(16000,30000)|55,-6|null
+tip|(16000,30000)|55,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|55,4|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|55,11|null
+tip|(16000,30000)|58,-6|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|58,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|58,4|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|58,11|null
+tip|(16000,30000)|61,-6|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|61,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|61,4|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|61,11|null
+tip|(16000,30000)|64,-6|null
+tip|(16000,30000)|64,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|64,4|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|64,11|null
+tip|(16000,30000)|67,-6|null
+tip|(16000,30000)|67,0|Data in 8-Color RGB (3 bit) format
+tip|(16000,30000)|67,4|null
+tip|(16000,30000)|67,11|null
+tip|(16000,30000)|70,-6|null
+tip|(16000,30000)|70,0|null
+tip|(16000,30000)|70,4|null
+tip|(16000,30000)|70,11|null
+geom|(21000,30000)|20970,26146,5134,3854|(21000,30000):1 (21010,30000):1 (21020,30000):1 (21040,30000):10 (21050,30000):10 (21060,30000):24 |cursor=Blinking Dot;reset=Asynchronous;color=888 RGB (24 bit);resolution=1024x768;scale=5;
+tip|(21000,30000)|-8,-6|null
+tip|(21000,30000)|-8,0|Reset
+tip|(21000,30000)|-8,4|null
+tip|(21000,30000)|-8,11|null
+tip|(21000,30000)|-5,-6|null
+tip|(21000,30000)|-5,0|Reset
+tip|(21000,30000)|-5,4|Reset
+tip|(21000,30000)|-5,11|null
+tip|(21000,30000)|-2,-6|Reset
+tip|(21000,30000)|-2,0|Reset
+tip|(21000,30000)|-2,4|Reset
+tip|(21000,30000)|-2,11|null
+tip|(21000,30000)|1,-6|Reset
+tip|(21000,30000)|1,0|Clock
+tip|(21000,30000)|1,4|Reset
+tip|(21000,30000)|1,11|null
+tip|(21000,30000)|4,-6|null
+tip|(21000,30000)|4,0|Clock
+tip|(21000,30000)|4,4|Reset
+tip|(21000,30000)|4,11|null
+tip|(21000,30000)|7,-6|Clock
+tip|(21000,30000)|7,0|Clock
+tip|(21000,30000)|7,4|Clock
+tip|(21000,30000)|7,11|null
+tip|(21000,30000)|10,-6|Clock
+tip|(21000,30000)|10,0|Clock
+tip|(21000,30000)|10,4|Clock
+tip|(21000,30000)|10,11|null
+tip|(21000,30000)|13,-6|Clock
+tip|(21000,30000)|13,0|Write Enable
+tip|(21000,30000)|13,4|Clock
+tip|(21000,30000)|13,11|null
+tip|(21000,30000)|16,-6|null
+tip|(21000,30000)|16,0|Write Enable
+tip|(21000,30000)|16,4|Write Enable
+tip|(21000,30000)|16,11|null
+tip|(21000,30000)|19,-6|Write Enable
+tip|(21000,30000)|19,0|Write Enable
+tip|(21000,30000)|19,4|Write Enable
+tip|(21000,30000)|19,11|null
+tip|(21000,30000)|22,-6|Write Enable
+tip|(21000,30000)|22,0|Write Enable
+tip|(21000,30000)|22,4|Write Enable
+tip|(21000,30000)|22,11|null
+tip|(21000,30000)|25,-6|null
+tip|(21000,30000)|25,0|Write Enable
+tip|(21000,30000)|25,4|Write Enable
+tip|(21000,30000)|25,11|null
+tip|(21000,30000)|28,-6|null
+tip|(21000,30000)|28,0|Write Enable
+tip|(21000,30000)|28,4|null
+tip|(21000,30000)|28,11|null
+tip|(21000,30000)|31,-6|null
+tip|(21000,30000)|31,0|X Coordinate
+tip|(21000,30000)|31,4|null
+tip|(21000,30000)|31,11|null
+tip|(21000,30000)|34,-6|null
+tip|(21000,30000)|34,0|X Coordinate
+tip|(21000,30000)|34,4|null
+tip|(21000,30000)|34,11|null
+tip|(21000,30000)|37,-6|X Coordinate
+tip|(21000,30000)|37,0|X Coordinate
+tip|(21000,30000)|37,4|X Coordinate
+tip|(21000,30000)|37,11|null
+tip|(21000,30000)|40,-6|X Coordinate
+tip|(21000,30000)|40,0|X Coordinate
+tip|(21000,30000)|40,4|X Coordinate
+tip|(21000,30000)|40,11|null
+tip|(21000,30000)|43,-6|X Coordinate
+tip|(21000,30000)|43,0|Y Coordinate
+tip|(21000,30000)|43,4|X Coordinate
+tip|(21000,30000)|43,11|null
+tip|(21000,30000)|46,-6|null
+tip|(21000,30000)|46,0|Y Coordinate
+tip|(21000,30000)|46,4|Y Coordinate
+tip|(21000,30000)|46,11|null
+tip|(21000,30000)|49,-6|Y Coordinate
+tip|(21000,30000)|49,0|Y Coordinate
+tip|(21000,30000)|49,4|Y Coordinate
+tip|(21000,30000)|49,11|null
+tip|(21000,30000)|52,-6|Y Coordinate
+tip|(21000,30000)|52,0|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|52,4|Y Coordinate
+tip|(21000,30000)|52,11|null
+tip|(21000,30000)|55,-6|null
+tip|(21000,30000)|55,0|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|55,4|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|55,11|null
+tip|(21000,30000)|58,-6|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|58,0|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|58,4|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|58,11|null
+tip|(21000,30000)|61,-6|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|61,0|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|61,4|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|61,11|null
+tip|(21000,30000)|64,-6|null
+tip|(21000,30000)|64,0|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|64,4|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|64,11|null
+tip|(21000,30000)|67,-6|null
+tip|(21000,30000)|67,0|Data in 888 RGB (24 bit) format
+tip|(21000,30000)|67,4|null
+tip|(21000,30000)|67,11|null
+tip|(21000,30000)|70,-6|null
+tip|(21000,30000)|70,0|null
+tip|(21000,30000)|70,4|null
+tip|(21000,30000)|70,11|null
+geom|(26000,30000)|25970,29976,104,24|(26000,30000):1 (26010,30000):1 (26020,30000):1 (26040,30000):6 (26050,30000):3 (26060,30000):8 |cursor=No Cursor;reset=Asynchronous;color=VGA256 (8 bit);resolution=Custom;width=45;height=5;scale=2;
+tip|(26000,30000)|-8,-6|null
+tip|(26000,30000)|-8,0|Reset
+tip|(26000,30000)|-8,4|null
+tip|(26000,30000)|-8,11|null
+tip|(26000,30000)|-5,-6|null
+tip|(26000,30000)|-5,0|Reset
+tip|(26000,30000)|-5,4|Reset
+tip|(26000,30000)|-5,11|null
+tip|(26000,30000)|-2,-6|Reset
+tip|(26000,30000)|-2,0|Reset
+tip|(26000,30000)|-2,4|Reset
+tip|(26000,30000)|-2,11|null
+tip|(26000,30000)|1,-6|Reset
+tip|(26000,30000)|1,0|Clock
+tip|(26000,30000)|1,4|Reset
+tip|(26000,30000)|1,11|null
+tip|(26000,30000)|4,-6|null
+tip|(26000,30000)|4,0|Clock
+tip|(26000,30000)|4,4|Reset
+tip|(26000,30000)|4,11|null
+tip|(26000,30000)|7,-6|Clock
+tip|(26000,30000)|7,0|Clock
+tip|(26000,30000)|7,4|Clock
+tip|(26000,30000)|7,11|null
+tip|(26000,30000)|10,-6|Clock
+tip|(26000,30000)|10,0|Clock
+tip|(26000,30000)|10,4|Clock
+tip|(26000,30000)|10,11|null
+tip|(26000,30000)|13,-6|Clock
+tip|(26000,30000)|13,0|Write Enable
+tip|(26000,30000)|13,4|Clock
+tip|(26000,30000)|13,11|null
+tip|(26000,30000)|16,-6|null
+tip|(26000,30000)|16,0|Write Enable
+tip|(26000,30000)|16,4|Write Enable
+tip|(26000,30000)|16,11|null
+tip|(26000,30000)|19,-6|Write Enable
+tip|(26000,30000)|19,0|Write Enable
+tip|(26000,30000)|19,4|Write Enable
+tip|(26000,30000)|19,11|null
+tip|(26000,30000)|22,-6|Write Enable
+tip|(26000,30000)|22,0|Write Enable
+tip|(26000,30000)|22,4|Write Enable
+tip|(26000,30000)|22,11|null
+tip|(26000,30000)|25,-6|null
+tip|(26000,30000)|25,0|Write Enable
+tip|(26000,30000)|25,4|Write Enable
+tip|(26000,30000)|25,11|null
+tip|(26000,30000)|28,-6|null
+tip|(26000,30000)|28,0|Write Enable
+tip|(26000,30000)|28,4|null
+tip|(26000,30000)|28,11|null
+tip|(26000,30000)|31,-6|null
+tip|(26000,30000)|31,0|X Coordinate
+tip|(26000,30000)|31,4|null
+tip|(26000,30000)|31,11|null
+tip|(26000,30000)|34,-6|null
+tip|(26000,30000)|34,0|X Coordinate
+tip|(26000,30000)|34,4|null
+tip|(26000,30000)|34,11|null
+tip|(26000,30000)|37,-6|X Coordinate
+tip|(26000,30000)|37,0|X Coordinate
+tip|(26000,30000)|37,4|X Coordinate
+tip|(26000,30000)|37,11|null
+tip|(26000,30000)|40,-6|X Coordinate
+tip|(26000,30000)|40,0|X Coordinate
+tip|(26000,30000)|40,4|X Coordinate
+tip|(26000,30000)|40,11|null
+tip|(26000,30000)|43,-6|X Coordinate
+tip|(26000,30000)|43,0|Y Coordinate
+tip|(26000,30000)|43,4|X Coordinate
+tip|(26000,30000)|43,11|null
+tip|(26000,30000)|46,-6|null
+tip|(26000,30000)|46,0|Y Coordinate
+tip|(26000,30000)|46,4|Y Coordinate
+tip|(26000,30000)|46,11|null
+tip|(26000,30000)|49,-6|Y Coordinate
+tip|(26000,30000)|49,0|Y Coordinate
+tip|(26000,30000)|49,4|Y Coordinate
+tip|(26000,30000)|49,11|null
+tip|(26000,30000)|52,-6|Y Coordinate
+tip|(26000,30000)|52,0|Data in VGA256 (8 bit) format
+tip|(26000,30000)|52,4|Y Coordinate
+tip|(26000,30000)|52,11|null
+tip|(26000,30000)|55,-6|null
+tip|(26000,30000)|55,0|Data in VGA256 (8 bit) format
+tip|(26000,30000)|55,4|Data in VGA256 (8 bit) format
+tip|(26000,30000)|55,11|null
+tip|(26000,30000)|58,-6|Data in VGA256 (8 bit) format
+tip|(26000,30000)|58,0|Data in VGA256 (8 bit) format
+tip|(26000,30000)|58,4|Data in VGA256 (8 bit) format
+tip|(26000,30000)|58,11|null
+tip|(26000,30000)|61,-6|Data in VGA256 (8 bit) format
+tip|(26000,30000)|61,0|Data in VGA256 (8 bit) format
+tip|(26000,30000)|61,4|Data in VGA256 (8 bit) format
+tip|(26000,30000)|61,11|null
+tip|(26000,30000)|64,-6|null
+tip|(26000,30000)|64,0|Data in VGA256 (8 bit) format
+tip|(26000,30000)|64,4|Data in VGA256 (8 bit) format
+tip|(26000,30000)|64,11|null
+tip|(26000,30000)|67,-6|null
+tip|(26000,30000)|67,0|Data in VGA256 (8 bit) format
+tip|(26000,30000)|67,4|null
+tip|(26000,30000)|67,11|null
+tip|(26000,30000)|70,-6|null
+tip|(26000,30000)|70,0|null
+tip|(26000,30000)|70,4|null
+tip|(26000,30000)|70,11|null
+geom|(31000,30000)|30970,29978,526,22|(31000,30000):1 (31010,30000):1 (31020,30000):1 (31040,30000):7 (31050,30000):1 (31060,30000):7 |cursor=Blinking Dot;reset=Asynchronous;color=Atari 2600 (7 bit);resolution=Custom;width=128;height=2;scale=4;
+tip|(31000,30000)|-8,-6|null
+tip|(31000,30000)|-8,0|Reset
+tip|(31000,30000)|-8,4|null
+tip|(31000,30000)|-8,11|null
+tip|(31000,30000)|-5,-6|null
+tip|(31000,30000)|-5,0|Reset
+tip|(31000,30000)|-5,4|Reset
+tip|(31000,30000)|-5,11|null
+tip|(31000,30000)|-2,-6|Reset
+tip|(31000,30000)|-2,0|Reset
+tip|(31000,30000)|-2,4|Reset
+tip|(31000,30000)|-2,11|null
+tip|(31000,30000)|1,-6|Reset
+tip|(31000,30000)|1,0|Clock
+tip|(31000,30000)|1,4|Reset
+tip|(31000,30000)|1,11|null
+tip|(31000,30000)|4,-6|null
+tip|(31000,30000)|4,0|Clock
+tip|(31000,30000)|4,4|Reset
+tip|(31000,30000)|4,11|null
+tip|(31000,30000)|7,-6|Clock
+tip|(31000,30000)|7,0|Clock
+tip|(31000,30000)|7,4|Clock
+tip|(31000,30000)|7,11|null
+tip|(31000,30000)|10,-6|Clock
+tip|(31000,30000)|10,0|Clock
+tip|(31000,30000)|10,4|Clock
+tip|(31000,30000)|10,11|null
+tip|(31000,30000)|13,-6|Clock
+tip|(31000,30000)|13,0|Write Enable
+tip|(31000,30000)|13,4|Clock
+tip|(31000,30000)|13,11|null
+tip|(31000,30000)|16,-6|null
+tip|(31000,30000)|16,0|Write Enable
+tip|(31000,30000)|16,4|Write Enable
+tip|(31000,30000)|16,11|null
+tip|(31000,30000)|19,-6|Write Enable
+tip|(31000,30000)|19,0|Write Enable
+tip|(31000,30000)|19,4|Write Enable
+tip|(31000,30000)|19,11|null
+tip|(31000,30000)|22,-6|Write Enable
+tip|(31000,30000)|22,0|Write Enable
+tip|(31000,30000)|22,4|Write Enable
+tip|(31000,30000)|22,11|null
+tip|(31000,30000)|25,-6|null
+tip|(31000,30000)|25,0|Write Enable
+tip|(31000,30000)|25,4|Write Enable
+tip|(31000,30000)|25,11|null
+tip|(31000,30000)|28,-6|null
+tip|(31000,30000)|28,0|Write Enable
+tip|(31000,30000)|28,4|null
+tip|(31000,30000)|28,11|null
+tip|(31000,30000)|31,-6|null
+tip|(31000,30000)|31,0|X Coordinate
+tip|(31000,30000)|31,4|null
+tip|(31000,30000)|31,11|null
+tip|(31000,30000)|34,-6|null
+tip|(31000,30000)|34,0|X Coordinate
+tip|(31000,30000)|34,4|null
+tip|(31000,30000)|34,11|null
+tip|(31000,30000)|37,-6|X Coordinate
+tip|(31000,30000)|37,0|X Coordinate
+tip|(31000,30000)|37,4|X Coordinate
+tip|(31000,30000)|37,11|null
+tip|(31000,30000)|40,-6|X Coordinate
+tip|(31000,30000)|40,0|X Coordinate
+tip|(31000,30000)|40,4|X Coordinate
+tip|(31000,30000)|40,11|null
+tip|(31000,30000)|43,-6|X Coordinate
+tip|(31000,30000)|43,0|Y Coordinate
+tip|(31000,30000)|43,4|X Coordinate
+tip|(31000,30000)|43,11|null
+tip|(31000,30000)|46,-6|null
+tip|(31000,30000)|46,0|Y Coordinate
+tip|(31000,30000)|46,4|Y Coordinate
+tip|(31000,30000)|46,11|null
+tip|(31000,30000)|49,-6|Y Coordinate
+tip|(31000,30000)|49,0|Y Coordinate
+tip|(31000,30000)|49,4|Y Coordinate
+tip|(31000,30000)|49,11|null
+tip|(31000,30000)|52,-6|Y Coordinate
+tip|(31000,30000)|52,0|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|52,4|Y Coordinate
+tip|(31000,30000)|52,11|null
+tip|(31000,30000)|55,-6|null
+tip|(31000,30000)|55,0|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|55,4|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|55,11|null
+tip|(31000,30000)|58,-6|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|58,0|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|58,4|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|58,11|null
+tip|(31000,30000)|61,-6|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|61,0|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|61,4|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|61,11|null
+tip|(31000,30000)|64,-6|null
+tip|(31000,30000)|64,0|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|64,4|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|64,11|null
+tip|(31000,30000)|67,-6|null
+tip|(31000,30000)|67,0|Data in Atari 2600 (7 bit) format
+tip|(31000,30000)|67,4|null
+tip|(31000,30000)|67,11|null
+tip|(31000,30000)|70,-6|null
+tip|(31000,30000)|70,0|null
+tip|(31000,30000)|70,4|null
+tip|(31000,30000)|70,11|null
+geom|(36000,30000)|35970,29454,142,546|(36000,30000):1 (36010,30000):1 (36020,30000):1 (36040,30000):6 (36050,30000):9 (36060,30000):4 |cursor=No Cursor;reset=Synchronous;color=XTerm16 (4 bit);resolution=Custom;width=64;height=266;scale=2;
+tip|(36000,30000)|-8,-6|null
+tip|(36000,30000)|-8,0|Reset
+tip|(36000,30000)|-8,4|null
+tip|(36000,30000)|-8,11|null
+tip|(36000,30000)|-5,-6|null
+tip|(36000,30000)|-5,0|Reset
+tip|(36000,30000)|-5,4|Reset
+tip|(36000,30000)|-5,11|null
+tip|(36000,30000)|-2,-6|Reset
+tip|(36000,30000)|-2,0|Reset
+tip|(36000,30000)|-2,4|Reset
+tip|(36000,30000)|-2,11|null
+tip|(36000,30000)|1,-6|Reset
+tip|(36000,30000)|1,0|Clock
+tip|(36000,30000)|1,4|Reset
+tip|(36000,30000)|1,11|null
+tip|(36000,30000)|4,-6|null
+tip|(36000,30000)|4,0|Clock
+tip|(36000,30000)|4,4|Reset
+tip|(36000,30000)|4,11|null
+tip|(36000,30000)|7,-6|Clock
+tip|(36000,30000)|7,0|Clock
+tip|(36000,30000)|7,4|Clock
+tip|(36000,30000)|7,11|null
+tip|(36000,30000)|10,-6|Clock
+tip|(36000,30000)|10,0|Clock
+tip|(36000,30000)|10,4|Clock
+tip|(36000,30000)|10,11|null
+tip|(36000,30000)|13,-6|Clock
+tip|(36000,30000)|13,0|Write Enable
+tip|(36000,30000)|13,4|Clock
+tip|(36000,30000)|13,11|null
+tip|(36000,30000)|16,-6|null
+tip|(36000,30000)|16,0|Write Enable
+tip|(36000,30000)|16,4|Write Enable
+tip|(36000,30000)|16,11|null
+tip|(36000,30000)|19,-6|Write Enable
+tip|(36000,30000)|19,0|Write Enable
+tip|(36000,30000)|19,4|Write Enable
+tip|(36000,30000)|19,11|null
+tip|(36000,30000)|22,-6|Write Enable
+tip|(36000,30000)|22,0|Write Enable
+tip|(36000,30000)|22,4|Write Enable
+tip|(36000,30000)|22,11|null
+tip|(36000,30000)|25,-6|null
+tip|(36000,30000)|25,0|Write Enable
+tip|(36000,30000)|25,4|Write Enable
+tip|(36000,30000)|25,11|null
+tip|(36000,30000)|28,-6|null
+tip|(36000,30000)|28,0|Write Enable
+tip|(36000,30000)|28,4|null
+tip|(36000,30000)|28,11|null
+tip|(36000,30000)|31,-6|null
+tip|(36000,30000)|31,0|X Coordinate
+tip|(36000,30000)|31,4|null
+tip|(36000,30000)|31,11|null
+tip|(36000,30000)|34,-6|null
+tip|(36000,30000)|34,0|X Coordinate
+tip|(36000,30000)|34,4|null
+tip|(36000,30000)|34,11|null
+tip|(36000,30000)|37,-6|X Coordinate
+tip|(36000,30000)|37,0|X Coordinate
+tip|(36000,30000)|37,4|X Coordinate
+tip|(36000,30000)|37,11|null
+tip|(36000,30000)|40,-6|X Coordinate
+tip|(36000,30000)|40,0|X Coordinate
+tip|(36000,30000)|40,4|X Coordinate
+tip|(36000,30000)|40,11|null
+tip|(36000,30000)|43,-6|X Coordinate
+tip|(36000,30000)|43,0|Y Coordinate
+tip|(36000,30000)|43,4|X Coordinate
+tip|(36000,30000)|43,11|null
+tip|(36000,30000)|46,-6|null
+tip|(36000,30000)|46,0|Y Coordinate
+tip|(36000,30000)|46,4|Y Coordinate
+tip|(36000,30000)|46,11|null
+tip|(36000,30000)|49,-6|Y Coordinate
+tip|(36000,30000)|49,0|Y Coordinate
+tip|(36000,30000)|49,4|Y Coordinate
+tip|(36000,30000)|49,11|null
+tip|(36000,30000)|52,-6|Y Coordinate
+tip|(36000,30000)|52,0|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|52,4|Y Coordinate
+tip|(36000,30000)|52,11|null
+tip|(36000,30000)|55,-6|null
+tip|(36000,30000)|55,0|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|55,4|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|55,11|null
+tip|(36000,30000)|58,-6|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|58,0|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|58,4|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|58,11|null
+tip|(36000,30000)|61,-6|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|61,0|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|61,4|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|61,11|null
+tip|(36000,30000)|64,-6|null
+tip|(36000,30000)|64,0|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|64,4|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|64,11|null
+tip|(36000,30000)|67,-6|null
+tip|(36000,30000)|67,0|Data in XTerm16 (4 bit) format
+tip|(36000,30000)|67,4|null
+tip|(36000,30000)|67,11|null
+tip|(36000,30000)|70,-6|null
+tip|(36000,30000)|70,0|null
+tip|(36000,30000)|70,4|null
+tip|(36000,30000)|70,11|null

@@ -9,7 +9,7 @@
 
 use cairo::{Context, FontSlant, FontWeight, LineCap, LineJoin};
 use logisim_core::awt::Rectangle;
-use logisim_core::gfx::{Color, Font, GeneralPath, Graphics, Seg};
+use logisim_core::gfx::{Color, Font, GeneralPath, Graphics, PixelImage, Seg};
 use std::cell::Cell;
 
 /// `Ellipse2D` control value: kappa = 0.5522847498307933.
@@ -525,6 +525,29 @@ impl Graphics for CairoGraphics<'_> {
         }
         let _ = self.cr.restore();
     }
+    fn draw_pixels(&mut self, img: &PixelImage, x: i32, y: i32, w: i32, h: i32) {
+        let (iw, ih) = (img.width(), img.height());
+        if iw <= 0 || ih <= 0 || w <= 0 || h <= 0 {
+            return;
+        }
+        let Some(surface) = cached_pixels(img) else {
+            return;
+        };
+        let _ = self.cr.save();
+        self.cr
+            .rectangle(f64::from(x), f64::from(y), f64::from(w), f64::from(h));
+        self.cr.clip();
+        self.cr.translate(f64::from(x), f64::from(y));
+        self.cr
+            .scale(f64::from(w) / f64::from(iw), f64::from(h) / f64::from(ih));
+        if self.cr.set_source_surface(&surface, 0.0, 0.0).is_ok() {
+            // `drawImage` without interpolation hints: nearest neighbour
+            self.cr.source().set_filter(cairo::Filter::Nearest);
+            self.cr.source().set_extend(cairo::Extend::Pad);
+            let _ = self.cr.paint();
+        }
+        let _ = self.cr.restore();
+    }
     fn clip_rect(&mut self, x: i32, y: i32, w: i32, h: i32) {
         self.cr
             .rectangle(f64::from(x), f64::from(y), f64::from(w), f64::from(h));
@@ -582,6 +605,95 @@ impl Graphics for CairoGraphics<'_> {
 thread_local! {
     static IMAGES: std::cell::RefCell<std::collections::HashMap<String, Option<cairo::ImageSurface>>> =
         std::cell::RefCell::new(std::collections::HashMap::new());
+}
+
+/// A Cairo copy of a [`PixelImage`] and the band versions it holds.
+struct PixelCache {
+    surface: cairo::ImageSurface,
+    versions: Vec<u64>,
+    used: u64,
+}
+
+thread_local! {
+    static PIXELS: std::cell::RefCell<(u64, std::collections::HashMap<u64, PixelCache>)> =
+        std::cell::RefCell::new((0, std::collections::HashMap::new()));
+}
+
+/// Most cached video surfaces kept (least recently drawn ones are dropped).
+const PIXEL_CACHE_MAX: usize = 16;
+
+/// The cached surface of `img`, with only the bands whose version changed copied in
+/// (a 1920x1080 screen is not re-uploaded every frame).
+fn cached_pixels(img: &PixelImage) -> Option<cairo::ImageSurface> {
+    PIXELS.with(|cell| {
+        let (clock, map) = &mut *cell.borrow_mut();
+        *clock += 1;
+        let (w, h) = (img.width(), img.height());
+        let fresh = map
+            .get(&img.id())
+            .is_none_or(|c| c.surface.width() != w || c.surface.height() != h);
+        if fresh {
+            if map.len() >= PIXEL_CACHE_MAX {
+                if let Some(old) = map.iter().min_by_key(|(_, c)| c.used).map(|(k, _)| *k) {
+                    map.remove(&old);
+                }
+            }
+            let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, w, h).ok()?;
+            map.insert(
+                img.id(),
+                PixelCache {
+                    surface,
+                    versions: vec![0; img.band_count()],
+                    used: 0,
+                },
+            );
+        }
+        let c = map.get_mut(&img.id())?;
+        c.used = *clock;
+        let stale: Vec<usize> = (0..img.band_count())
+            .filter(|&i| c.versions[i] != img.band(i).0)
+            .collect();
+        if !stale.is_empty() {
+            c.surface.flush();
+            if !copy_bands(&mut c.surface, img, &stale) {
+                // still referenced elsewhere (e.g. a printing surface): use a new one
+                let mut s = cairo::ImageSurface::create(cairo::Format::ARgb32, w, h).ok()?;
+                let all: Vec<usize> = (0..img.band_count()).collect();
+                if !copy_bands(&mut s, img, &all) {
+                    return None;
+                }
+                c.surface = s;
+                c.versions = (0..img.band_count()).map(|i| img.band(i).0).collect();
+            }
+            c.surface.mark_dirty();
+            for &i in &stale {
+                c.versions[i] = img.band(i).0;
+            }
+        }
+        Some(c.surface.clone())
+    })
+}
+
+/// Copies bands `which` of `img` into `surface` (false when the surface data is not exclusive).
+fn copy_bands(surface: &mut cairo::ImageSurface, img: &PixelImage, which: &[usize]) -> bool {
+    let w = img.width() as usize;
+    let stride = surface.stride() as usize;
+    let Ok(mut data) = surface.data() else {
+        return false;
+    };
+    let rows = logisim_core::gfx::PIXEL_BAND_ROWS as usize;
+    for &i in which {
+        let (_, px) = img.band(i);
+        for (r, row) in px.chunks(w).enumerate() {
+            let off = (i * rows + r) * stride;
+            let dst = &mut data[off..off + 4 * w];
+            for (d, p) in dst.as_chunks_mut::<4>().0.iter_mut().zip(row) {
+                // opaque ARGB: premultiplied ARGB32 holds the same value
+                d.copy_from_slice(&p.to_ne_bytes());
+            }
+        }
+    }
+    true
 }
 
 /// Decodes (PNG, JPEG, GIF) and caches the image behind `source` (`ImageUtil.loadBufferedImage`).

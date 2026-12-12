@@ -26,7 +26,113 @@ use crate::data::{BitWidth, Location, Value};
 use crate::sim::{IoData, PinState, Simulation};
 use crate::std::{gates, memory, plexers, register, wiring};
 
+mod native;
+
 const NO: u32 = u32::MAX;
+
+/// A driver slot that drives nothing (`BusConnection.drivenValue == null`). Driver slots are
+/// plain `Value`s (not `Option`) so the native engine (`native.rs`) can share them.
+pub(crate) const NONE: Value = Value::create_unsafe_const(-1, 0, 0, 0);
+
+#[inline]
+fn dopt(v: Value) -> Option<Value> {
+    if v.width() < 0 {
+        None
+    } else {
+        Some(v)
+    }
+}
+
+#[inline]
+fn from_opt(v: Option<Value>) -> Value {
+    v.unwrap_or(NONE)
+}
+
+/// `Value.equal(drivenValue, v)` on a driver slot.
+#[inline]
+fn drv_equal(d: Value, v: Value) -> bool {
+    Value::equal(dopt(d), Some(v))
+}
+
+/// Pending driven values by time (`Propagator`'s event queue) as a timing wheel: events due
+/// within `WHEEL` instants go to the bucket of their time, later ones to `far` (in insertion
+/// order; for one instant they always precede the bucket's events, which were queued later).
+#[derive(Clone, Debug)]
+pub(crate) struct Wheel {
+    buckets: Vec<Vec<(u32, Value)>>,
+    count: usize,
+    far: Vec<(u64, u32, Value)>,
+    spare: Vec<(u32, Value)>,
+}
+
+pub(crate) const WHEEL: u64 = 256;
+
+impl Default for Wheel {
+    fn default() -> Self {
+        Wheel {
+            buckets: vec![Vec::new(); WHEEL as usize],
+            count: 0,
+            far: Vec::new(),
+            spare: Vec::new(),
+        }
+    }
+}
+
+impl Wheel {
+    #[inline]
+    fn push(&mut self, now: u64, at: u64, slot: u32, v: Value) {
+        if at - now < WHEEL {
+            self.buckets[(at % WHEEL) as usize].push((slot, v));
+            self.count += 1;
+        } else {
+            self.far.push((at, slot, v));
+        }
+    }
+
+    /// The time of the next pending events, after `now`.
+    fn next_time(&self, now: u64) -> Option<u64> {
+        let mut best = None;
+        if self.count > 0 {
+            for t in now + 1..now + WHEEL {
+                if !self.buckets[(t % WHEEL) as usize].is_empty() {
+                    best = Some(t);
+                    break;
+                }
+            }
+        }
+        for &(t, _, _) in &self.far {
+            if best.is_none_or(|b| t < b) {
+                best = Some(t);
+            }
+        }
+        best
+    }
+
+    /// Takes the events due at `t` (in queue order) into `list`.
+    fn take(&mut self, t: u64, list: &mut Vec<(u32, Value)>) {
+        list.clear();
+        if !self.far.is_empty() {
+            list.extend(
+                self.far
+                    .iter()
+                    .filter(|e| e.0 == t)
+                    .map(|&(_, s, v)| (s, v)),
+            );
+            self.far.retain(|e| e.0 != t);
+        }
+        let b = &mut self.buckets[(t % WHEEL) as usize];
+        self.count -= b.len();
+        list.append(b);
+    }
+
+    fn clear(&mut self) {
+        for b in self.buckets.iter_mut() {
+            b.clear();
+        }
+        self.count = 0;
+        self.far.clear();
+    }
+}
 
 /// Why a circuit cannot run in fast mode.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -66,6 +172,8 @@ enum St {
     Mat(Box<crate::std::dotmatrix::MatrixState>),
     Rng(Box<crate::std::random::RandomData>),
     Kbd(Box<crate::std::tty::KeyboardData>),
+    /// RGB Video / Buffered RGB Video (`Simulation.videos`).
+    Video(Box<crate::std::video::VideoState>),
     Clock(Value),
     /// An input pin; `child` = it is driven from the parent's subcircuit port (`ins[0]`).
     Pin {
@@ -140,7 +248,7 @@ struct Thread {
 struct Wires {
     nets: Vec<Net>,
     /// Driven value per bus connection (`BusConnection.drivenValue`), in connection order.
-    drv: Vec<Option<Value>>,
+    drv: Vec<Value>,
     slot_net: Vec<u32>,
     local: Vec<Value>,
     val: Vec<Value>,
@@ -179,7 +287,7 @@ impl Wires {
         let mut only: Option<Value> = None;
         let mut count = 0;
         for &k in slots {
-            if let Some(d) = self.drv[k as usize] {
+            if let Some(d) = dopt(self.drv[k as usize]) {
                 count += 1;
                 only = Some(d);
             }
@@ -198,7 +306,7 @@ impl Wires {
         self.scratch.extend(
             slots
                 .iter()
-                .map(|k| drv[*k as usize])
+                .map(|k| dopt(drv[*k as usize]))
                 .filter(|d| d.is_some()),
         );
         Value::combine_like_widths(net.width, &self.scratch)
@@ -321,10 +429,10 @@ fn drive(w: &mut Wires, s: &mut Sched, slot: u32, v: Value) {
     if w.nets[n].width <= 0 {
         return;
     }
-    if Value::equal(w.drv[slot], Some(v)) {
+    if drv_equal(w.drv[slot], v) {
         return;
     }
-    w.drv[slot] = Some(v);
+    w.drv[slot] = v;
     update_net(w, s, n);
 }
 
@@ -427,8 +535,7 @@ pub struct FastSim {
     cyclic: Vec<bool>,
     /// Pending driven values by time (`Propagator`'s event queue), recycled buffers, the
     /// current time and the number of pending events per driver slot.
-    events: std::collections::BTreeMap<u64, Vec<(u32, Value)>>,
-    spare: Vec<Vec<(u32, Value)>>,
+    events: Wheel,
     now: u64,
     queued: Vec<u32>,
     /// Strongly connected component of each combinational op (`u32::MAX` for sequential ops).
@@ -442,8 +549,11 @@ pub struct FastSim {
     oscillating: bool,
     options: crate::sim::SimOptions,
     out: Vec<(usize, Value, i32)>,
+    buf: Vec<Value>,
     /// Statistics: evaluated ops since construction.
     evals: u64,
+    /// Native compiled mode (`native.rs`), when enabled.
+    native: Option<Box<native::Native>>,
 }
 
 fn sub_target<'a>(
@@ -491,6 +601,7 @@ fn is_seq(k: &Kind) -> bool {
             | Kind::Random(_)
             | Kind::Keyboard(_)
             | Kind::Telnet(_)
+            | Kind::Video(_)
     )
 }
 
@@ -556,7 +667,7 @@ impl<'a> Builder<'a> {
             for bc in &vb.conns {
                 let slot = w.drv.len() as u32;
                 self.slot_of.entry((inst, bc.comp, bc.loc)).or_insert(slot);
-                w.drv.push(bc.driven);
+                w.drv.push(from_opt(bc.driven));
                 w.slot_net.push(net_base + bi as u32);
             }
             let thr0 = w.net_thr.len() as u32;
@@ -806,6 +917,12 @@ impl<'a> Builder<'a> {
                         .unwrap_or_else(|| crate::std::tty::KeyboardData::new(a.buflen)),
                 )),
                 Kind::Telnet(_) => St::Telnet(st.telnets.get(&comp.id).cloned()),
+                Kind::Video(a) => St::Video(Box::new(
+                    st.videos
+                        .get(&comp.id)
+                        .cloned()
+                        .unwrap_or_else(|| crate::std::video::VideoState::for_attrs(a)),
+                )),
                 // POR runs on a wall-clock timer: not modelled.
                 Kind::Por(_) => {
                     return Err(Unsupported(format!(
@@ -959,8 +1076,21 @@ fn comparator_fast(
     ))
 }
 
+thread_local! {
+    /// Reused output list for the components whose propagate appends (port, value) pairs.
+    static SCRATCH: std::cell::RefCell<Vec<(usize, Value)>> =
+        const { std::cell::RefCell::new(Vec::new()) };
+}
+
 /// Evaluates one op on the current net values; outputs go to `out` as (port, value).
-fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, Value, i32)>) {
+fn eval_op(
+    op: &mut Op,
+    w: &Wires,
+    tick: i32,
+    gue: bool,
+    out: &mut Vec<(usize, Value, i32)>,
+    buf: &mut Vec<Value>,
+) {
     let Op {
         kind,
         st,
@@ -1010,7 +1140,7 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
                     *p = Some(w.get(ins[i]));
                 }
             }
-            out.push((0, gates::propagate(*k, a, pv, gue), gates::DELAY));
+            out.push((0, gates::propagate_with(*k, a, pv, gue, buf), gates::DELAY));
         }
         (Kind::Not(a), _) => out.push((0, gates::not_propagate(a, rd(1), gue), gates::DELAY)),
         (Kind::Buffer(a), _) => out.push((
@@ -1031,13 +1161,15 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
                 gates::DELAY,
             ));
         }
-        (Kind::Plexer(k, a), _) => {
-            out.extend(
-                plexers::propagate(*k, a, &rd, connected[0])
-                    .into_iter()
-                    .map(|(i, v)| (i, v, plexers::DELAY)),
-            );
+        (Kind::Plexer(plexers::PlexKind::Mux, a), _) => {
+            let (p, v) = plexers::mux_output(a, &rd, connected[0]);
+            out.push((p, v, plexers::DELAY));
         }
+        (Kind::Plexer(k, a), _) => SCRATCH.with_borrow_mut(|outs| {
+            outs.clear();
+            plexers::propagate_into(*k, a, &rd, connected[0], outs);
+            out.extend(outs.iter().map(|&(i, v)| (i, v, plexers::DELAY)));
+        }),
         (Kind::Extender(a), _) => {
             let extra = if a.ty == crate::std::misc::ExtType::Input {
                 Some(rd(2))
@@ -1066,8 +1198,16 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
             out.push((EQ, eq, d));
             out.push((LT, lt, d));
         }
+        (Kind::Arith(crate::std::arith::ArithKind::Adder, a), _) => {
+            // `arith::propagate` (Adder) without its result vector
+            use crate::std::arith::{C_IN, C_OUT, IN0, IN1, OUT};
+            let (sum, cout) = crate::std::arith::compute_sum(a.width, rd(IN0), rd(IN1), rd(C_IN));
+            let delay = a.width.width() + 2;
+            out.push((OUT, sum, delay));
+            out.push((C_OUT, cout, delay));
+        }
         (Kind::Fp(k, a), _) => out.extend(crate::std::fparith::propagate(*k, a, &rd)),
-        (Kind::Arith(k, a), _) => out.extend(crate::std::arith::propagate(*k, a, &rd)),
+        (Kind::Arith(k, a), _) => crate::std::arith::propagate_into(*k, a, &rd, out),
         (Kind::BitAdder(a), _) => {
             let (v, d) = crate::std::arith::bit_adder_propagate(a, &rd);
             out.push((0, v, d));
@@ -1146,8 +1286,8 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
             } else if preset == Value::TRUE {
                 *cur = Value::TRUE;
             } else if triggered {
-                let inputs: Vec<Value> = (0..n).map(rd).collect();
-                let new_val = k.compute_value(&inputs, *cur);
+                let inputs = [rd(0), if n > 1 { rd(1) } else { Value::NIL }];
+                let new_val = k.compute_value(&inputs[..n], *cur);
                 if new_val == Value::TRUE || new_val == Value::FALSE {
                     *cur = new_val;
                 }
@@ -1157,17 +1297,18 @@ fn eval_op(op: &mut Op, w: &Wires, tick: i32, gue: bool, out: &mut Vec<(usize, V
         }
         (Kind::Ram(a) | Kind::Rom(a), St::Mem(m)) => {
             m.sync_dimensions(a);
-            let outs = if a.is_rom {
-                crate::std::ram::propagate_rom(a, m, &rd)
-            } else {
-                crate::std::ram::propagate_ram(a, m, &rd)
-            };
-            out.extend(
-                outs.into_iter()
-                    .map(|(i, v)| (i, v, crate::std::ram::DELAY)),
-            );
+            SCRATCH.with_borrow_mut(|outs| {
+                outs.clear();
+                if a.is_rom {
+                    crate::std::ram::propagate_rom_into(a, m, &rd, outs);
+                } else {
+                    crate::std::ram::propagate_ram_into(a, m, &rd, outs);
+                }
+                out.extend(outs.iter().map(|&(i, v)| (i, v, crate::std::ram::DELAY)));
+            });
         }
         (Kind::Tty(a), St::Tty(t)) => crate::std::tty::tty_propagate(a, t, &rd),
+        (Kind::Video(a), St::Video(v)) => crate::std::video::propagate(a, v, &rd),
         (Kind::ShiftReg(a), St::Shift(d)) => out.extend(
             crate::std::shiftreg::propagate(a, d, &rd)
                 .into_iter()
@@ -1413,7 +1554,7 @@ impl FastSim {
             }
         }
         for (k, d) in self.w.drv.iter().enumerate() {
-            if d.is_some() {
+            if dopt(*d).is_some() {
                 drivable[k] = true;
             }
         }
@@ -1558,6 +1699,10 @@ impl FastSim {
             let i = self.clocks[k];
             let op = &mut self.ops[i as usize];
             if let (Kind::Clock(a), St::Clock(s)) = (&op.kind, &mut op.st) {
+                let s = match self.native.as_mut() {
+                    Some(n) if n.owner[i as usize] => &mut n.st[2 * i as usize],
+                    _ => s,
+                };
                 if wiring::clock_update_tick(s, ticks, a) {
                     self.s.mark(i);
                 }
@@ -1581,10 +1726,14 @@ impl FastSim {
             }
         }
         self.telnet_poll();
+        self.oscillating = false;
+        if self.native.is_some() {
+            // SAFETY: `self` is exclusively borrowed for the whole call
+            return unsafe { native::propagate(self) };
+        }
         let before = self.evals;
         let limit = self.options.sim_limit.max(1) as u32;
         let gue = self.options.gate_undefined_error;
-        self.oscillating = false;
         let mut steps = 0u32;
         loop {
             // every component whose inputs changed samples now and schedules its outputs
@@ -1592,34 +1741,39 @@ impl FastSim {
                 self.evals += 1;
                 self.out.clear();
                 let op = &mut self.ops[i as usize];
-                eval_op(op, &self.w, self.tick_count, gue, &mut self.out);
+                eval_op(
+                    op,
+                    &self.w,
+                    self.tick_count,
+                    gue,
+                    &mut self.out,
+                    &mut self.buf,
+                );
                 for &(p, v, delay) in &self.out {
                     let slot = op.outs.get(p).copied().unwrap_or(NO);
                     if slot == NO {
                         continue;
                     }
                     // nothing would change: no event needed
-                    if self.queued[slot as usize] == 0
-                        && Value::equal(self.w.drv[slot as usize], Some(v))
-                    {
+                    if self.queued[slot as usize] == 0 && drv_equal(self.w.drv[slot as usize], v) {
                         continue;
                     }
                     self.queued[slot as usize] += 1;
                     // `CircuitState.setValue`: a delay of 0 becomes 1
                     let at = self.now + delay.max(1) as u64;
-                    self.events
-                        .entry(at)
-                        .or_insert_with(|| self.spare.pop().unwrap_or_default())
-                        .push((slot, v));
+                    self.events.push(self.now, at, slot, v);
                 }
             }
             // the next instant: apply all its values together
-            let Some((time, mut list)) = self.events.pop_first() else {
+            let Some(time) = self.events.next_time(self.now) else {
                 break;
             };
+            let mut list = std::mem::take(&mut self.events.spare);
+            self.events.take(time, &mut list);
             self.now = time;
             steps += 1;
             if steps > limit {
+                self.events.spare = list;
                 self.oscillate();
                 return true;
             }
@@ -1628,7 +1782,7 @@ impl FastSim {
                 drive(&mut self.w, &mut self.s, slot, v);
             }
             list.clear();
-            self.spare.push(list);
+            self.events.spare = list;
         }
         self.evals > before
     }
@@ -1642,6 +1796,16 @@ impl FastSim {
     fn drop_events(&mut self) {
         self.events.clear();
         self.queued.iter_mut().for_each(|q| *q = 0);
+    }
+
+    /// The state of op `i` (native mode keeps some of it on the C side).
+    fn live_st(&self, i: usize) -> std::borrow::Cow<'_, St> {
+        match self.native.as_ref() {
+            Some(n) if n.owner[i] => {
+                std::borrow::Cow::Owned(native::live_state(n, i, &self.ops[i]))
+            }
+            _ => std::borrow::Cow::Borrowed(&self.ops[i].st),
+        }
     }
 
     fn inst(&self, path: &[u32]) -> Option<&Instance> {
@@ -1669,7 +1833,8 @@ impl FastSim {
 
     /// The stored value of a Register / Counter, like `Simulation::register_value`.
     pub fn register_value(&self, path: &[u32], id: u32) -> Option<Value> {
-        match &self.op(path, id)?.st {
+        let i = *self.op_of.get(&(*self.inst_of_path.get(path)?, id))? as usize;
+        match &*self.live_st(i) {
             St::Ff(s) => s.map(|(v, _)| v),
             St::FlipFlop(v, _) => Some(*v),
             _ => None,
@@ -1692,6 +1857,14 @@ impl FastSim {
         }
     }
 
+    /// RGB Video state, like `Simulation::video_state`.
+    pub fn video_state(&self, path: &[u32], id: u32) -> Option<&crate::std::video::VideoState> {
+        match &self.op(path, id)?.st {
+            St::Video(v) => Some(v),
+            _ => None,
+        }
+    }
+
     /// The Poke tool on an input pin of the root circuit (`Simulation::poke_pin`).
     pub fn poke_pin(&mut self, id: u32, v: Value) -> bool {
         let Some(&i) = self.op_of.get(&(0, id)) else {
@@ -1703,6 +1876,11 @@ impl FastSim {
         } = &mut self.ops[i as usize].st
         {
             state.intended = v;
+            if let Some(n) = self.native.as_mut() {
+                if n.owner[i as usize] {
+                    n.st[2 * i as usize] = v;
+                }
+            }
             self.s.mark(i);
             return true;
         }
@@ -1729,7 +1907,7 @@ impl FastSim {
             for (bi, vb) in ws.buses.iter().enumerate() {
                 let net = &self.w.nets[(inst.net_base as usize) + bi];
                 for (k, bc) in vb.conns.iter().enumerate() {
-                    self.w.drv[net.conn0 as usize + k] = bc.driven;
+                    self.w.drv[net.conn0 as usize + k] = from_opt(bc.driven);
                 }
                 self.w.val[(inst.net_base as usize) + bi] = vb.bus_val.unwrap_or(Value::NIL);
             }
@@ -1762,6 +1940,11 @@ impl FastSim {
                 (_, St::Tty(t)) => {
                     if let Some(x) = st.ttys.get(&id) {
                         **t = x.clone();
+                    }
+                }
+                (_, St::Video(v)) => {
+                    if let Some(x) = st.videos.get(&id) {
+                        **v = x.clone();
                     }
                 }
                 (_, St::Shift(d)) => {
@@ -1804,6 +1987,9 @@ impl FastSim {
                 _ => {}
             }
         }
+        if let Some(n) = self.native.as_mut() {
+            native::push_state(n, &self.ops);
+        }
         self.load_values();
         // pokes made through the `Simulation` leave dirty components behind: run them here
         self.mark_dirty_from(sim);
@@ -1845,7 +2031,7 @@ impl FastSim {
                 let net = &self.w.nets[n];
                 vb.driving.clear();
                 for (k, bc) in vb.conns.iter_mut().enumerate() {
-                    bc.driven = self.w.drv[net.conn0 as usize + k];
+                    bc.driven = dopt(self.w.drv[net.conn0 as usize + k]);
                     if bc.driven.is_some() {
                         vb.driving.push(k as u32);
                     }
@@ -1859,13 +2045,21 @@ impl FastSim {
             }
             ws.num_dirty = 0;
         }
-        for op in &self.ops {
+        for (i, op) in self.ops.iter().enumerate() {
             let path = &self.instances[op.inst as usize].path;
             let Some(st) = state_at_mut(sim, path) else {
                 continue;
             };
             let id = op.comp;
-            match &op.st {
+            let live;
+            let op_st = match self.native.as_ref() {
+                Some(n) if n.owner[i] => {
+                    live = native::live_state(n, i, op);
+                    &live
+                }
+                _ => &op.st,
+            };
+            match op_st {
                 St::None | St::SubOut => {
                     if matches!(op.kind, Kind::Rtc(_)) {
                         st.rtcs.insert(id);
@@ -1891,6 +2085,9 @@ impl FastSim {
                 }
                 St::Tty(t) => {
                     st.ttys.insert(id, (**t).clone());
+                }
+                St::Video(v) => {
+                    st.videos.insert(id, (**v).clone());
                 }
                 St::Shift(d) => {
                     st.srs.insert(id, (**d).clone());
@@ -1997,7 +2194,6 @@ fn empty_fast() -> FastSim {
         s: Sched::default(),
         cyclic: Vec::new(),
         events: Default::default(),
-        spare: Vec::new(),
         now: 0,
         queued: Vec::new(),
         scc: Vec::new(),
@@ -2010,7 +2206,9 @@ fn empty_fast() -> FastSim {
         oscillating: false,
         options: Default::default(),
         out: Vec::new(),
+        buf: Vec::new(),
         evals: 0,
+        native: None,
     }
 }
 

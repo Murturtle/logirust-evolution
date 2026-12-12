@@ -405,6 +405,19 @@ pub fn propagate(
     port: &dyn Fn(usize) -> Value,
     enable_connected: bool,
 ) -> Vec<(usize, Value)> {
+    let mut out = Vec::new();
+    propagate_into(kind, a, port, enable_connected, &mut out);
+    out
+}
+
+/// [`propagate`] appending to `out` (no allocation per call; fast mode).
+pub fn propagate_into(
+    kind: PlexKind,
+    a: &PlexerAttributes,
+    port: &dyn Fn(usize) -> Value,
+    enable_connected: bool,
+    out: &mut Vec<(usize, Value)>,
+) {
     let inputs = a.inputs() as usize;
     let enable = a.enable;
     let data = if kind == PlexKind::Decoder {
@@ -418,36 +431,7 @@ pub fn propagate(
         Value::TRUE
     };
     match kind {
-        PlexKind::Mux => {
-            let out;
-            if en == Value::FALSE {
-                let base = if a.disabled_zero {
-                    Value::FALSE
-                } else {
-                    Value::UNKNOWN
-                };
-                out = Value::repeat(base, data.width());
-            } else if en == Value::ERROR && enable_connected {
-                out = Value::create_error(data);
-            } else {
-                let sel = port(inputs);
-                if sel.is_fully_defined() {
-                    let idx = sel.to_long_value() as i32;
-                    // Java would throw ArrayIndexOutOfBounds for a select value wider than the
-                    // attribute (mismatched widths); the port read is clamped instead.
-                    out = if idx >= 0 && (idx as usize) < inputs {
-                        port(idx as usize)
-                    } else {
-                        Value::create_error(data)
-                    };
-                } else if sel.is_error_value() {
-                    out = Value::create_error(data);
-                } else {
-                    out = Value::create_unknown(data);
-                }
-            }
-            vec![(inputs + if enable { 2 } else { 1 }, out)]
-        }
+        PlexKind::Mux => out.push(mux_output(a, port, enable_connected)),
         PlexKind::Demux | PlexKind::Decoder => {
             let mut others = if kind == PlexKind::Decoder {
                 if a.tristate {
@@ -461,7 +445,7 @@ pub fn propagate(
                 Value::create_known(data, 0)
             };
             let mut out_index: i32 = -1;
-            let mut out: Option<Value> = None;
+            let mut sel_out: Option<Value> = None;
             if en == Value::FALSE {
                 let base = if a.disabled_zero {
                     Value::FALSE
@@ -475,7 +459,7 @@ pub fn propagate(
                 let sel = port(inputs);
                 if sel.is_fully_defined() {
                     out_index = sel.to_long_value() as i32;
-                    out = Some(if kind == PlexKind::Decoder {
+                    sel_out = Some(if kind == PlexKind::Decoder {
                         Value::TRUE
                     } else {
                         port(inputs + if enable { 2 } else { 1 })
@@ -486,18 +470,60 @@ pub fn propagate(
                     others = Value::create_unknown(data);
                 }
             }
-            (0..inputs)
-                .map(|i| {
-                    let v = if i as i32 == out_index {
-                        out.unwrap()
-                    } else {
-                        others
-                    };
-                    (i, v)
-                })
-                .collect()
+            for i in 0..inputs {
+                let v = if i as i32 == out_index {
+                    sel_out.unwrap()
+                } else {
+                    others
+                };
+                out.push((i, v));
+            }
         }
     }
+}
+
+/// The Multiplexer branch of [`propagate`]: (output port, value), without allocating.
+pub fn mux_output(
+    a: &PlexerAttributes,
+    port: &dyn Fn(usize) -> Value,
+    enable_connected: bool,
+) -> (usize, Value) {
+    let inputs = a.inputs() as usize;
+    let enable = a.enable;
+    let data = a.width;
+    let en = if enable {
+        port(inputs + 1)
+    } else {
+        Value::TRUE
+    };
+    let out;
+    if en == Value::FALSE {
+        let base = if a.disabled_zero {
+            Value::FALSE
+        } else {
+            Value::UNKNOWN
+        };
+        out = Value::repeat(base, data.width());
+    } else if en == Value::ERROR && enable_connected {
+        out = Value::create_error(data);
+    } else {
+        let sel = port(inputs);
+        if sel.is_fully_defined() {
+            let idx = sel.to_long_value() as i32;
+            // Java would throw ArrayIndexOutOfBounds for a select value wider than the
+            // attribute (mismatched widths); the port read is clamped instead.
+            out = if idx >= 0 && (idx as usize) < inputs {
+                port(idx as usize)
+            } else {
+                Value::create_error(data)
+            };
+        } else if sel.is_error_value() {
+            out = Value::create_error(data);
+        } else {
+            out = Value::create_unknown(data);
+        }
+    }
+    (inputs + if enable { 2 } else { 1 }, out)
 }
 
 // ---- painting ----

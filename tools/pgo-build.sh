@@ -16,6 +16,9 @@ train() { cargo test --release -p logisim-core --test "$1" "${@:2}" -- --ignored
     train bench_ticks bench_ticks
     train bench_pong
     [ -f cpu.circ ] && CPU_FILE=$PWD/cpu.circ train bench_cpu bench_cpu
+    # fast mode (and the Rust side of native mode: the components it calls back into)
+    [ -f cpu.circ ] && CPU_FILE=$PWD/cpu.circ train bench_cpu bench_cpu_fast
+    [ -f cpu.circ ] && CPU_FILE=$PWD/cpu.circ train bench_cpu bench_cpu_native
     cargo build --release
     for f in samples/*.circ; do
         case $f in *tty*) continue ;; esac

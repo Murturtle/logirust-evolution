@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#Memory" name="2"/>
+  <lib desc="#I/O" name="4"/>
+  <main name="main"/>
+  <options>
+    <a name="simulationFrequency" val="4096.0"/>
+  </options>
+  <circuit name="main">
+    <comp lib="4" loc="(600,400)" name="RGB Video">
+      <a name="color" val="444 RGB (12 bit)"/>
+      <a name="height" val="32"/>
+      <a name="scale" val="4"/>
+      <a name="width" val="32"/>
+    </comp>
+    <comp lib="0" loc="(100,500)" name="Clock"/>
+    <comp lib="0" loc="(620,400)" name="Constant">
+      <a name="facing" val="north"/>
+    </comp>
+    <comp lib="2" loc="(300,200)" name="Counter">
+      <a name="appearance" val="classic"/>
+      <a name="max" val="0x1f"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="2" loc="(300,300)" name="Counter">
+      <a name="appearance" val="classic"/>
+      <a name="max" val="0x1f"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="2" loc="(300,400)" name="Counter">
+      <a name="appearance" val="classic"/>
+      <a name="max" val="0xfff"/>
+      <a name="width" val="12"/>
+    </comp>
+    <wire from="(100,500)" to="(240,500)"/>
+    <wire from="(240,220)" to="(240,320)"/>
+    <wire from="(240,320)" to="(240,420)"/>
+    <wire from="(240,420)" to="(240,500)"/>
+    <wire from="(240,220)" to="(280,220)"/>
+    <wire from="(240,320)" to="(280,320)"/>
+    <wire from="(240,420)" to="(280,420)"/>
+    <wire from="(240,500)" to="(610,500)"/>
+    <wire from="(610,500)" to="(610,400)"/>
+    <wire from="(300,210)" to="(330,210)"/>
+    <wire from="(330,210)" to="(330,260)"/>
+    <wire from="(330,260)" to="(250,260)"/>
+    <wire from="(250,260)" to="(250,310)"/>
+    <wire from="(250,310)" to="(270,310)"/>
+    <wire from="(300,200)" to="(360,200)"/>
+    <wire from="(360,200)" to="(360,460)"/>
+    <wire from="(360,460)" to="(640,460)"/>
+    <wire from="(640,460)" to="(640,400)"/>
+    <wire from="(300,300)" to="(370,300)"/>
+    <wire from="(370,300)" to="(370,450)"/>
+    <wire from="(370,450)" to="(650,450)"/>
+    <wire from="(650,450)" to="(650,400)"/>
+    <wire from="(300,400)" to="(380,400)"/>
+    <wire from="(380,400)" to="(380,440)"/>
+    <wire from="(380,440)" to="(660,440)"/>
+    <wire from="(660,440)" to="(660,400)"/>
+  </circuit>
+</project>

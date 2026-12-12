@@ -34,6 +34,7 @@ use crate::std::telnet;
 use crate::std::text;
 use crate::std::transistor;
 use crate::std::tty;
+use crate::std::video;
 use crate::std::wiring::{
     self, ClockAttributes, ConstantAttributes, PullAttributes, SupplyAttributes,
 };
@@ -154,6 +155,8 @@ pub enum Kind {
     Buzzer(dotmatrix::BuzzerAttributes),
     Tty(tty::TtyAttributes),
     Keyboard(tty::KeyboardAttributes),
+    /// RGB Video, or the port-extension Buffered RGB Video (`buffered`).
+    Video(video::VideoAttributes),
     /// A component of a library that is not ported yet: kept (and saved) as an inert box.
     Opaque(OpaqueAttributes),
     Text(text::TextAttributes),
@@ -213,6 +216,13 @@ impl Component {
             Kind::Buzzer(_) => dotmatrix::BUZZER_NAME,
             Kind::Tty(_) => tty::TTY_NAME,
             Kind::Keyboard(_) => tty::KEYBOARD_NAME,
+            Kind::Video(a) => {
+                if a.buffered {
+                    video::BUFFERED_NAME
+                } else {
+                    video::NAME
+                }
+            }
             Kind::Opaque(a) => &a.name,
             Kind::Text(_) => text::NAME,
             Kind::Image(_) => image::NAME,
@@ -294,6 +304,7 @@ impl Component {
             Kind::Buzzer(a) => dotmatrix::buzzer_offset_bounds(a),
             Kind::Tty(a) => tty::tty_offset_bounds(a),
             Kind::Keyboard(_) => tty::keyboard_offset_bounds(),
+            Kind::Video(a) => video::offset_bounds(a),
             Kind::Text(a) => text::offset_bounds(a),
             Kind::Image(a) => a.offset_bounds(),
             Kind::Opaque(a) => {
@@ -391,6 +402,7 @@ impl Component {
             }
             Kind::Tty(_) => return tty::tty_ports().into_iter().map(|p| p.2).collect(),
             Kind::Keyboard(_) => return tty::keyboard_ports().into_iter().map(|p| p.2).collect(),
+            Kind::Video(a) => return video::ports(a).into_iter().map(|p| p.2).collect(),
             Kind::Opaque(_) | Kind::Text(_) | Kind::Image(_) => return Vec::new(),
             Kind::Extender(a) => {
                 return misc::extender_ports(a).into_iter().map(|p| p.2).collect();
@@ -495,6 +507,7 @@ impl Component {
                 .collect(),
             Kind::Tty(_) => tty::tty_ports().into_iter().map(|p| p.1).collect(),
             Kind::Keyboard(_) => tty::keyboard_ports().into_iter().map(|p| p.1).collect(),
+            Kind::Video(a) => video::ports(a).into_iter().map(|p| p.1).collect(),
             Kind::Opaque(_) | Kind::Text(_) | Kind::Image(_) => Vec::new(),
             Kind::Extender(a) => misc::extender_ports(a).into_iter().map(|p| p.1).collect(),
             Kind::BitSelector(a) => misc::bitsel_ports(a).into_iter().map(|p| p.1).collect(),
@@ -596,6 +609,7 @@ impl Component {
                 .collect(),
             Kind::Tty(_) => tty::tty_ports().into_iter().map(|p| p.0).collect(),
             Kind::Keyboard(_) => tty::keyboard_ports().into_iter().map(|p| p.0).collect(),
+            Kind::Video(a) => video::ports(a).into_iter().map(|p| p.0).collect(),
             Kind::Opaque(_) | Kind::Text(_) | Kind::Image(_) => Vec::new(),
             Kind::Extender(a) => misc::extender_ports(a).into_iter().map(|p| p.0).collect(),
             Kind::BitSelector(a) => misc::bitsel_ports(a).into_iter().map(|p| p.0).collect(),
@@ -748,6 +762,8 @@ impl Component {
                 transistor::contains(a, rel, self.bounds().contains(loc))
             }
             Kind::Plexer(k, a) => plexers::contains(*k, a, rel),
+            // `Video` is a `ManagedComponent`: `AbstractComponent.contains` = `bds.contains(pt, 1)`
+            Kind::Video(_) => self.bounds().contains_err(loc, 1),
             Kind::Subcircuit(a) => {
                 self.bounds().contains(loc) && crate::subcircuit::contains(a, rel)
             }
@@ -1370,6 +1386,7 @@ impl Circuit {
             Kind::Buzzer(a) => dotmatrix::paint_buzzer(g, &info, a),
             Kind::Tty(a) => tty::paint_tty(g, &info, a, sim.tty_state(c.id)),
             Kind::Keyboard(a) => tty::paint_keyboard(g, &info, a, sim.keyboard_data(c.id)),
+            Kind::Video(a) => video::paint(g, &info, a, sim.video_state(c.id), video::blink_now()),
             Kind::Extender(a) => misc::paint_extender(g, &info, a),
             Kind::BitSelector(a) => misc::paint_bitsel(g, &info, a),
             Kind::Priority(a) => misc::paint_priority(g, &info, a),
@@ -1462,6 +1479,7 @@ impl Circuit {
             Kind::Buzzer(a) => dotmatrix::paint_buzzer_ghost(g, &info, a),
             Kind::Tty(a) => tty::paint_tty(g, &info, a, None),
             Kind::Keyboard(a) => tty::paint_keyboard(g, &info, a, None),
+            Kind::Video(a) => video::paint(g, &info, a, None, false),
             Kind::Extender(a) => misc::paint_extender(g, &info, a),
             Kind::BitSelector(a) => misc::paint_bitsel(g, &info, a),
             Kind::Priority(a) => misc::paint_priority(g, &info, a),
@@ -2296,6 +2314,15 @@ impl Component {
             Kind::Buzzer(a) => (STD.get("buzzerComponent"), a.label.clone()),
             Kind::Tty(_) => (STD.get("ttyComponent"), String::new()),
             Kind::Keyboard(_) => (STD.get("keyboardComponent"), String::new()),
+            // PORT EXTENSION: Buffered RGB Video has no Java string
+            Kind::Video(a) => (
+                if a.buffered {
+                    "Buffered RGB Video".to_string()
+                } else {
+                    STD.get("rgbVideoComponent")
+                },
+                String::new(),
+            ),
             Kind::Opaque(a) => (a.name.clone(), String::new()),
             Kind::Text(_) => (STD.get("textComponent"), String::new()),
             Kind::Image(_) => (STD.get("imageComponent"), String::new()),
@@ -3720,6 +3747,65 @@ impl Component {
                     }),
                 ),
             ],
+            Kind::Video(a) => {
+                // `VideoAttributes.getAttributes`: width/height only for a Custom resolution.
+                let opts = |v: &[&str]| -> AttrKind {
+                    AttrKind::Choice(v.iter().map(|s| (s.to_string(), s.to_string())).collect())
+                };
+                let choice = |name: &str, key: &str, kind: AttrKind, v: &str| {
+                    spec(name, std(key), kind, v.to_string(), v.to_string())
+                };
+                let int = |name: &str, key: &str, min: i32, max: i32, v: i32| {
+                    spec(
+                        name,
+                        std(key),
+                        AttrKind::Int { min, max },
+                        v.to_string(),
+                        v.to_string(),
+                    )
+                };
+                let models: Vec<&str> = video::ColorModel::ALL.iter().map(|m| m.name()).collect();
+                let mut v = vec![
+                    choice(
+                        "cursor",
+                        "rgbVideoCursor",
+                        opts(&[video::BLINK_YES, video::BLINK_NO]),
+                        if a.blink {
+                            video::BLINK_YES
+                        } else {
+                            video::BLINK_NO
+                        },
+                    ),
+                    choice(
+                        "reset",
+                        "rgbVideoReset",
+                        opts(&[video::RESET_ASYNC, video::RESET_SYNC]),
+                        if a.reset_sync {
+                            video::RESET_SYNC
+                        } else {
+                            video::RESET_ASYNC
+                        },
+                    ),
+                    choice("color", "rgbVideoColor", opts(&models), a.color.name()),
+                    spec(
+                        "resolution",
+                        std("rgbVideoResolution"),
+                        AttrKind::Choice(
+                            (0..video::RESOLUTIONS.len())
+                                .map(|i| (video::resolution_name(i), video::resolution_display(i)))
+                                .collect(),
+                        ),
+                        video::resolution_name(a.resolution),
+                        video::resolution_display(a.resolution),
+                    ),
+                ];
+                if a.size_visible() {
+                    v.push(int("width", "rgbVideoWidth", 2, 4096, a.width));
+                    v.push(int("height", "rgbVideoHeight", 2, 4096, a.height));
+                }
+                v.push(int("scale", "rgbVideoScale", 1, 8, a.scale));
+                v
+            }
             Kind::Tty(a) => {
                 let triggers = [Trigger::Rising, Trigger::Falling];
                 let color_spec = |name: &str, label: String, c: Color| {
@@ -5010,6 +5096,33 @@ impl Component {
                 "bg" => a.background = io::color_from_string(val).ok_or_else(bad)?,
                 _ => return Err(bad()),
             },
+            Kind::Video(a) => {
+                let choice = || DATA.get("optionNotAmongChoicesError");
+                match name {
+                    "cursor" => {
+                        a.blink = match val {
+                            video::BLINK_YES => true,
+                            video::BLINK_NO => false,
+                            _ => return Err(choice()),
+                        }
+                    }
+                    "reset" => {
+                        a.reset_sync = match val {
+                            video::RESET_ASYNC => false,
+                            video::RESET_SYNC => true,
+                            _ => return Err(choice()),
+                        }
+                    }
+                    "color" => a.color = video::ColorModel::parse(val).ok_or_else(choice)?,
+                    "resolution" => {
+                        a.set_resolution(video::resolution_parse(val).ok_or_else(choice)?)
+                    }
+                    "width" => a.set_width(int(2, 4096)?),
+                    "height" => a.set_height(int(2, 4096)?),
+                    "scale" => a.scale = int(1, 8)?,
+                    _ => return Err(bad()),
+                }
+            }
             Kind::Keyboard(a) => match name {
                 "buflen" => {
                     a.buflen = int(1, 256)?;

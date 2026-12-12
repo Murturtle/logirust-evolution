@@ -39,6 +39,13 @@ Other flags: `--demo`, `--screenshot out.png` (with `--open`), and a headless
 engine (see below). It is off by default. If the circuit contains something it cannot run, a box
 on the canvas says which part and the normal engine keeps running.
 
+**Native compiled mode:** *Simulate > Native compiled mode* compiles the fast engine's tables
+with the system C compiler (`cc` or `gcc`) at run time, and falls back to fast mode without one.
+
+**Displays:** *RGB Video* is ported. *Buffered RGB Video* is an addition of this port: a second
+buffer and a SWAP pin. Files that use it do not open in the Java app
+(`samples/buffered_video_demo.circ`).
+
 ## Numbers
 
 Measured on an Intel Core i9-14900K, Linux, OpenJDK 21, release build. Java is the original

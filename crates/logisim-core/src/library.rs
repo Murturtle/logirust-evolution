@@ -148,6 +148,10 @@ pub static IO: LibraryInfo = LibraryInfo {
         t("TTY", "ttyComponent"),
         t("Telnet", "telnetComponent"),
         t("RealTimeClock", "realTimeClockComponent"),
+        // `IoLibrary.getTools` appends `Video.factory` after the descriptions
+        t("RGB Video", "rgbVideoComponent"),
+        // PORT EXTENSION (not in Logisim Evolution): no Java string, the key is the name
+        t("Buffered RGB Video", "Buffered RGB Video"),
     ],
 };
 

@@ -202,6 +202,141 @@ impl GeneralPath {
     }
 }
 
+/// Rows per band of a [`PixelImage`].
+pub const PIXEL_BAND_ROWS: i32 = 16;
+
+static PIXEL_SERIAL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+
+fn pixel_serial() -> u64 {
+    PIXEL_SERIAL.fetch_add(1, std::sync::atomic::Ordering::Relaxed)
+}
+
+#[derive(Clone)]
+struct PixelBand {
+    /// Changes (to a process-unique number) whenever the pixels of the band change.
+    version: u64,
+    /// `Some(argb)` while every pixel of the band has that value.
+    uniform: Option<u32>,
+    px: Vec<u32>,
+}
+
+/// A `BufferedImage.TYPE_INT_ARGB` stand-in (ARGB like `getRGB`), for the RGB Video screens.
+///
+/// Port design (no Java counterpart): the rows are kept in bands of [`PIXEL_BAND_ROWS`] behind
+/// `Arc`s, so cloning the image (a simulation snapshot for the UI) only copies pointers, and a
+/// write after a snapshot copies one band. Every band carries a version number that is unique in
+/// the process, so a painter can cache a surface and refresh only the bands that changed.
+#[derive(Clone)]
+pub struct PixelImage {
+    id: u64,
+    width: i32,
+    height: i32,
+    bands: Vec<std::sync::Arc<PixelBand>>,
+}
+
+impl std::fmt::Debug for PixelImage {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "PixelImage({}x{} #{})", self.width, self.height, self.id)
+    }
+}
+
+impl PixelImage {
+    /// A `width` x `height` image filled with `argb`.
+    pub fn new(width: i32, height: i32, argb: u32) -> PixelImage {
+        let (width, height) = (width.max(0), height.max(0));
+        let n = (height + PIXEL_BAND_ROWS - 1) / PIXEL_BAND_ROWS;
+        let bands = (0..n)
+            .map(|i| {
+                let rows = PIXEL_BAND_ROWS.min(height - i * PIXEL_BAND_ROWS);
+                std::sync::Arc::new(PixelBand {
+                    version: pixel_serial(),
+                    uniform: Some(argb),
+                    px: vec![argb; (rows * width) as usize],
+                })
+            })
+            .collect();
+        PixelImage {
+            id: pixel_serial(),
+            width,
+            height,
+            bands,
+        }
+    }
+
+    /// Identity shared by clones (a cache key for painters).
+    pub fn id(&self) -> u64 {
+        self.id
+    }
+    pub fn width(&self) -> i32 {
+        self.width
+    }
+    pub fn height(&self) -> i32 {
+        self.height
+    }
+
+    /// `getRGB(x, y)` (0 outside the image).
+    pub fn get(&self, x: i32, y: i32) -> u32 {
+        if x < 0 || y < 0 || x >= self.width || y >= self.height {
+            return 0;
+        }
+        let b = &self.bands[(y / PIXEL_BAND_ROWS) as usize];
+        b.px[((y % PIXEL_BAND_ROWS) * self.width + x) as usize]
+    }
+
+    /// `fillRect(x, y, 1, 1)` with an opaque colour: outside the image nothing happens (clip).
+    pub fn set(&mut self, x: i32, y: i32, argb: u32) {
+        if x < 0 || y < 0 || x >= self.width || y >= self.height {
+            return;
+        }
+        let i = ((y % PIXEL_BAND_ROWS) * self.width + x) as usize;
+        let slot = &mut self.bands[(y / PIXEL_BAND_ROWS) as usize];
+        if slot.px[i] == argb {
+            return;
+        }
+        let b = std::sync::Arc::make_mut(slot);
+        b.px[i] = argb;
+        b.uniform = None;
+        b.version = pixel_serial();
+    }
+
+    /// `fillRect(0, 0, width, height)` with an opaque colour.
+    pub fn fill(&mut self, argb: u32) {
+        for slot in &mut self.bands {
+            if slot.uniform == Some(argb) {
+                continue;
+            }
+            let len = slot.px.len();
+            *slot = std::sync::Arc::new(PixelBand {
+                version: pixel_serial(),
+                uniform: Some(argb),
+                px: vec![argb; len],
+            });
+        }
+    }
+
+    /// `drawImage(other, 0, 0, null)` for opaque images: copies the overlapping area.
+    pub fn draw_image(&mut self, other: &PixelImage) {
+        let w = self.width.min(other.width);
+        let h = self.height.min(other.height);
+        for y in 0..h {
+            for x in 0..w {
+                self.set(x, y, other.get(x, y));
+            }
+        }
+    }
+
+    /// Number of bands; band `i` holds rows `i * PIXEL_BAND_ROWS ..`.
+    pub fn band_count(&self) -> usize {
+        self.bands.len()
+    }
+
+    /// (version, pixels row by row) of band `i`.
+    pub fn band(&self, i: usize) -> (u64, &[u32]) {
+        let b = &self.bands[i];
+        (b.version, &b.px)
+    }
+}
+
 /// The subset of `Graphics`/`Graphics2D` the painters use. Angles in `rotate` are radians;
 /// `draw_arc` follows `Graphics.drawArc` (degrees, counter-clockwise from 3 o'clock).
 pub trait Graphics {
@@ -235,6 +370,9 @@ pub trait Graphics {
     /// `Graphics.drawImage(img, x, y, w, h, null)` for the image behind `source` (a data URI or
     /// a file path, see `std::image`). No-op where images are not supported.
     fn draw_image(&mut self, _source: &str, _x: i32, _y: i32, _w: i32, _h: i32) {}
+    /// `Graphics.drawImage(img, x, y, x + w, y + h, 0, 0, img.w, img.h, null)` (nearest-neighbour
+    /// scaling). Backends may cache the image between calls (see [`PixelImage::band`]).
+    fn draw_pixels(&mut self, _img: &PixelImage, _x: i32, _y: i32, _w: i32, _h: i32) {}
     /// `Graphics.clipRect` (intersects the clip; undone by `restore`).
     fn clip_rect(&mut self, _x: i32, _y: i32, _w: i32, _h: i32) {}
     fn set_font(&mut self, font: Font);

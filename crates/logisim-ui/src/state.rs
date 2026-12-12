@@ -130,6 +130,14 @@ pub fn tool_for(name: &str) -> Option<Tool> {
                 Kind::Fp(k, logisim_core::std::fparith::FpAttributes::new(k)),
             )
         }
+        "RGB Video" => add(
+            "RGB Video",
+            Kind::Video(logisim_core::std::video::VideoAttributes::new(false)),
+        ),
+        "Buffered RGB Video" => add(
+            "Buffered RGB Video",
+            Kind::Video(logisim_core::std::video::VideoAttributes::new(true)),
+        ),
         "Telnet" => add(
             "Telnet",
             Kind::Telnet(logisim_core::std::telnet::TelnetAttributes::default()),
@@ -328,8 +336,13 @@ pub struct EditorState {
     pub auto_ticking: bool,
     /// Port extension: auto-tick with the precompiled `FastSim` engine (see `ticker`).
     pub fast_mode: bool,
-    /// Why fast mode is not being used (shown on the canvas), if it was asked for.
+    /// Port extension: auto-tick with fast mode compiled to native code (`FastSim::enable_native`).
+    pub native_mode: bool,
+    /// Why fast mode is not being used (shown on the canvas), if it was asked for; a first line
+    /// ending in a newline replaces the default heading.
     pub fast_note: Option<String>,
+    /// `Canvas.setErrorMessage`: why the last click or paste was refused.
+    pub canvas_error: Option<String>,
     /// The simulation thread while auto-ticking (`ticker`).
     pub worker: Option<crate::ticker::Worker>,
     pub tick_counter: crate::tick_counter::TickCounter,
@@ -340,7 +353,10 @@ pub struct EditorState {
     pub shift_down: bool,
     /// File the project was opened from / saved to.
     pub path: Option<std::path::PathBuf>,
+    /// `Project.forcedDirty`: a change that undo cannot take back.
     pub dirty: bool,
+    /// `Project.undoMods`: modifications done minus undone since the last save.
+    pub undo_mods: i32,
     /// Undo/redo as circuit snapshots taken before each action (name, circuit).
     pub undo: Vec<(String, Circuit)>,
     pub redo: Vec<(String, Circuit)>,
@@ -374,7 +390,9 @@ impl EditorState {
             mem_poker: None,
             auto_ticking: false,
             fast_mode: false,
+            native_mode: false,
             fast_note: None,
+            canvas_error: None,
             worker: None,
             tick_counter: Default::default(),
             drag_now: None,
@@ -382,6 +400,7 @@ impl EditorState {
             shift_down: false,
             path: None,
             dirty: false,
+            undo_mods: 0,
             undo: Vec::new(),
             redo: Vec::new(),
             clipboard: None,
@@ -414,6 +433,43 @@ impl EditorState {
         Some((circ, sim))
     }
 
+    /// The circuit shown on the canvas (the root one, or that of the viewed substate).
+    pub fn vc(&self) -> &Circuit {
+        self.view_target().map_or(&self.circuit, |t| t.0)
+    }
+
+    /// The state shown on the canvas.
+    pub fn vsim(&self) -> &Simulation {
+        self.view_target().map_or(&self.sim, |t| t.1)
+    }
+
+    /// `vc` and a mutable `vsim`: pokes act on the instance that is being viewed.
+    /// Propagate with `sim_propagate`, which starts at the root.
+    pub fn view_parts(&mut self) -> (&Circuit, &mut Simulation) {
+        // a view whose instance is gone falls back to the root, as in `vc`
+        let path: &[u32] = if self.view_target().is_some() {
+            &self.view
+        } else {
+            &[]
+        };
+        let mut circ: &Circuit = &self.circuit;
+        let mut sim: &mut Simulation = &mut self.sim;
+        for id in path {
+            let Some(Kind::Subcircuit(a)) = circ.component(*id).map(|k| &k.kind) else {
+                unreachable!("checked by view_target");
+            };
+            circ = self
+                .others
+                .iter()
+                .chain(std::iter::once(&self.circuit))
+                .chain(self.lib_circuits.iter())
+                .find(|c| c.is_target_of(a))
+                .expect("checked by view_target");
+            sim = sim.child_mut(*id).expect("checked by view_target");
+        }
+        (circ, sim)
+    }
+
     /// `Simulate > Go Into State` for the subcircuit instance `id` of the viewed circuit.
     pub fn state_down(&mut self, id: u32) -> bool {
         let ok = match self.view_target() {
@@ -424,9 +480,41 @@ impl EditorState {
             None => false,
         };
         if ok {
+            crate::memory_ui::poke_stop(self);
+            self.poker = None;
+            self.selection.clear();
             self.view.push(id);
         }
         ok
+    }
+
+    /// `Dependencies.canAdd`: false when `kind` is an instance of the edited circuit or of one
+    /// that contains it, which would make the circuit contain itself.
+    pub fn can_add(&self, kind: &Kind) -> bool {
+        let Kind::Subcircuit(a) = kind else {
+            return true;
+        };
+        // library circuits cannot refer back to this project
+        if a.lib.is_some() {
+            return true;
+        }
+        let mut seen = std::collections::HashSet::new();
+        let mut todo = vec![a.name.as_str()];
+        while let Some(name) = todo.pop() {
+            if name == self.circuit.name {
+                return false;
+            }
+            let child = self.others.iter().find(|c| c.name == name);
+            for k in child.into_iter().flat_map(|c| &c.components) {
+                match &k.kind {
+                    Kind::Subcircuit(b) if b.lib.is_none() && seen.insert(b.name.as_str()) => {
+                        todo.push(&b.name)
+                    }
+                    _ => {}
+                }
+            }
+        }
+        true
     }
 
     /// Every circuit of the project, in file order.
@@ -656,10 +744,7 @@ impl EditorState {
     /// of the circuit now edited.
     fn swap_state(&mut self, old: String) {
         self.reclaim_sim();
-        let new = self
-            .states
-            .remove(&self.circuit.name)
-            .unwrap_or_default();
+        let new = self.states.remove(&self.circuit.name).unwrap_or_default();
         let prev = std::mem::replace(&mut self.sim, new);
         self.states.insert(old, prev);
     }
@@ -748,10 +833,7 @@ impl EditorState {
         self.redo.clear();
         self.reclaim_sim();
         self.states.remove(&removed);
-        self.sim = self
-            .states
-            .remove(&self.circuit.name)
-            .unwrap_or_default();
+        self.sim = self.states.remove(&self.circuit.name).unwrap_or_default();
         self.dirty = true;
         true
     }
@@ -839,26 +921,13 @@ pub fn delete_selection(state: &Shared) {
     notify(state);
 }
 
-/// A click while viewing a substate: descend into the subcircuit instance under the cursor.
-pub fn view_click(state: &Shared, at: Location) {
-    {
-        let mut s = state.borrow_mut();
-        let id = s.view_target().and_then(|(c, _)| {
-            c.component_at(at)
-                .and_then(|k| matches!(k.kind, Kind::Subcircuit(_)).then_some(k.id))
-        });
-        match id {
-            Some(id) if s.state_down(id) => {}
-            _ => return,
-        }
-    }
-    notify(state);
-}
-
 /// `Simulate > Go Out To State`
 pub fn state_up(state: &Shared) {
     {
         let mut s = state.borrow_mut();
+        crate::memory_ui::poke_stop(&mut s);
+        s.poker = None;
+        s.selection.clear();
         s.view.pop();
     }
     notify(state);
@@ -895,7 +964,7 @@ pub fn poke(state: &Shared, at: Location) {
         let mut s = state.borrow_mut();
         // clicking a subcircuit instance opens its state (`SubcircuitPoker`)
         let sub = s
-            .circuit
+            .vc()
             .component_at(at)
             .and_then(|c| matches!(c.kind, Kind::Subcircuit(_)).then_some(c.id));
         if let Some(id) = sub {
@@ -906,7 +975,7 @@ pub fn poke(state: &Shared, at: Location) {
             }
         }
         let hit = s
-            .circuit
+            .vc()
             .component_at(at)
             .map(|c| (c.id, c.kind.clone(), c.bounds()));
         s.poker = None;
@@ -917,7 +986,7 @@ pub fn poke(state: &Shared, at: Location) {
         if let Some((id, Kind::Register(_) | Kind::Counter(_), _)) = &hit {
             // `RegisterPoker.init`
             s.sim_propagate();
-            let cur = s.sim.register_value(*id);
+            let cur = s.vsim().register_value(*id);
             let init = match cur {
                 Some(v) if v.is_fully_defined() => v.to_long_value() as u64,
                 _ => 0,
@@ -927,7 +996,7 @@ pub fn poke(state: &Shared, at: Location) {
         if let Some((id, Kind::Por(_), _)) = &hit {
             // `PowerOnReset.Poker.mouseReleased`
             s.sim_propagate();
-            let EditorState { circuit, sim, .. } = &mut *s;
+            let (circuit, sim) = s.view_parts();
             sim.por_reset(circuit, *id);
         }
         if let Some((id, Kind::Keyboard(_), _)) = &hit {
@@ -941,14 +1010,14 @@ pub fn poke(state: &Shared, at: Location) {
         }
         if let Some((id, Kind::Button(_), _)) = &hit {
             s.sim_propagate();
-            let EditorState { circuit, sim, .. } = &mut *s;
+            let (circuit, sim) = s.view_parts();
             sim.set_button(circuit, *id, true);
             s.drag = Some(Drag::Button { id: *id });
         }
         if let Some((id, Kind::Dip(a), bds)) = &hit {
             // `DipSwitch.Poker.mousePressed`
             let n = a.size.width();
-            let loc = s.circuit.component(*id).map(|c| c.loc);
+            let loc = s.vc().component(*id).map(|c| c.loc);
             if let Some(loc) = loc {
                 let i = match a.facing {
                     logisim_core::data::Direction::South => n + (at.x() - loc.x() - 5) / 10,
@@ -958,7 +1027,7 @@ pub fn poke(state: &Shared, at: Location) {
                 };
                 let _ = bds;
                 s.sim_propagate();
-                let EditorState { circuit, sim, .. } = &mut *s;
+                let (circuit, sim) = s.view_parts();
                 sim.toggle_dip(circuit, *id, i);
             }
         }
@@ -982,14 +1051,14 @@ pub fn poke(state: &Shared, at: Location) {
 
 /// `Pin.PinPoker.handleBitPress`: `ch == None` toggles (click), otherwise a typed character.
 fn pin_handle_bit(s: &mut EditorState, id: u32, bit: i32, ch: Option<char>) -> bool {
-    let Some(Kind::Pin(a)) = s.circuit.component(id).map(|c| c.kind.clone()) else {
+    let Some(Kind::Pin(a)) = s.vc().component(id).map(|c| c.kind.clone()) else {
         return false;
     };
     if a.output {
         return false;
     }
     let mut cur = s
-        .sim
+        .vsim()
         .pin_state(id)
         .map_or(Value::create_known(a.width, 0), |p| p.intended);
     if cur.width() != a.width.width() {
@@ -1004,7 +1073,7 @@ fn pin_handle_bit(s: &mut EditorState, id: u32, bit: i32, ch: Option<char>) -> b
     let Some(new) = logisim_core::circuit::pin_handle_bit(&a, cur, bit, ch) else {
         return false;
     };
-    let EditorState { circuit, sim, .. } = s;
+    let (circuit, sim) = s.view_parts();
     sim.poke_pin(circuit, id, new);
     true
 }
@@ -1016,7 +1085,7 @@ pub fn pin_poker_key(state: &Shared, ch: char) -> bool {
         let Some((id, caret)) = s.poker else {
             return false;
         };
-        let Some(Kind::Pin(a)) = s.circuit.component(id).map(|c| c.kind.clone()) else {
+        let Some(Kind::Pin(a)) = s.vc().component(id).map(|c| c.kind.clone()) else {
             return false;
         };
         let Some(r) = logisim_core::circuit::pin_radix_bits(a.radix) else {
@@ -1050,14 +1119,14 @@ pub fn poker_key(state: &Shared, digit: Option<u32>, delta: i32) -> bool {
         let Some((id, cur)) = s.poker else {
             return false;
         };
-        let reg_width = match s.circuit.component(id).map(|c| c.kind.clone()) {
+        let reg_width = match s.vc().component(id).map(|c| c.kind.clone()) {
             Some(Kind::Register(a)) => Some(a.width),
             Some(Kind::Counter(a)) => Some(a.width),
             _ => None,
         };
         let Some(width) = reg_width else {
             if !matches!(
-                s.circuit.component(id).map(|c| &c.kind),
+                s.vc().component(id).map(|c| &c.kind),
                 Some(Kind::Keyboard(_))
             ) {
                 s.poker = None;
@@ -1080,7 +1149,7 @@ pub fn poker_key(state: &Shared, digit: Option<u32>, delta: i32) -> bool {
         };
         s.poker = Some((id, new));
         s.sim_propagate();
-        let EditorState { circuit, sim, .. } = &mut *s;
+        let (circuit, sim) = s.view_parts();
         sim.poke_register(circuit, id, Value::create_known(width, new as i64));
         s.sim_propagate();
     }
@@ -1091,11 +1160,11 @@ pub fn poker_key(state: &Shared, digit: Option<u32>, delta: i32) -> bool {
 /// `Joystick.Poker.mouseDragged`: the stick follows the pointer (relative to the joystick's
 /// centre, `loc - (15, -5)`); (0, 0) on release.
 pub fn joystick_to(s: &mut EditorState, id: u32, x: i32, y: i32) {
-    let Some(loc) = s.circuit.component(id).map(|c| c.loc) else {
+    let Some(loc) = s.vc().component(id).map(|c| c.loc) else {
         return;
     };
     let (cx, cy) = (loc.x() - 15, loc.y() + 5);
-    let EditorState { circuit, sim, .. } = s;
+    let (circuit, sim) = s.view_parts();
     sim.set_stick(circuit, id, x - cx, y - cy);
 }
 
@@ -1198,13 +1267,13 @@ pub fn keyboard_input(state: &Shared, input: KeyboardInput) -> bool {
             return false;
         };
         if !matches!(
-            s.circuit.component(id).map(|c| &c.kind),
+            s.vc().component(id).map(|c| &c.kind),
             Some(Kind::Keyboard(_))
         ) {
             return false;
         }
         s.sim_propagate();
-        let EditorState { circuit, sim, .. } = &mut *s;
+        let (circuit, sim) = s.view_parts();
         let used = match input {
             KeyboardInput::Key(k) => sim.keyboard_key(circuit, id, k),
             KeyboardInput::Typed(ch) => {
@@ -1382,12 +1451,13 @@ impl EditorState {
         self.reclaim_sim();
         self.undo.push((name, self.circuit.clone()));
         self.redo.clear();
-        self.dirty = true;
+        self.undo_mods += 1;
     }
 
     /// Drops the snapshot of an action that turned out to change nothing.
     pub fn cancel_action(&mut self) {
         self.undo.pop();
+        self.undo_mods -= 1;
     }
 
     fn swap_with(&mut self, snapshot: Circuit) -> Circuit {
@@ -1403,6 +1473,8 @@ impl EditorState {
         if let Some((name, snap)) = self.undo.pop() {
             let current = self.swap_with(snap);
             self.redo.push((name, current));
+            // QUIRK (kept): undoing past a save leaves this negative, which counts as clean
+            self.undo_mods -= 1;
         }
     }
 
@@ -1410,7 +1482,19 @@ impl EditorState {
         if let Some((name, snap)) = self.redo.pop() {
             let current = self.swap_with(snap);
             self.undo.push((name, current));
+            self.undo_mods += 1;
         }
+    }
+
+    /// `Project.isFileDirty`.
+    pub fn is_file_dirty(&self) -> bool {
+        self.undo_mods > 0 || self.dirty
+    }
+
+    /// `Project.setFileAsClean` (also for a newly loaded or created file).
+    pub fn set_file_as_clean(&mut self) {
+        self.undo_mods = 0;
+        self.dirty = false;
     }
 
     /// Edit menu labels: "Undo <action>" / "Can't Undo".
@@ -1517,6 +1601,12 @@ pub fn paste(state: &Shared) {
         if cb.components.is_empty() && cb.wires.is_empty() {
             return;
         }
+        if !cb.components.iter().all(|(_, kind)| s.can_add(kind)) {
+            s.canvas_error = Some(S_GUI.get("circularError"));
+            drop(s);
+            notify(state);
+            return;
+        }
         s.begin_action(S_GUI.get("pasteClipboardAction"));
         s.selection.clear();
         let (dx, dy) = (10, 10);
@@ -1572,5 +1662,27 @@ mod main_circuit_tests {
         assert!(!s.set_main());
         assert!(s.remove_circuit()); // removing the main one: the first remaining takes over
         assert_eq!(s.main, "main");
+    }
+}
+
+#[cfg(test)]
+mod dirty_tests {
+    use super::*;
+
+    #[test]
+    fn unsaved_changes_are_tracked_as_java_counts_them() {
+        let state = EditorState::new();
+        let mut s = state.borrow_mut();
+        assert!(!s.is_file_dirty());
+        s.begin_action("a".into());
+        assert!(s.is_file_dirty());
+        s.do_undo();
+        assert!(!s.is_file_dirty());
+        s.do_redo();
+        assert!(s.is_file_dirty());
+        // QUIRK (kept): undoing past the save point counts as clean
+        s.set_file_as_clean();
+        s.do_undo();
+        assert!(!s.is_file_dirty());
     }
 }

@@ -6,6 +6,9 @@
 //!
 //! `FASTSIM_REPORT=1 cargo test --release -p logisim-core --test fastsim_compare -- --nocapture`
 //! prints one line per circuit.
+//!
+//! The `native_*` tests run the same comparisons with native compiled mode
+//! (`FastSim::enable_native`); they skip when no C compiler is available.
 
 use logisim_core::circuit::{Circuit, Kind};
 use logisim_core::data::{Location, Value};
@@ -53,6 +56,29 @@ fn observe(sim: &Simulation, c: &Circuit, lib: &[&Circuit], path: &str, out: &mu
                 });
                 push!(format!("ram {}", k.loc), format!("{digest:?}"));
             }
+            Kind::Video(_) => {
+                // image digest (front, then back for Buffered RGB Video) and cursor state
+                let d = sim.video_state(k.id).map(|v| {
+                    let mut h = 0xcbf29ce484222325u64;
+                    for img in std::iter::once(&v.img).chain(v.back.as_ref()) {
+                        for y in 0..img.height() {
+                            for x in 0..img.width() {
+                                h = (h ^ u64::from(img.get(x, y))).wrapping_mul(0x100000001b3);
+                            }
+                        }
+                    }
+                    format!(
+                        "{}x{} {h:x} {:?} {},{},{}",
+                        v.img.width(),
+                        v.img.height(),
+                        v.last_clock,
+                        v.last_x,
+                        v.last_y,
+                        v.color
+                    )
+                });
+                push!(format!("state video {}", k.loc), format!("{d:?}"));
+            }
             Kind::Tty(_) => {
                 let text = sim.tty_state(k.id).map(|t| {
                     let rows: Vec<String> = (0..t.nr_rows()).map(|r| t.row_string(r)).collect();
@@ -93,6 +119,35 @@ fn strip_rtc(c: &mut Circuit) -> usize {
     ids.len()
 }
 
+/// A fast engine for `sim`, switched to native code when `native` is set.
+fn engine(
+    root: &Circuit,
+    lib: &[&Circuit],
+    sim: &Simulation,
+    native: bool,
+) -> Result<FastSim, String> {
+    let mut f = FastSim::new(root, lib, sim).map_err(|e| e.0)?;
+    if native {
+        f.enable_native().map_err(|e| e.0)?;
+    }
+    Ok(f)
+}
+
+/// Whether native mode can be tested here (a C compiler is installed).
+fn native_available() -> bool {
+    let c = Circuit::new("main");
+    let lib = [&c];
+    let mut sim = Simulation::new();
+    sim.propagate_lib(&c, &lib);
+    match engine(&c, &lib, &sim, true) {
+        Ok(_) => true,
+        Err(e) => {
+            eprintln!("skipping native mode: {e}");
+            false
+        }
+    }
+}
+
 #[derive(Debug, Default)]
 struct Outcome {
     unsupported: Option<String>,
@@ -117,6 +172,10 @@ impl Lcg {
 /// Runs both engines side by side for `steps` half ticks (each step pokes one random root input
 /// pin when `poke` is set, then toggles the clocks) and compares after every step.
 fn compare(path: &Path, steps: usize, poke: bool) -> Outcome {
+    compare_mode(path, steps, poke, false)
+}
+
+fn compare_mode(path: &Path, steps: usize, poke: bool, native: bool) -> Outcome {
     let mut project = file::read_file(path).unwrap();
     for c in project
         .circuits
@@ -137,10 +196,10 @@ fn compare(path: &Path, steps: usize, poke: bool) -> Outcome {
         return out;
     }
     let mut b = a.snapshot();
-    let mut f = match FastSim::new(root, &lib, &b) {
+    let mut f = match engine(root, &lib, &b, native) {
         Ok(f) => f,
         Err(e) => {
-            out.unsupported = Some(e.0);
+            out.unsupported = Some(e);
             return out;
         }
     };
@@ -196,7 +255,7 @@ fn compare(path: &Path, steps: usize, poke: bool) -> Outcome {
                 // the accurate state is mid-propagation; compare again later from scratch
                 return out;
             }
-            f = FastSim::new(root, &lib, &b).unwrap();
+            f = engine(root, &lib, &b, native).unwrap();
             continue;
         }
         f.store(&mut b);
@@ -254,6 +313,35 @@ fn fast_matches_accurate_on_cpu() {
 }
 
 #[test]
+fn native_matches_accurate_on_cpu() {
+    let p = repo("cpu.circ");
+    if !p.exists() || !native_available() {
+        return;
+    }
+    let steps = if cfg!(debug_assertions) { 300 } else { 6000 };
+    let o = compare_mode(&p, steps, false, true);
+    println!("{}", report("cpu.circ (native)", &o));
+    assert!(o.unsupported.is_none(), "{}", report("cpu.circ", &o));
+    assert!(o.mismatch.is_none(), "{}", report("cpu.circ", &o));
+}
+
+#[test]
+fn native_matches_accurate_on_pong() {
+    let p = Path::new(ROOT).join("tests/golden/pong/pong.circ");
+    if !p.exists() || !native_available() {
+        return;
+    }
+    let steps = if cfg!(debug_assertions) { 200 } else { 3000 };
+    let o = compare_mode(&p, steps, false, true);
+    println!("{}", report("pong.circ (native)", &o));
+    assert!(
+        o.unsupported.is_none() && o.mismatch.is_none(),
+        "{}",
+        report("pong.circ", &o)
+    );
+}
+
+#[test]
 fn fast_matches_accurate_on_pong() {
     let p = Path::new(ROOT).join("tests/golden/pong/pong.circ");
     if !p.exists() {
@@ -285,7 +373,14 @@ const KNOWN_DIFFERENT: &[&str] = &[
     "rng/x92.circ",
 ];
 
-fn run_dir(dir: &Path, steps: usize, poke: bool, totals: &mut [usize; 4], bad: &mut Vec<String>) {
+fn run_dir(
+    dir: &Path,
+    steps: usize,
+    poke: bool,
+    native: bool,
+    totals: &mut [usize; 4],
+    bad: &mut Vec<String>,
+) {
     let mut files: Vec<PathBuf> = std::fs::read_dir(dir)
         .unwrap()
         .filter_map(|e| e.ok().map(|e| e.path()))
@@ -298,13 +393,20 @@ fn run_dir(dir: &Path, steps: usize, poke: bool, totals: &mut [usize; 4], bad: &
             dir.file_name().unwrap().to_string_lossy(),
             p.file_name().unwrap().to_string_lossy()
         );
-        let o = compare(&p, steps, poke);
+        let o = compare_mode(&p, steps, poke, native);
         let line = report(&name, &o);
         if verbose() {
             println!("{line}");
         }
-        if o.unsupported.is_some() {
+        if let Some(why) = &o.unsupported {
             totals[1] += 1;
+            if native && !why.contains("not supported by fast") {
+                // native mode must accept every circuit fast mode accepts
+                let fast = compare_mode(&p, 1, false, false);
+                if fast.unsupported.is_none() {
+                    bad.push(line.clone());
+                }
+            }
         } else if o.mismatch.is_some() {
             totals[2] += 1;
             if !KNOWN_DIFFERENT.contains(&name.as_str()) {
@@ -320,10 +422,28 @@ fn run_dir(dir: &Path, steps: usize, poke: bool, totals: &mut [usize; 4], bad: &
 
 #[test]
 fn fast_matches_accurate_on_samples_and_goldens() {
+    samples_and_goldens(false);
+}
+
+#[test]
+fn native_matches_accurate_on_samples_and_goldens() {
+    if native_available() {
+        samples_and_goldens(true);
+    }
+}
+
+fn samples_and_goldens(native: bool) {
     let steps = if cfg!(debug_assertions) { 12 } else { 40 };
     let mut totals = [0usize; 4];
     let mut bad = Vec::new();
-    run_dir(&repo("samples"), steps * 4, true, &mut totals, &mut bad);
+    run_dir(
+        &repo("samples"),
+        steps * 4,
+        true,
+        native,
+        &mut totals,
+        &mut bad,
+    );
     let gdir = Path::new(ROOT).join("tests/golden");
     let mut dirs: Vec<PathBuf> = std::fs::read_dir(&gdir)
         .unwrap()
@@ -332,11 +452,15 @@ fn fast_matches_accurate_on_samples_and_goldens() {
         .collect();
     dirs.sort();
     for d in dirs {
-        run_dir(&d, steps, true, &mut totals, &mut bad);
+        run_dir(&d, steps, true, native, &mut totals, &mut bad);
     }
     println!(
-        "fastsim: {} agree, {} unsupported, {} differ, {} accurate engine oscillates",
-        totals[0], totals[1], totals[2], totals[3]
+        "{}: {} agree, {} unsupported, {} differ, {} accurate engine oscillates",
+        if native { "native" } else { "fastsim" },
+        totals[0],
+        totals[1],
+        totals[2],
+        totals[3]
     );
     for b in &bad {
         println!("{b}");
@@ -571,8 +695,19 @@ fn telnet_circuit(port: i32, buflen: i32) -> (Circuit, [u32; 3], Vec<Location>) 
 /// with random pokes and random received bytes. Skips when the port cannot be opened.
 #[test]
 fn telnet_matches_accurate_tick_by_tick() {
+    telnet_tick_by_tick(47913, false);
+}
+
+#[test]
+fn native_telnet_matches_accurate_tick_by_tick() {
+    if native_available() {
+        telnet_tick_by_tick(47915, true);
+    }
+}
+
+#[allow(non_snake_case)]
+fn telnet_tick_by_tick(PORT: i32, native: bool) {
     use logisim_core::std::telnet;
-    const PORT: i32 = 47913;
     let srv = match telnet::server(PORT, 4) {
         Ok(s) => s,
         Err(e) => {
@@ -587,7 +722,7 @@ fn telnet_matches_accurate_tick_by_tick() {
     let mut a = Simulation::new();
     a.propagate_lib(&c, &lib);
     let mut b = a.snapshot();
-    let mut f = FastSim::new(&c, &lib, &b).unwrap();
+    let mut f = engine(&c, &lib, &b, native).unwrap();
     assert!(f.telnet_pending());
     let mut sa = telnet_save(&servers);
     let mut sf = sa.clone();
@@ -648,13 +783,26 @@ fn telnet_matches_accurate_tick_by_tick() {
 #[test]
 #[ignore]
 fn telnet_cpu_fast_matches_accurate() {
+    telnet_cpu_compare([19200, 19201], false);
+}
+
+/// `telnet_cpu_fast_matches_accurate` with native compiled mode (ports 19202, 19203).
+#[test]
+#[ignore]
+fn telnet_cpu_native_matches_accurate() {
+    if native_available() {
+        telnet_cpu_compare([19202, 19203], true);
+    }
+}
+
+fn telnet_cpu_compare(ports: [i32; 2], native: bool) {
     let p = repo("cpuwithtelnet.circ");
     if !p.exists() {
         eprintln!("skipping: {} not found", p.display());
         return;
     }
     let mut servers = Vec::new();
-    for port in [19200, 19201] {
+    for port in ports {
         match logisim_core::std::telnet::server(port, 1024) {
             Ok(s) => servers.push(s),
             Err(e) => {
@@ -675,9 +823,15 @@ fn telnet_cpu_fast_matches_accurate() {
         .unwrap()
         .replace(
             "name=\"Telnet\"/>",
-            "name=\"Telnet\">\n<a name=\"port\" val=\"19200\"/>\n</comp>",
+            &format!(
+                "name=\"Telnet\">\n<a name=\"port\" val=\"{}\"/>\n</comp>",
+                ports[0]
+            ),
         )
-        .replace("\"port\" val=\"4000\"", "\"port\" val=\"19201\"");
+        .replace(
+            "\"port\" val=\"4000\"",
+            &format!("\"port\" val=\"{}\"", ports[1]),
+        );
     let mut project = file::read(&text).unwrap();
     for c in project
         .circuits
@@ -709,7 +863,15 @@ fn telnet_cpu_fast_matches_accurate() {
         a.propagate_lib(root, &lib);
     }
     let mut b = a.snapshot();
-    let mut f = FastSim::new(root, &lib, &b).unwrap();
+    let t0 = std::time::Instant::now();
+    let mut f = engine(root, &lib, &b, native).unwrap();
+    if native {
+        println!(
+            "native: {:?} (compiled ops, C bytes, compile ms) in {:.0} ms",
+            f.native_info(),
+            t0.elapsed().as_secs_f64() * 1000.0
+        );
+    }
     assert!(f.telnet_pending());
     let mut sa = telnet_save(&servers);
     let mut sf = sa.clone();
@@ -768,8 +930,9 @@ fn telnet_cpu_fast_matches_accurate() {
         }
     }
     println!(
-        "telnet cpu: {steps} half ticks, {checks} checks agree; 8000 buffer {:?}, 4000 sent {} \
+        "telnet cpu{}: {steps} half ticks, {checks} checks agree; 8000 buffer {:?}, 4000 sent {} \
          bytes {:?}; tty {:?}",
+        if native { " (native)" } else { "" },
         sa[0].data,
         out.len(),
         String::from_utf8_lossy(&out[..out.len().min(200)]),
@@ -784,9 +947,20 @@ fn telnet_cpu_fast_matches_accurate() {
 /// port cannot be opened.
 #[test]
 fn telnet_socket_in_fast_mode() {
+    telnet_socket(47914, false);
+}
+
+#[test]
+fn telnet_socket_in_native_mode() {
+    if native_available() {
+        telnet_socket(47916, true);
+    }
+}
+
+#[allow(non_snake_case)]
+fn telnet_socket(PORT: i32, native: bool) {
     use logisim_core::std::telnet;
     use std::io::{Read, Write};
-    const PORT: i32 = 47914;
     let srv = match telnet::server(PORT, 16) {
         Ok(s) => s,
         Err(e) => {
@@ -798,7 +972,7 @@ fn telnet_socket_in_fast_mode() {
     let lib = [&c];
     let mut sim = Simulation::new();
     sim.propagate_lib(&c, &lib);
-    let mut f = FastSim::new(&c, &lib, &sim).unwrap();
+    let mut f = engine(&c, &lib, &sim, native).unwrap();
     assert_eq!(f.value_at(&[], ports[telnet::AVAIL]), Value::FALSE);
     let Ok(mut client) = std::net::TcpStream::connect(("127.0.0.1", PORT as u16)) else {
         eprintln!("skipping: cannot connect to port {PORT}");

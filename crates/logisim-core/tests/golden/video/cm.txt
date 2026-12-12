@@ -1,0 +1,600 @@
+cm|888 RGB (24 bit)|24|7543d1c12a62325
+px|888 RGB (24 bit)|-1|ffffff
+px|888 RGB (24 bit)|-2|fffffe
+px|888 RGB (24 bit)|16777216|0
+px|888 RGB (24 bit)|16777221|5
+px|888 RGB (24 bit)|255|ff
+px|888 RGB (24 bit)|256|100
+px|888 RGB (24 bit)|4095|fff
+px|888 RGB (24 bit)|65535|ffff
+px|888 RGB (24 bit)|2147483647|ffffff
+px|888 RGB (24 bit)|-2147483648|0
+px|888 RGB (24 bit)|305419896|345678
+px|888 RGB (24 bit)|1148007088|6d32b0
+px|888 RGB (24 bit)|582202188|b3b34c
+px|888 RGB (24 bit)|765517393|a0de51
+px|888 RGB (24 bit)|1945994097|fd8371
+px|888 RGB (24 bit)|1145704145|4a0ed1
+px|888 RGB (24 bit)|-1487933491|4fefcd
+px|888 RGB (24 bit)|171138898|335f52
+px|888 RGB (24 bit)|-11136549|5611db
+px|888 RGB (24 bit)|629400544|83e3e0
+px|888 RGB (24 bit)|-1583962526|96a662
+px|888 RGB (24 bit)|-1339227279|2d0371
+px|888 RGB (24 bit)|825018616|2cc8f8
+px|888 RGB (24 bit)|-806829066|e8c3f6
+px|888 RGB (24 bit)|1994137725|dc207d
+px|888 RGB (24 bit)|1103868684|cbb30c
+px|888 RGB (24 bit)|-462436247|6fc869
+px|888 RGB (24 bit)|-1335874291|602d0d
+px|888 RGB (24 bit)|1518414111|81291f
+px|888 RGB (24 bit)|-475443820|a94d94
+px|888 RGB (24 bit)|-1902779992|95e1a8
+px|888 RGB (24 bit)|-1968660560|a89fb0
+px|888 RGB (24 bit)|-150868099|1ef7d
+px|888 RGB (24 bit)|1054966108|e1815c
+px|888 RGB (24 bit)|2031351116|13f54c
+px|888 RGB (24 bit)|5557100|54cb6c
+px|888 RGB (24 bit)|6176239|5e3def
+px|888 RGB (24 bit)|13966540|d51ccc
+px|888 RGB (24 bit)|12809312|c37460
+px|888 RGB (24 bit)|9775855|952aef
+px|888 RGB (24 bit)|11590406|b0db06
+px|888 RGB (24 bit)|2499068|2621fc
+px|888 RGB (24 bit)|6764863|67393f
+px|888 RGB (24 bit)|15310500|e99ea4
+px|888 RGB (24 bit)|402450|62412
+px|888 RGB (24 bit)|15651002|eed0ba
+px|888 RGB (24 bit)|14285444|d9fa84
+px|888 RGB (24 bit)|9262039|8d53d7
+px|888 RGB (24 bit)|11068870|a8e5c6
+px|888 RGB (24 bit)|13401348|cc7d04
+px|888 RGB (24 bit)|5356852|51bd34
+px|888 RGB (24 bit)|13328594|cb60d2
+px|888 RGB (24 bit)|11588244|b0d294
+px|888 RGB (24 bit)|10931352|a6cc98
+px|888 RGB (24 bit)|10195253|9b9135
+px|888 RGB (24 bit)|6841297|6863d1
+px|888 RGB (24 bit)|7676115|7520d3
+px|888 RGB (24 bit)|1750191|1ab4af
+px|888 RGB (24 bit)|2709392|295790
+cm|555 RGB (15 bit)|15|6b007e83a0ef6b05
+px|555 RGB (15 bit)|-1|ffffff
+px|555 RGB (15 bit)|-2|fffff7
+px|555 RGB (15 bit)|32768|0
+px|555 RGB (15 bit)|32773|29
+px|555 RGB (15 bit)|255|3aff
+px|555 RGB (15 bit)|256|4200
+px|555 RGB (15 bit)|4095|19ffff
+px|555 RGB (15 bit)|65535|ffffff
+px|555 RGB (15 bit)|2147483647|ffffff
+px|555 RGB (15 bit)|-2147483648|0
+px|555 RGB (15 bit)|305419896|ad9cc5
+px|555 RGB (15 bit)|-1117381654|31ff52
+px|555 RGB (15 bit)|-895189589|ff6b5a
+px|555 RGB (15 bit)|-62415260|3a9c21
+px|555 RGB (15 bit)|-1049948162|19fff7
+px|555 RGB (15 bit)|-993065569|863ff
+px|555 RGB (15 bit)|-1747437028|7384e6
+px|555 RGB (15 bit)|-135847714|4231f7
+px|555 RGB (15 bit)|-1644064561|21317b
+px|555 RGB (15 bit)|-289814416|941984
+px|555 RGB (15 bit)|174031714|de10
+px|555 RGB (15 bit)|-1888912828|f79421
+px|555 RGB (15 bit)|-625180199|73ce
+px|555 RGB (15 bit)|-1615042988|ce94a5
+px|555 RGB (15 bit)|-842653980|3abd21
+px|555 RGB (15 bit)|-1576227989|52de5a
+px|555 RGB (15 bit)|-1589422233|adde3a
+px|555 RGB (15 bit)|-1554183149|19009c
+px|555 RGB (15 bit)|-1730199611|7bf729
+px|555 RGB (15 bit)|1878285483|bd295a
+px|555 RGB (15 bit)|1915418448|efd684
+px|555 RGB (15 bit)|760653561|4abdce
+px|555 RGB (15 bit)|1885928589|ff216b
+px|555 RGB (15 bit)|-2136716112|9c2984
+px|555 RGB (15 bit)|1243177267|c54a9c
+px|555 RGB (15 bit)|25810|ce3194
+px|555 RGB (15 bit)|6239|3110ff
+px|555 RGB (15 bit)|31833|ff10ce
+px|555 RGB (15 bit)|28194|de8c10
+px|555 RGB (15 bit)|18220|8cce63
+px|555 RGB (15 bit)|17368|84f7c5
+px|555 RGB (15 bit)|1412|86321
+px|555 RGB (15 bit)|1970|8ef94
+px|555 RGB (15 bit)|6495|3152ff
+px|555 RGB (15 bit)|4258|212910
+px|555 RGB (15 bit)|5984|29de00
+px|555 RGB (15 bit)|24715|c5215a
+px|555 RGB (15 bit)|8256|421000
+px|555 RGB (15 bit)|21556|ad08a5
+px|555 RGB (15 bit)|10387|52219c
+px|555 RGB (15 bit)|7433|3a424a
+px|555 RGB (15 bit)|7767|3a94bd
+px|555 RGB (15 bit)|17157|84c529
+px|555 RGB (15 bit)|4743|21a53a
+px|555 RGB (15 bit)|29074|e66394
+px|555 RGB (15 bit)|14698|735a52
+px|555 RGB (15 bit)|9084|42dee6
+px|555 RGB (15 bit)|2375|10523a
+px|555 RGB (15 bit)|21055|a58cff
+cm|565 RGB (16 bit)|16|6f47c58bb43f3b85
+px|565 RGB (16 bit)|-1|ffffff
+px|565 RGB (16 bit)|-2|fffff7
+px|565 RGB (16 bit)|65536|0
+px|565 RGB (16 bit)|65541|29
+px|565 RGB (16 bit)|255|1cff
+px|565 RGB (16 bit)|256|2000
+px|565 RGB (16 bit)|4095|8ffff
+px|565 RGB (16 bit)|65535|ffffff
+px|565 RGB (16 bit)|2147483647|ffffff
+px|565 RGB (16 bit)|-2147483648|0
+px|565 RGB (16 bit)|305419896|52cec5
+px|565 RGB (16 bit)|2067657062|f72d31
+px|565 RGB (16 bit)|-214476041|5a5dbd
+px|565 RGB (16 bit)|-709402071|63454a
+px|565 RGB (16 bit)|-562488805|1941de
+px|565 RGB (16 bit)|-640226935|ef314a
+px|565 RGB (16 bit)|-1201593513|2169bd
+px|565 RGB (16 bit)|354991030|bd75b5
+px|565 RGB (16 bit)|1487207406|ff7d73
+px|565 RGB (16 bit)|1421756233|42eb4a
+px|565 RGB (16 bit)|1278173971|63619c
+px|565 RGB (16 bit)|-1141270926|94ce94
+px|565 RGB (16 bit)|-1704936222|bd9e10
+px|565 RGB (16 bit)|992996796|efb6e6
+px|565 RGB (16 bit)|-1247505468|947921
+px|565 RGB (16 bit)|-1713602839|7bdf4a
+px|565 RGB (16 bit)|1663940656|bd0484
+px|565 RGB (16 bit)|-1768653383|7bb6ce
+px|565 RGB (16 bit)|2031668464|ce9e84
+px|565 RGB (16 bit)|989810073|4ab2ce
+px|565 RGB (16 bit)|-248619448|5aca42
+px|565 RGB (16 bit)|-1420416374|295152
+px|565 RGB (16 bit)|-673051470|89694
+px|565 RGB (16 bit)|1663397061|6b9a29
+px|565 RGB (16 bit)|1031956502|6b00b5
+px|565 RGB (16 bit)|48353|bd9e08
+px|565 RGB (16 bit)|13733|31b629
+px|565 RGB (16 bit)|34496|84db00
+px|565 RGB (16 bit)|41244|a520e6
+px|565 RGB (16 bit)|25397|6365ad
+px|565 RGB (16 bit)|11740|29bae6
+px|565 RGB (16 bit)|48724|bdcaa5
+px|565 RGB (16 bit)|34127|84aa7b
+px|565 RGB (16 bit)|2000|fb84
+px|565 RGB (16 bit)|16876|423d63
+px|565 RGB (16 bit)|21917|52b2ef
+px|565 RGB (16 bit)|61950|f73df7
+px|565 RGB (16 bit)|9973|21dfad
+px|565 RGB (16 bit)|48582|bdba31
+px|565 RGB (16 bit)|26071|63babd
+px|565 RGB (16 bit)|21557|5286ad
+px|565 RGB (16 bit)|32848|840884
+px|565 RGB (16 bit)|54350|d68a73
+px|565 RGB (16 bit)|6804|1951a5
+px|565 RGB (16 bit)|39815|9c713a
+px|565 RGB (16 bit)|29263|73497b
+px|565 RGB (16 bit)|32881|840c8c
+px|565 RGB (16 bit)|57338|deffd6
+px|565 RGB (16 bit)|28300|6bd263
+cm|444 RGB (12 bit)|12|15c525bb284682a5
+px|444 RGB (12 bit)|-1|ffffff
+px|444 RGB (12 bit)|-2|ffffee
+px|444 RGB (12 bit)|4096|0
+px|444 RGB (12 bit)|4101|55
+px|444 RGB (12 bit)|255|ffff
+px|444 RGB (12 bit)|256|110000
+px|444 RGB (12 bit)|4095|ffffff
+px|444 RGB (12 bit)|65535|ffffff
+px|444 RGB (12 bit)|2147483647|ffffff
+px|444 RGB (12 bit)|-2147483648|0
+px|444 RGB (12 bit)|305419896|667788
+px|444 RGB (12 bit)|-1119000068|99ffcc
+px|444 RGB (12 bit)|1235963577|eebb99
+px|444 RGB (12 bit)|-384332339|ddccdd
+px|444 RGB (12 bit)|1615037387|33ccbb
+px|444 RGB (12 bit)|34842582|77dd66
+px|444 RGB (12 bit)|625900730|ccbbaa
+px|444 RGB (12 bit)|852969465|77ff99
+px|444 RGB (12 bit)|-1401064855|226699
+px|444 RGB (12 bit)|-1851557086|bb2222
+px|444 RGB (12 bit)|-1217392800|ff6600
+px|444 RGB (12 bit)|1828025099|3300bb
+px|444 RGB (12 bit)|-2122286729|997777
+px|444 RGB (12 bit)|-573241003|995555
+px|444 RGB (12 bit)|-1194320713|ccbb77
+px|444 RGB (12 bit)|1668516485|aa8855
+px|444 RGB (12 bit)|1959763287|dd5577
+px|444 RGB (12 bit)|-899244906|cc9966
+px|444 RGB (12 bit)|825281771|cceebb
+px|444 RGB (12 bit)|-1847660980|ee44cc
+px|444 RGB (12 bit)|-1462468780|ff5544
+px|444 RGB (12 bit)|-1210386580|7766cc
+px|444 RGB (12 bit)|421770728|55ee88
+px|444 RGB (12 bit)|994459514|ff77aa
+px|444 RGB (12 bit)|-584164378|bbee66
+px|444 RGB (12 bit)|3267|cccc33
+px|444 RGB (12 bit)|1181|4499dd
+px|444 RGB (12 bit)|2294|88ff66
+px|444 RGB (12 bit)|575|2233ff
+px|444 RGB (12 bit)|1356|5544cc
+px|444 RGB (12 bit)|4085|ffff55
+px|444 RGB (12 bit)|969|33cc99
+px|444 RGB (12 bit)|124|77cc
+px|444 RGB (12 bit)|733|22dddd
+px|444 RGB (12 bit)|2413|9966dd
+px|444 RGB (12 bit)|249|ff99
+px|444 RGB (12 bit)|1410|558822
+px|444 RGB (12 bit)|2809|aaff99
+px|444 RGB (12 bit)|1107|445533
+px|444 RGB (12 bit)|2105|883399
+px|444 RGB (12 bit)|2601|aa2299
+px|444 RGB (12 bit)|1614|6644ee
+px|444 RGB (12 bit)|3092|cc1144
+px|444 RGB (12 bit)|248|ff88
+px|444 RGB (12 bit)|547|222233
+px|444 RGB (12 bit)|2976|bbaa00
+px|444 RGB (12 bit)|4016|ffbb00
+px|444 RGB (12 bit)|2283|88eebb
+px|444 RGB (12 bit)|8|88
+cm|8-Color RGB (3 bit)|3|13d7b900b14e31a1
+px|8-Color RGB (3 bit)|-1|ffffff
+px|8-Color RGB (3 bit)|-2|ffff00
+px|8-Color RGB (3 bit)|8|0
+px|8-Color RGB (3 bit)|13|ff00ff
+px|8-Color RGB (3 bit)|255|ffffff
+px|8-Color RGB (3 bit)|256|0
+px|8-Color RGB (3 bit)|4095|ffffff
+px|8-Color RGB (3 bit)|65535|ffffff
+px|8-Color RGB (3 bit)|2147483647|ffffff
+px|8-Color RGB (3 bit)|-2147483648|0
+px|8-Color RGB (3 bit)|305419896|0
+px|8-Color RGB (3 bit)|971028419|ffff
+px|8-Color RGB (3 bit)|10901183|ffffff
+px|8-Color RGB (3 bit)|-365063487|ff
+px|8-Color RGB (3 bit)|1894339409|ff
+px|8-Color RGB (3 bit)|-333505266|ffff00
+px|8-Color RGB (3 bit)|-793217601|ffffff
+px|8-Color RGB (3 bit)|-1890877689|ffffff
+px|8-Color RGB (3 bit)|561068981|ff00ff
+px|8-Color RGB (3 bit)|-22339085|ffff
+px|8-Color RGB (3 bit)|-1350609805|ffff
+px|8-Color RGB (3 bit)|-1201692579|ff00ff
+px|8-Color RGB (3 bit)|-944889030|ff00
+px|8-Color RGB (3 bit)|1375469448|0
+px|8-Color RGB (3 bit)|1403731354|ff00
+px|8-Color RGB (3 bit)|-283200387|ff00ff
+px|8-Color RGB (3 bit)|567781806|ffff00
+px|8-Color RGB (3 bit)|1929137792|0
+px|8-Color RGB (3 bit)|155469378|ff00
+px|8-Color RGB (3 bit)|-822875662|ff00
+px|8-Color RGB (3 bit)|2137421687|ffffff
+px|8-Color RGB (3 bit)|1759189476|ff0000
+px|8-Color RGB (3 bit)|-2140341143|ff
+px|8-Color RGB (3 bit)|772576238|ffff00
+px|8-Color RGB (3 bit)|-146782504|0
+px|8-Color RGB (3 bit)|6|ffff00
+px|8-Color RGB (3 bit)|0|0
+px|8-Color RGB (3 bit)|5|ff00ff
+px|8-Color RGB (3 bit)|4|ff0000
+px|8-Color RGB (3 bit)|7|ffffff
+px|8-Color RGB (3 bit)|1|ff
+px|8-Color RGB (3 bit)|0|0
+px|8-Color RGB (3 bit)|0|0
+px|8-Color RGB (3 bit)|7|ffffff
+px|8-Color RGB (3 bit)|6|ffff00
+px|8-Color RGB (3 bit)|2|ff00
+px|8-Color RGB (3 bit)|2|ff00
+px|8-Color RGB (3 bit)|4|ff0000
+px|8-Color RGB (3 bit)|1|ff
+px|8-Color RGB (3 bit)|4|ff0000
+px|8-Color RGB (3 bit)|4|ff0000
+px|8-Color RGB (3 bit)|6|ffff00
+px|8-Color RGB (3 bit)|5|ff00ff
+px|8-Color RGB (3 bit)|1|ff
+px|8-Color RGB (3 bit)|1|ff
+px|8-Color RGB (3 bit)|7|ffffff
+px|8-Color RGB (3 bit)|7|ffffff
+px|8-Color RGB (3 bit)|0|0
+px|8-Color RGB (3 bit)|2|ff00
+cm|Atari 2600 (7 bit)|7|9b65e16035529631
+px|Atari 2600 (7 bit)|-1|0
+px|Atari 2600 (7 bit)|-2|0
+px|Atari 2600 (7 bit)|128|0
+px|Atari 2600 (7 bit)|133|0
+px|Atari 2600 (7 bit)|255|0
+px|Atari 2600 (7 bit)|256|0
+px|Atari 2600 (7 bit)|4095|0
+px|Atari 2600 (7 bit)|65535|0
+px|Atari 2600 (7 bit)|2147483647|0
+px|Atari 2600 (7 bit)|-2147483648|0
+px|Atari 2600 (7 bit)|305419896|0
+px|Atari 2600 (7 bit)|-644646894|7d2b00
+px|Atari 2600 (7 bit)|1878694673|590700
+px|Atari 2600 (7 bit)|-2117967950|0
+px|Atari 2600 (7 bit)|189621039|ffb2ff
+px|Atari 2600 (7 bit)|1168508150|0
+px|Atari 2600 (7 bit)|-1957442526|96034e
+px|Atari 2600 (7 bit)|2085890942|e8d326
+px|Atari 2600 (7 bit)|53180291|0
+px|Atari 2600 (7 bit)|87067890|0
+px|Atari 2600 (7 bit)|-1410715464|0
+px|Atari 2600 (7 bit)|-2038918153|0
+px|Atari 2600 (7 bit)|-1680981490|e8d326
+px|Atari 2600 (7 bit)|5021177|0
+px|Atari 2600 (7 bit)|1080070279|0
+px|Atari 2600 (7 bit)|1113185360|f25
+px|Atari 2600 (7 bit)|904142920|65
+px|Atari 2600 (7 bit)|-1031850865|0
+px|Atari 2600 (7 bit)|922450367|0
+px|Atari 2600 (7 bit)|-1170458372|0
+px|Atari 2600 (7 bit)|294569972|0
+px|Atari 2600 (7 bit)|-422195845|816c00
+px|Atari 2600 (7 bit)|-1915125071|0
+px|Atari 2600 (7 bit)|245045889|0
+px|Atari 2600 (7 bit)|-1786340515|42d58f
+px|Atari 2600 (7 bit)|99|d9a06
+px|Atari 2600 (7 bit)|37|ff6cb7
+px|Atari 2600 (7 bit)|38|ff91dc
+px|Atari 2600 (7 bit)|30|ffa190
+px|Atari 2600 (7 bit)|104|2200
+px|Atari 2600 (7 bit)|47|ffb2ff
+px|Atari 2600 (7 bit)|72|65
+px|Atari 2600 (7 bit)|13|c3af01
+px|Atari 2600 (7 bit)|13|c3af01
+px|Atari 2600 (7 bit)|21|e7952b
+px|Atari 2600 (7 bit)|113|73a00
+px|Atari 2600 (7 bit)|65|4b4
+px|Atari 2600 (7 bit)|75|1b6ad8
+px|Atari 2600 (7 bit)|107|2b9500
+px|Atari 2600 (7 bit)|5|a1a1a1
+px|Atari 2600 (7 bit)|3|5f5f5f
+px|Atari 2600 (7 bit)|65|4b4
+px|Atari 2600 (7 bit)|92|1aae68
+px|Atari 2600 (7 bit)|48|1e007d
+px|Atari 2600 (7 bit)|16|310000
+px|Atari 2600 (7 bit)|19|a45200
+px|Atari 2600 (7 bit)|71|cddeff
+px|Atari 2600 (7 bit)|2|373737
+px|Atari 2600 (7 bit)|73|1e8c
+cm|XTerm16 (4 bit)|4|86344c11709c33d9
+px|XTerm16 (4 bit)|-1|ffffff
+px|XTerm16 (4 bit)|-2|ffff
+px|XTerm16 (4 bit)|16|0
+px|XTerm16 (4 bit)|21|800080
+px|XTerm16 (4 bit)|255|ffffff
+px|XTerm16 (4 bit)|256|0
+px|XTerm16 (4 bit)|4095|ffffff
+px|XTerm16 (4 bit)|65535|ffffff
+px|XTerm16 (4 bit)|2147483647|ffffff
+px|XTerm16 (4 bit)|-2147483648|0
+px|XTerm16 (4 bit)|305419896|808080
+px|XTerm16 (4 bit)|1816175487|ffffff
+px|XTerm16 (4 bit)|-261120516|ff
+px|XTerm16 (4 bit)|-489959279|800000
+px|XTerm16 (4 bit)|-59043286|ff00
+px|XTerm16 (4 bit)|157739671|c0c0c0
+px|XTerm16 (4 bit)|-2053243939|ff00ff
+px|XTerm16 (4 bit)|1378261309|ff00ff
+px|XTerm16 (4 bit)|370920904|808080
+px|XTerm16 (4 bit)|665227414|8080
+px|XTerm16 (4 bit)|1915487450|ff00
+px|XTerm16 (4 bit)|759568553|ff0000
+px|XTerm16 (4 bit)|1264724503|c0c0c0
+px|XTerm16 (4 bit)|78850450|8000
+px|XTerm16 (4 bit)|2137322969|ff0000
+px|XTerm16 (4 bit)|1314802367|ffffff
+px|XTerm16 (4 bit)|-1882680198|ff00
+px|XTerm16 (4 bit)|2045090587|ffff00
+px|XTerm16 (4 bit)|-33615251|ff00ff
+px|XTerm16 (4 bit)|-463957737|c0c0c0
+px|XTerm16 (4 bit)|-1773533618|ffff
+px|XTerm16 (4 bit)|-126980873|c0c0c0
+px|XTerm16 (4 bit)|-637945477|ffff00
+px|XTerm16 (4 bit)|-1373776688|0
+px|XTerm16 (4 bit)|-1312365526|ff00
+px|XTerm16 (4 bit)|7|c0c0c0
+px|XTerm16 (4 bit)|1|800000
+px|XTerm16 (4 bit)|12|ff
+px|XTerm16 (4 bit)|2|8000
+px|XTerm16 (4 bit)|13|ff00ff
+px|XTerm16 (4 bit)|4|80
+px|XTerm16 (4 bit)|15|ffffff
+px|XTerm16 (4 bit)|3|808000
+px|XTerm16 (4 bit)|11|ffff00
+px|XTerm16 (4 bit)|15|ffffff
+px|XTerm16 (4 bit)|13|ff00ff
+px|XTerm16 (4 bit)|14|ffff
+px|XTerm16 (4 bit)|4|80
+px|XTerm16 (4 bit)|7|c0c0c0
+px|XTerm16 (4 bit)|11|ffff00
+px|XTerm16 (4 bit)|2|8000
+px|XTerm16 (4 bit)|13|ff00ff
+px|XTerm16 (4 bit)|8|808080
+px|XTerm16 (4 bit)|6|8080
+px|XTerm16 (4 bit)|10|ff00
+px|XTerm16 (4 bit)|14|ffff
+px|XTerm16 (4 bit)|10|ff00
+px|XTerm16 (4 bit)|7|c0c0c0
+px|XTerm16 (4 bit)|5|800080
+cm|XTerm256 (8 bit)|8|f8313228e1f316f5
+px|XTerm256 (8 bit)|-1|eeeeee
+px|XTerm256 (8 bit)|-2|e4e4e4
+px|XTerm256 (8 bit)|256|0
+px|XTerm256 (8 bit)|261|800080
+px|XTerm256 (8 bit)|255|eeeeee
+px|XTerm256 (8 bit)|256|0
+px|XTerm256 (8 bit)|4095|eeeeee
+px|XTerm256 (8 bit)|65535|eeeeee
+px|XTerm256 (8 bit)|2147483647|eeeeee
+px|XTerm256 (8 bit)|-2147483648|0
+px|XTerm256 (8 bit)|305419896|87ff87
+px|XTerm256 (8 bit)|-1098482206|ffff00
+px|XTerm256 (8 bit)|-829461494|ff00
+px|XTerm256 (8 bit)|-980803957|af87af
+px|XTerm256 (8 bit)|2108617539|5f87af
+px|XTerm256 (8 bit)|587536438|5f0087
+px|XTerm256 (8 bit)|-733122772|d7d7
+px|XTerm256 (8 bit)|-566033053|875fff
+px|XTerm256 (8 bit)|1264197302|dfafdf
+px|XTerm256 (8 bit)|1772713111|afd7af
+px|XTerm256 (8 bit)|-1024343100|ff0000
+px|XTerm256 (8 bit)|-749814142|af5f00
+px|XTerm256 (8 bit)|-218715209|dfafff
+px|XTerm256 (8 bit)|-6205833|87ff5f
+px|XTerm256 (8 bit)|129877035|d7af
+px|XTerm256 (8 bit)|1294279111|ff00af
+px|XTerm256 (8 bit)|741841365|ff87ff
+px|XTerm256 (8 bit)|659712441|dfdf5f
+px|XTerm256 (8 bit)|-1334749801|afd7af
+px|XTerm256 (8 bit)|-79309517|ffff
+px|XTerm256 (8 bit)|-864318393|5faf5f
+px|XTerm256 (8 bit)|14377567|875f5f
+px|XTerm256 (8 bit)|1454313409|dfffaf
+px|XTerm256 (8 bit)|-1934981700|dfdfdf
+px|XTerm256 (8 bit)|1777169457|ffaf
+px|XTerm256 (8 bit)|70|5faf00
+px|XTerm256 (8 bit)|248|a8a8a8
+px|XTerm256 (8 bit)|226|ffff00
+px|XTerm256 (8 bit)|47|ff5f
+px|XTerm256 (8 bit)|56|5f00d7
+px|XTerm256 (8 bit)|27|5fff
+px|XTerm256 (8 bit)|236|303030
+px|XTerm256 (8 bit)|6|8080
+px|XTerm256 (8 bit)|177|d787ff
+px|XTerm256 (8 bit)|199|ff00af
+px|XTerm256 (8 bit)|208|ff8700
+px|XTerm256 (8 bit)|118|87ff00
+px|XTerm256 (8 bit)|247|9e9e9e
+px|XTerm256 (8 bit)|137|af875f
+px|XTerm256 (8 bit)|38|afd7
+px|XTerm256 (8 bit)|251|c6c6c6
+px|XTerm256 (8 bit)|154|afff00
+px|XTerm256 (8 bit)|18|87
+px|XTerm256 (8 bit)|90|870087
+px|XTerm256 (8 bit)|54|5f0087
+px|XTerm256 (8 bit)|16|0
+px|XTerm256 (8 bit)|148|afd700
+px|XTerm256 (8 bit)|185|dfdf5f
+px|XTerm256 (8 bit)|138|af8787
+cm|Grayscale (4 bit)|4|b9a9e56e987d4a45
+px|Grayscale (4 bit)|-1|ffffff
+px|Grayscale (4 bit)|-2|eeeeee
+px|Grayscale (4 bit)|16|0
+px|Grayscale (4 bit)|21|555555
+px|Grayscale (4 bit)|255|ffffff
+px|Grayscale (4 bit)|256|0
+px|Grayscale (4 bit)|4095|ffffff
+px|Grayscale (4 bit)|65535|ffffff
+px|Grayscale (4 bit)|2147483647|ffffff
+px|Grayscale (4 bit)|-2147483648|0
+px|Grayscale (4 bit)|305419896|888888
+px|Grayscale (4 bit)|-1226930606|222222
+px|Grayscale (4 bit)|1870121990|666666
+px|Grayscale (4 bit)|1164529681|111111
+px|Grayscale (4 bit)|2047049151|ffffff
+px|Grayscale (4 bit)|2142209884|cccccc
+px|Grayscale (4 bit)|-1023037815|999999
+px|Grayscale (4 bit)|-1119023536|0
+px|Grayscale (4 bit)|-1234292032|0
+px|Grayscale (4 bit)|-1641749525|bbbbbb
+px|Grayscale (4 bit)|-169794911|111111
+px|Grayscale (4 bit)|-125220144|0
+px|Grayscale (4 bit)|716620689|111111
+px|Grayscale (4 bit)|-1700589550|222222
+px|Grayscale (4 bit)|1242232920|888888
+px|Grayscale (4 bit)|-203567960|888888
+px|Grayscale (4 bit)|1255175213|dddddd
+px|Grayscale (4 bit)|2030637888|0
+px|Grayscale (4 bit)|1785418441|999999
+px|Grayscale (4 bit)|1472890240|0
+px|Grayscale (4 bit)|-987355164|444444
+px|Grayscale (4 bit)|1210652410|aaaaaa
+px|Grayscale (4 bit)|2001478334|eeeeee
+px|Grayscale (4 bit)|437592420|444444
+px|Grayscale (4 bit)|-1222568283|555555
+px|Grayscale (4 bit)|9|999999
+px|Grayscale (4 bit)|9|999999
+px|Grayscale (4 bit)|0|0
+px|Grayscale (4 bit)|14|eeeeee
+px|Grayscale (4 bit)|4|444444
+px|Grayscale (4 bit)|5|555555
+px|Grayscale (4 bit)|1|111111
+px|Grayscale (4 bit)|11|bbbbbb
+px|Grayscale (4 bit)|8|888888
+px|Grayscale (4 bit)|1|111111
+px|Grayscale (4 bit)|8|888888
+px|Grayscale (4 bit)|0|0
+px|Grayscale (4 bit)|4|444444
+px|Grayscale (4 bit)|6|666666
+px|Grayscale (4 bit)|11|bbbbbb
+px|Grayscale (4 bit)|5|555555
+px|Grayscale (4 bit)|10|aaaaaa
+px|Grayscale (4 bit)|0|0
+px|Grayscale (4 bit)|1|111111
+px|Grayscale (4 bit)|4|444444
+px|Grayscale (4 bit)|7|777777
+px|Grayscale (4 bit)|8|888888
+px|Grayscale (4 bit)|13|dddddd
+px|Grayscale (4 bit)|15|ffffff
+cm|VGA256 (8 bit)|8|541b5221ca20682
+px|VGA256 (8 bit)|-1|0
+px|VGA256 (8 bit)|-2|0
+px|VGA256 (8 bit)|256|0
+px|VGA256 (8 bit)|261|aa00aa
+px|VGA256 (8 bit)|255|0
+px|VGA256 (8 bit)|256|0
+px|VGA256 (8 bit)|4095|0
+px|VGA256 (8 bit)|65535|0
+px|VGA256 (8 bit)|2147483647|0
+px|VGA256 (8 bit)|-2147483648|0
+px|VGA256 (8 bit)|305419896|7100
+px|VGA256 (8 bit)|1632200486|ff007d
+px|VGA256 (8 bit)|45051643|0
+px|VGA256 (8 bit)|1643555024|412020
+px|VGA256 (8 bit)|-759055073|ffffff
+px|VGA256 (8 bit)|-493104945|412028
+px|VGA256 (8 bit)|5214384|41
+px|VGA256 (8 bit)|1322787745|715951
+px|VGA256 (8 bit)|1207659161|595171
+px|VGA256 (8 bit)|1653464266|302041
+px|VGA256 (8 bit)|1055115483|204138
+px|VGA256 (8 bit)|-998234078|7d00ff
+px|VGA256 (8 bit)|1646414473|714538
+px|VGA256 (8 bit)|-146294520|555555
+px|VGA256 (8 bit)|-246061701|7155
+px|VGA256 (8 bit)|165179361|302c41
+px|VGA256 (8 bit)|-1869559916|387171
+px|VGA256 (8 bit)|1274381769|282041
+px|VGA256 (8 bit)|-1552018483|412038
+px|VGA256 (8 bit)|1117269867|550071
+px|VGA256 (8 bit)|-1656173722|b6dbff
+px|VGA256 (8 bit)|-1538202801|7d9eff
+px|VGA256 (8 bit)|184085998|34412c
+px|VGA256 (8 bit)|-172475099|ff00be
+px|VGA256 (8 bit)|-356860166|0
+px|VGA256 (8 bit)|43|ffbe00
+px|VGA256 (8 bit)|13|ff55ff
+px|VGA256 (8 bit)|78|7dbeff
+px|VGA256 (8 bit)|14|ffff55
+px|VGA256 (8 bit)|29|cbcbcb
+px|VGA256 (8 bit)|86|ffb6db
+px|VGA256 (8 bit)|219|204138
+px|VGA256 (8 bit)|168|517151
+px|VGA256 (8 bit)|154|615171
+px|VGA256 (8 bit)|10|55ff55
+px|VGA256 (8 bit)|143|457138
+px|VGA256 (8 bit)|209|412820
+px|VGA256 (8 bit)|80|b6b6ff
+px|VGA256 (8 bit)|21|454545
+px|VGA256 (8 bit)|219|204138
+px|VGA256 (8 bit)|252|0
+px|VGA256 (8 bit)|71|9eff7d
+px|VGA256 (8 bit)|71|9eff7d
+px|VGA256 (8 bit)|196|4141
+px|VGA256 (8 bit)|9|5555ff
+px|VGA256 (8 bit)|20|383838
+px|VGA256 (8 bit)|22|515151
+px|VGA256 (8 bit)|139|716138
+px|VGA256 (8 bit)|123|7155

@@ -101,8 +101,8 @@ Updated 2026-11-20 by checking STATUS.md and the code; progress: 85 of 302 done,
 - [ ] Reptar Local Bus
 - [x] Telnet (protocol mode, port)
 - [x] Real-Time Clock (seconds or milliseconds; epoch types)
-- [ ] RGB Video (resolution, color model, reset behavior, custom)
-- [ ] Video component (RGB Video tool)
+- [x] RGB Video (resolution, color model, reset behavior, custom)
+- [x] Video component (RGB Video tool)
 - [ ] IO colors (on, off, background) and Active On High? attribute
 
 ## Components: Input/Output Extra library
@@ -408,7 +408,7 @@ Updated 2026-11-20 by checking STATUS.md and the code; progress: 85 of 302 done,
 
 ## Dialogs and messages
 
-- [ ] Unsaved-changes confirmation on close and quit
+- [x] Unsaved-changes confirmation on close and quit (also New and Open)
 - [ ] Open already-open file (cancel, lose changes, new window)
 - [ ] Clear history and circuit removal confirmations
 - [~] Circuit name dialog (duplicate name and keyword checks)

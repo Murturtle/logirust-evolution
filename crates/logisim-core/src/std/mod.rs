@@ -24,4 +24,5 @@ pub mod telnet;
 pub mod text;
 pub mod transistor;
 pub mod tty;
+pub mod video;
 pub mod wiring;

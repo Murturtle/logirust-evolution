@@ -1143,7 +1143,7 @@ impl MemState {
 
 // ---- propagation -----------------------------------------------------------------------------
 
-type Out = Vec<(usize, Value)>;
+pub type Out = Vec<(usize, Value)>;
 
 fn is_separate(a: &MemAttributes) -> bool {
     // `Ram.isSeparate`: `isSeparateDataBus(bus)` with the (non-null) RAM bus attribute
@@ -1157,6 +1157,17 @@ fn has_controlled_output(a: &MemAttributes) -> bool {
 /// `Ram.propagate`
 pub fn propagate_ram(a: &MemAttributes, st: &mut MemState, rd: &dyn Fn(usize) -> Value) -> Out {
     let mut out: Out = Vec::new();
+    propagate_ram_into(a, st, rd, &mut out);
+    out
+}
+
+/// [`propagate_ram`] appending to `out` (no allocation per call; fast mode).
+pub fn propagate_ram_into(
+    a: &MemAttributes,
+    st: &mut MemState,
+    rd: &dyn Fn(usize) -> Value,
+    out: &mut Out,
+) {
     // first we check the clear pin
     if a.clear_pin {
         let clear_value = rd(a.clr_index(0) as usize);
@@ -1171,7 +1182,7 @@ pub fn propagate_ram(a: &MemAttributes, st: &mut MemState, rd: &dyn Fn(usize) ->
                 };
                 out.push((a.data_out_index(i) as usize, port_val));
             }
-            return out;
+            return;
         }
     }
 
@@ -1186,27 +1197,10 @@ pub fn propagate_ram(a: &MemAttributes, st: &mut MemState, rd: &dyn Fn(usize) ->
 
     // now we handle the two different behaviors, line-enables or byte-enables
     if a.enables == Enables::Line {
-        propagate_line_enables(
-            a,
-            st,
-            rd,
-            addr,
-            good_addr,
-            addr_value.is_error_value(),
-            &mut out,
-        );
+        propagate_line_enables(a, st, rd, addr, good_addr, addr_value.is_error_value(), out);
     } else {
-        propagate_byte_enables(
-            a,
-            st,
-            rd,
-            addr,
-            good_addr,
-            addr_value.is_error_value(),
-            &mut out,
-        );
+        propagate_byte_enables(a, st, rd, addr, good_addr, addr_value.is_error_value(), out);
     }
-    out
 }
 
 fn propagate_line_enables(
@@ -1343,6 +1337,17 @@ fn propagate_byte_enables(
 /// `Rom.propagate`
 pub fn propagate_rom(a: &MemAttributes, st: &mut MemState, rd: &dyn Fn(usize) -> Value) -> Out {
     let mut out: Out = Vec::new();
+    propagate_rom_into(a, st, rd, &mut out);
+    out
+}
+
+/// [`propagate_rom`] appending to `out` (no allocation per call; fast mode).
+pub fn propagate_rom_into(
+    a: &MemAttributes,
+    st: &mut MemState,
+    rd: &dyn Fn(usize) -> Value,
+    out: &mut Out,
+) {
     let data_bits = a.data_bits;
     let addr_value = rd(a.addr_index(0) as usize);
     let nr_data_lines = a.nr_data_out_ports();
@@ -1352,7 +1357,7 @@ pub fn propagate_rom(a: &MemAttributes, st: &mut MemState, rd: &dyn Fn(usize) ->
         for i in 0..nr_data_lines {
             out.push((a.data_out_index(i) as usize, Value::create_error(data_bits)));
         }
-        return out;
+        return;
     }
     if !addr_value.is_fully_defined() {
         for i in 0..nr_data_lines {
@@ -1361,7 +1366,7 @@ pub fn propagate_rom(a: &MemAttributes, st: &mut MemState, rd: &dyn Fn(usize) ->
                 Value::create_unknown(data_bits),
             ));
         }
-        return out;
+        return;
     }
     if addr != st.cur_addr {
         st.set_current(addr);
@@ -1382,7 +1387,6 @@ pub fn propagate_rom(a: &MemAttributes, st: &mut MemState, rd: &dyn Fn(usize) ->
             },
         ));
     }
-    out
 }
 
 // ---- painting --------------------------------------------------------------------------------

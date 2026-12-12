@@ -1,0 +1,311 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="5.1.0dev" version="1.0">
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#I/O" name="4"/>
+  <main name="main"/>
+  <circuit name="main">
+    <comp lib="4" loc="(100,200)" name="RGB Video">
+      <a name="color" val="888 RGB (24 bit)"/>
+      <a name="cursor" val="No Cursor"/>
+      <a name="height" val="3"/>
+      <a name="reset" val="Synchronous"/>
+      <a name="scale" val="8"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(120,200)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(140,200)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="0" loc="(150,230)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x2"/>
+      <a name="width" val="2"/>
+    </comp>
+    <wire from="(150,200)" to="(150,230)"/>
+    <comp lib="0" loc="(160,260)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x3366cc"/>
+      <a name="width" val="24"/>
+    </comp>
+    <wire from="(160,200)" to="(160,260)"/>
+    <comp lib="4" loc="(260,200)" name="RGB Video">
+      <a name="color" val="555 RGB (15 bit)"/>
+      <a name="cursor" val="No Cursor"/>
+      <a name="height" val="4"/>
+      <a name="reset" val="Asynchronous"/>
+      <a name="scale" val="6"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(280,200)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(300,200)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="3"/>
+    </comp>
+    <comp lib="0" loc="(310,230)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x2"/>
+      <a name="width" val="2"/>
+    </comp>
+    <wire from="(310,200)" to="(310,230)"/>
+    <comp lib="0" loc="(320,260)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x7c1f"/>
+      <a name="width" val="15"/>
+    </comp>
+    <wire from="(320,200)" to="(320,260)"/>
+    <comp lib="4" loc="(420,200)" name="RGB Video">
+      <a name="color" val="565 RGB (16 bit)"/>
+      <a name="cursor" val="No Cursor"/>
+      <a name="height" val="3"/>
+      <a name="reset" val="Asynchronous"/>
+      <a name="scale" val="8"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(440,200)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(460,200)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="0" loc="(470,230)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x2"/>
+      <a name="width" val="2"/>
+    </comp>
+    <wire from="(470,200)" to="(470,230)"/>
+    <comp lib="0" loc="(480,260)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x7e0"/>
+      <a name="width" val="16"/>
+    </comp>
+    <wire from="(480,200)" to="(480,260)"/>
+    <comp lib="4" loc="(580,200)" name="RGB Video">
+      <a name="color" val="444 RGB (12 bit)"/>
+      <a name="cursor" val="No Cursor"/>
+      <a name="height" val="4"/>
+      <a name="reset" val="Synchronous"/>
+      <a name="scale" val="6"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(600,200)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(620,200)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="3"/>
+    </comp>
+    <comp lib="0" loc="(630,230)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x2"/>
+      <a name="width" val="2"/>
+    </comp>
+    <wire from="(630,200)" to="(630,230)"/>
+    <comp lib="0" loc="(640,260)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0xf80"/>
+      <a name="width" val="12"/>
+    </comp>
+    <wire from="(640,200)" to="(640,260)"/>
+    <comp lib="4" loc="(740,200)" name="RGB Video">
+      <a name="color" val="8-Color RGB (3 bit)"/>
+      <a name="cursor" val="No Cursor"/>
+      <a name="height" val="3"/>
+      <a name="reset" val="Asynchronous"/>
+      <a name="scale" val="8"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(760,200)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(780,200)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="0" loc="(790,230)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x2"/>
+      <a name="width" val="2"/>
+    </comp>
+    <wire from="(790,200)" to="(790,230)"/>
+    <comp lib="0" loc="(800,260)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x5"/>
+      <a name="width" val="3"/>
+    </comp>
+    <wire from="(800,200)" to="(800,260)"/>
+    <comp lib="4" loc="(100,400)" name="RGB Video">
+      <a name="color" val="Atari 2600 (7 bit)"/>
+      <a name="cursor" val="No Cursor"/>
+      <a name="height" val="4"/>
+      <a name="reset" val="Asynchronous"/>
+      <a name="scale" val="6"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(120,400)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(140,400)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="3"/>
+    </comp>
+    <comp lib="0" loc="(150,430)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x2"/>
+      <a name="width" val="2"/>
+    </comp>
+    <wire from="(150,400)" to="(150,430)"/>
+    <comp lib="0" loc="(160,460)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x55"/>
+      <a name="width" val="7"/>
+    </comp>
+    <wire from="(160,400)" to="(160,460)"/>
+    <comp lib="4" loc="(260,400)" name="RGB Video">
+      <a name="color" val="XTerm16 (4 bit)"/>
+      <a name="cursor" val="No Cursor"/>
+      <a name="height" val="3"/>
+      <a name="reset" val="Synchronous"/>
+      <a name="scale" val="8"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(280,400)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(300,400)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="0" loc="(310,430)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x2"/>
+      <a name="width" val="2"/>
+    </comp>
+    <wire from="(310,400)" to="(310,430)"/>
+    <comp lib="0" loc="(320,460)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x9"/>
+      <a name="width" val="4"/>
+    </comp>
+    <wire from="(320,400)" to="(320,460)"/>
+    <comp lib="4" loc="(420,400)" name="RGB Video">
+      <a name="color" val="XTerm256 (8 bit)"/>
+      <a name="cursor" val="No Cursor"/>
+      <a name="height" val="4"/>
+      <a name="reset" val="Asynchronous"/>
+      <a name="scale" val="6"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(440,400)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(460,400)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="3"/>
+    </comp>
+    <comp lib="0" loc="(470,430)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x2"/>
+      <a name="width" val="2"/>
+    </comp>
+    <wire from="(470,400)" to="(470,430)"/>
+    <comp lib="0" loc="(480,460)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0xc8"/>
+      <a name="width" val="8"/>
+    </comp>
+    <wire from="(480,400)" to="(480,460)"/>
+    <comp lib="4" loc="(580,400)" name="RGB Video">
+      <a name="color" val="Grayscale (4 bit)"/>
+      <a name="cursor" val="No Cursor"/>
+      <a name="height" val="3"/>
+      <a name="reset" val="Asynchronous"/>
+      <a name="scale" val="8"/>
+      <a name="width" val="4"/>
+    </comp>
+    <comp lib="0" loc="(600,400)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(620,400)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="2"/>
+    </comp>
+    <comp lib="0" loc="(630,430)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x2"/>
+      <a name="width" val="2"/>
+    </comp>
+    <wire from="(630,400)" to="(630,430)"/>
+    <comp lib="0" loc="(640,460)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0xb"/>
+      <a name="width" val="4"/>
+    </comp>
+    <wire from="(640,400)" to="(640,460)"/>
+    <comp lib="4" loc="(740,400)" name="RGB Video">
+      <a name="color" val="VGA256 (8 bit)"/>
+      <a name="cursor" val="No Cursor"/>
+      <a name="height" val="4"/>
+      <a name="reset" val="Synchronous"/>
+      <a name="scale" val="6"/>
+      <a name="width" val="5"/>
+    </comp>
+    <comp lib="0" loc="(760,400)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="1"/>
+    </comp>
+    <comp lib="0" loc="(780,400)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x1"/>
+      <a name="width" val="3"/>
+    </comp>
+    <comp lib="0" loc="(790,430)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x2"/>
+      <a name="width" val="2"/>
+    </comp>
+    <wire from="(790,400)" to="(790,430)"/>
+    <comp lib="0" loc="(800,460)" name="Constant">
+      <a name="facing" val="north"/>
+      <a name="value" val="0x28"/>
+      <a name="width" val="8"/>
+    </comp>
+    <wire from="(800,400)" to="(800,460)"/>
+    <comp lib="4" loc="(1000,500)" name="RGB Video">
+      <a name="cursor" val="No Cursor"/>
+    </comp>
+  </circuit>
+</project>

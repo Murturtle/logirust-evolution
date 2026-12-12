@@ -162,6 +162,14 @@ fn segment_displays() {
     check("segments", 5.0);
 }
 
+/// RGB Video: every colour model, two sizes and scales, plus the default 128x128 (no cursor:
+/// the blinking cursor follows the wall clock). One propagate only, so the screens are black in
+/// both (the first propagate sees the constants still unknown and uses up the first edge).
+#[test]
+fn video() {
+    check("video", 3.0);
+}
+
 #[test]
 fn memory() {
     check("memory", 1.0);

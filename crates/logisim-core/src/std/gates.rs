@@ -329,7 +329,24 @@ pub fn propagate(
     port_values: &[Option<Value>],
     error_if_undefined: bool,
 ) -> Value {
-    let mut inputs = Vec::new();
+    propagate_with(
+        kind,
+        attrs,
+        port_values,
+        error_if_undefined,
+        &mut Vec::new(),
+    )
+}
+
+/// [`propagate`] with a caller-provided buffer for the input values (no allocation).
+pub fn propagate_with(
+    kind: GateKind,
+    attrs: &GateAttributes,
+    port_values: &[Option<Value>],
+    error_if_undefined: bool,
+    inputs: &mut Vec<Value>,
+) -> Value {
+    inputs.clear();
     let mut error = false;
     for i in 1..=attrs.inputs {
         match port_values.get(i as usize).copied().flatten() {
@@ -347,7 +364,7 @@ pub fn propagate(
     if inputs.is_empty() || error {
         Value::create_error(attrs.width)
     } else {
-        pull_output(compute_output(kind, attrs.xor, &inputs), attrs.out)
+        pull_output(compute_output(kind, attrs.xor, inputs), attrs.out)
     }
 }
 

@@ -57,7 +57,10 @@ impl ValueChars {
 /// the Java identity checks against the 1-bit singletons are equivalent because `create`
 /// always returns the singletons for 1-bit values (only `createUnsafe` can break that).
 /// Colours are not part of this type; the UI layer maps values to theme colours.
+///
+/// `repr(C)`: the native simulation engine (`native.rs`) reads and writes values in place.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[repr(C)]
 pub struct Value {
     width: i32,
     error: i64,
@@ -151,6 +154,16 @@ impl Value {
                 unknown,
                 value,
             }
+        }
+    }
+
+    /// `create_unsafe` usable in constants.
+    pub const fn create_unsafe_const(width: i32, error: i64, unknown: i64, value: i64) -> Value {
+        Value {
+            width,
+            error,
+            unknown,
+            value,
         }
     }
 
@@ -401,7 +414,26 @@ impl Value {
         if bits == 1 {
             base
         } else {
-            Value::from_bits(&vec![base; bits.max(0) as usize])
+            // `from_bits(&vec![base; bits])` without the vector
+            let n = bits.max(0);
+            if n == 0 {
+                return Value::NIL;
+            }
+            if n > Self::MAX_WIDTH {
+                panic!("Cannot have more than {} bits in a value", Self::MAX_WIDTH);
+            }
+            let all = width_mask(n);
+            if base == Value::TRUE {
+                Value::create(n, 0, 0, all)
+            } else if base == Value::FALSE {
+                Value::create(n, 0, 0, 0)
+            } else if base == Value::UNKNOWN {
+                Value::create(n, 0, all, 0)
+            } else if base == Value::ERROR {
+                Value::create(n, all, 0, 0)
+            } else {
+                panic!("unrecognized value {base}");
+            }
         }
     }
 

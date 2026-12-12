@@ -190,6 +190,29 @@ All entries below are covered by golden tests (`crates/logisim-core/tests/golden
 - `TtyState.commit` with a one-row TTY (`rowData` empty) would index `rowData[-1]` in Java; the port ignores it.
 - Keyboard poker caret is drawn in black (the poker does not set a colour in Java).
 
+## RGB Video (std/io/Video.java; golden-verified: tests/golden_video.rs, golden_sim.rs `golden_video`)
+- **Synchronous reset needs WE**: the sync reset test sits inside `if (rising && WE == 1)`, after the pixel write
+  (Video.java `propagate`), so RST=1 without WE=1 on the edge does nothing. Buffered RGB Video does the same.
+- **`lastClock == null` counts as a rising edge**: the first propagate after creation, and after every width/height
+  change (`getState` makes a new State, keeping the old picture but resetting `lastClock`), writes a pixel when WE=1.
+  On the very first propagate of a loaded file the inputs are usually still unknown, so the edge is used up with
+  WE=U and nothing is written (seen in Java's own render, tests/golden/png/video.png).
+- Undefined X/Y/DATA read as -1 (`(int) toLongValue()`); X/Y outside the screen write nothing (clipped `fillRect`).
+- `resolution` is never saved (`isToSave` false). Loading a file that has it sets width/height to the preset, then the
+  `width`/`height` attributes (or their defaults when absent) override it; the shown resolution is recomputed as the
+  last preset matching width x height, else Custom. Width/height rows are shown only for Custom.
+- The writer sorts `<a>` elements by name (`XmlWriter.sort`), so a Video saves color, cursor, height, reset, scale, width.
+- Not compared with Java: an invalid attribute value in a file is skipped (the port's loader convention), and the
+  wall-clock cursor blink (even seconds) is not pixel-compared.
+
+## Engine: attribute edits keep the wire state
+- Java builds a new `CircuitWires.State` only when the connectivity changed (ends added/removed/replaced, wires,
+  tunnel labels, pull types, splitter bit maps; checked against the jar). Other attribute edits keep the bus values,
+  pins' driven values included. The port now keeps its `WireState` the same way (`ends_fingerprint` in sim.rs; it
+  used to rebuild on every edit, so a Video edited right after a clock change saw unknown inputs and used up its
+  `lastClock == null` edge, golden v47). Still different: after any edit the port marks every component dirty
+  (Java marks only the edited one); goldens compare the clock with a constant offset after an edit.
+
 ## External libraries
 - `LibraryManager` shares one `LoadedLibrary` per file; the port keys libraries by canonical path and loads each file
   once per project (a nested library used by two libraries is kept once).
@@ -265,6 +288,43 @@ CPU never read its Telnet input). It agrees with the accurate engine on all comp
 including the CPU with a program loaded. Differences left: it ignores `simrand`, refuses
 Power-On Reset and circuits that oscillate at start, and where a circuit oscillates later the two
 engines may stop at a different point.
+
+**Native compiled mode** (Simulate > Native compiled mode, 2026-12-11, `fastsim/native.rs` and
+`fastsim/native_*.c`): fast mode with its inner loop in C, built at run time with the system C
+compiler (`$LOGISIM_CC`, `cc`, `gcc` or `clang`, `-O2 -fwrapv`) and loaded with `dlopen`. The C
+source is fixed (the circuit is passed in as tables), so it is compiled once per process (about
+0.6 s) and nothing from the circuit is written into it. It runs exactly the fast-mode algorithm:
+same delays, same event order, same values (checked against the accurate engine on every sample
+and golden circuit, pong, the CPU, and the Telnet tests). Components without a C kernel (memories,
+TTY, keyboard, Telnet, counters, ...) are evaluated by the Rust fast-mode code through a callback,
+and so is a Shifter roll by twice its width or more (Java and Rust throw there).
+Without a C compiler, or on non-Unix systems, it falls back to fast mode and the canvas box says
+why. Same differences from Java as fast mode.
 - **Floating-point NaN and last bit**: 8/16-bit results keep Java's NaN bit patterns (including which operand's NaN comes
   through). Two cases depend on the Java VM: the payload of `NaN + NaN`, and the last bit of 64-bit
   `sin cos tan exp log log10 log1p pow` (HotSpot's own routines); these may differ.
+
+## Unsaved changes and close confirmation
+
+- Dirty tracking is `Project.undoMods > 0 || forcedDirty` (`Project.java:423`). Undoing past a
+  save drives the count negative, so the file counts as clean and closes without asking (kept).
+- DEVIATION: Java opens New/Open in another window; this port reuses the one window, so those two
+  also ask (`Frame.confirmClose`) before replacing unsaved work.
+
+## Canvas tool tips (`tooltip.rs`, golden `tests/golden/tips`, `tools/golden/GoldenTips.java`)
+
+- **Ports on the right/bottom edge never show a tip.** `Canvas.getToolTipText` snaps the pointer to
+  the 10-pixel grid and asks only the components that `contains` it; `InstanceFactory.contains` is
+  `Bounds.contains(loc, 0)`, which excludes the right and bottom edges. So an east-facing pin, an
+  Adder's output or carry-out, etc. give no tip, while west/north-facing ones do (Java
+  `Canvas.java:541`, `InstanceFactory.java:125`, `Bounds.java:148`). `ManagedComponent`s (Splitter,
+  RGB Video) use `AbstractComponent.contains` with a 1-pixel margin, so their edge ends work; the
+  Rust hit tests of Splitter and Video now use that margin too.
+- **A port without a tip hides the factory default.** `InstanceComponent.getToolTip` returns the
+  tip of the first end within distance < 10 even when it is null (e.g. an unlabelled subcircuit pin,
+  a flip-flop data input), and only falls back to `getDefaultToolTip` (the circuit name for
+  subcircuits) away from the ends; Canvas then tries the next containing component.
+- **Texts kept verbatim**: pin ports say "Add an input pin" / "Add an output pin" (`Pin.java:782`,
+  reusing the tool's tip strings); DIP switch ports use keys `DIP1`... that do not exist, so the key
+  itself is shown (`DipSwitch.java:247`); Splitter bit ranges are written high-low ("Bits 3-0 from
+  combined end", `appendBuf(buffer, i - 1, beginString)`, `Splitter.java:247`).

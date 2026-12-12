@@ -912,12 +912,24 @@ pub fn propagate(
     a: &ArithAttributes,
     rd: &dyn Fn(usize) -> Value,
 ) -> Vec<(usize, Value, i32)> {
+    let mut out = Vec::new();
+    propagate_into(kind, a, rd, &mut out);
+    out
+}
+
+/// [`propagate`] appending to `res` (no allocation per call; fast mode).
+pub fn propagate_into(
+    kind: ArithKind,
+    a: &ArithAttributes,
+    rd: &dyn Fn(usize) -> Value,
+    res: &mut Vec<(usize, Value, i32)>,
+) {
     let w = a.width.width();
     match kind {
         ArithKind::Adder => {
             let (sum, cout) = compute_sum(a.width, rd(IN0), rd(IN1), rd(C_IN));
             let delay = (w + 2) * PER_DELAY;
-            vec![(OUT, sum, delay), (C_OUT, cout, delay)]
+            res.extend([(OUT, sum, delay), (C_OUT, cout, delay)])
         }
         ArithKind::Subtractor => {
             let mut b_in = rd(C_IN);
@@ -926,7 +938,7 @@ pub fn propagate(
             }
             let (out, bout) = compute_sum(a.width, rd(IN0), rd(IN1).not(), b_in.not());
             let delay = (w + 4) * PER_DELAY;
-            vec![(OUT, out, delay), (C_OUT, bout.not(), delay)]
+            res.extend([(OUT, out, delay), (C_OUT, bout.not(), delay)])
         }
         ArithKind::Multiplier => {
             let unsigned_a = a.mode == Mode::Unsigned;
@@ -934,49 +946,49 @@ pub fn propagate(
             let (lo, hi) =
                 compute_product(a.width, rd(IN0), rd(IN1), rd(C_IN), unsigned_a, unsigned_b);
             let delay = w * (w + 2) * PER_DELAY;
-            vec![(OUT, lo, delay), (C_OUT, hi, delay)]
+            res.extend([(OUT, lo, delay), (C_OUT, hi, delay)])
         }
         ArithKind::Divider => {
             let unsigned = a.mode == Mode::Unsigned;
             let (q, r) = compute_result(a.width, rd(IN0), rd(IN1), rd(UPPER), unsigned);
             let delay = w * (w + 2) * PER_DELAY;
-            vec![(OUT, q, delay), (REM, r, delay)]
+            res.extend([(OUT, q, delay), (REM, r, delay)])
         }
         ArithKind::Negator => {
             let out = negate(rd(NEG_IN));
-            vec![(NEG_OUT, out, (w + 2) * PER_DELAY)]
+            res.extend([(NEG_OUT, out, (w + 2) * PER_DELAY)])
         }
         ArithKind::Comparator => {
             let (gt, eq, lt) = compare(&rd(IN0), &rd(IN1), a.mode != Mode::Unsigned);
             let delay = (w + 2) * PER_DELAY;
-            vec![(GT, gt, delay), (EQ, eq, delay), (LT, lt, delay)]
+            res.extend([(GT, gt, delay), (EQ, eq, delay), (LT, lt, delay)])
         }
         ArithKind::Shifter => {
             let out = shift(a, rd(IN0), rd(IN1));
-            vec![(OUT, out, w * (3 * PER_DELAY))]
+            res.extend([(OUT, out, w * (3 * PER_DELAY))])
         }
         ArithKind::Absolute => {
             let (out, overflow) = absolute(rd(0));
             let delay = (w + 2) * PER_DELAY;
-            vec![(1, out, delay), (2, overflow, delay)]
+            res.extend([(1, out, delay), (2, overflow, delay)])
         }
         ArithKind::MinMax => {
             let (min, max) = min_max(a.width, rd(0), rd(1), a.mode == Mode::Unsigned);
             let delay = (w + 2) * PER_DELAY;
-            vec![(2, min, delay), (3, max, delay)]
+            res.extend([(2, min, delay), (3, max, delay)])
         }
         ArithKind::SquareRoot => {
             let (root, rem) = square_root(a.width, rd(0), rd(2));
             let delay = w * (w + 2) * PER_DELAY;
-            vec![(1, root, delay), (3, rem, delay)]
+            res.extend([(1, root, delay), (3, rem, delay)])
         }
         ArithKind::Exponentiator => {
             let (lo, hi) = compute_power(a.width, rd(0), rd(1), a.mode == Mode::Unsigned);
             let delay = (w + 2) * PER_DELAY;
-            vec![
+            res.extend([
                 (2, Value::create_known(a.width, lo.to_long_value()), delay),
                 (3, Value::create_known(a.width, hi.to_long_value()), delay),
-            ]
+            ])
         }
     }
 }
