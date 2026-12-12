@@ -1037,6 +1037,15 @@ fn read_in(
                                 Some(None) => {}
                                 None => m.scale = d.scale,
                             }
+                            // PORT EXTENSION
+                            if m.buffered {
+                                use crate::std::video::{MAX_BUFFERS, MIN_BUFFERS};
+                                if let Some(Some(v)) =
+                                    int("buffers", MIN_BUFFERS.into(), MAX_BUFFERS.into())
+                                {
+                                    m.buffers = v;
+                                }
+                            }
                             Some(Kind::Video(m))
                         }
                         ("#I/O", "Keyboard") => {
@@ -2779,6 +2788,10 @@ pub fn write(project: &Project) -> String {
                     // (`resolution` is never saved: `isToSave`), and `XmlWriter.sort` then
                     // orders the `<a>` elements by name.
                     let d = crate::std::video::VideoAttributes::default();
+                    // PORT EXTENSION (sorts before `color`)
+                    if k.buffered && k.buffers != d.buffers {
+                        a(&mut attrs, "      ", "buffers", &k.buffers.to_string());
+                    }
                     if k.color != d.color {
                         a(&mut attrs, "      ", "color", k.color.name());
                     }

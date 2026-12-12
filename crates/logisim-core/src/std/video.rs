@@ -1,7 +1,8 @@
 //! Port of `std.io.Video` ("RGB Video", a `ManagedComponent`) and its attribute classes
 //! (`Video.VideoAttributes`, `Video.VideoAttributeOption`), plus the PORT EXTENSION
 //! "Buffered RGB Video" (not in Logisim Evolution; see `PLAN-UI.md` section 8): the same
-//! component with a back buffer and a SWAP input.
+//! component with any number of buffers, a DRAW bus choosing the one written and a SHOW bus
+//! choosing the one on screen.
 //!
 //! The screen is a [`PixelImage`] (`BufferedImage.TYPE_INT_ARGB`); every pixel written is opaque
 //! (`new Color(cm.getRGB(color))`), so the image is drawn without blending.
@@ -22,8 +23,13 @@ pub const P_WE: usize = 2;
 pub const P_X: usize = 3;
 pub const P_Y: usize = 4;
 pub const P_DATA: usize = 5;
-/// PORT EXTENSION (Buffered RGB Video only): swap front and back buffer on the clock edge.
-pub const P_SWAP: usize = 6;
+/// PORT EXTENSION (Buffered RGB Video only): the buffer that writes go to.
+pub const P_DRAW: usize = 6;
+/// PORT EXTENSION (Buffered RGB Video only): the buffer on screen (no clock needed).
+pub const P_SHOW: usize = 7;
+/// PORT EXTENSION: limits of the `buffers` attribute.
+pub const MIN_BUFFERS: i32 = 2;
+pub const MAX_BUFFERS: i32 = 256;
 
 /// `Video.BLINK_YES` / `BLINK_NO`
 pub const BLINK_YES: &str = "Blinking Dot";
@@ -199,6 +205,8 @@ pub struct VideoAttributes {
     pub scale: i32,
     /// PORT EXTENSION: Buffered RGB Video.
     pub buffered: bool,
+    /// PORT EXTENSION: how many buffers Buffered RGB Video has.
+    pub buffers: i32,
 }
 
 impl Default for VideoAttributes {
@@ -212,6 +220,7 @@ impl Default for VideoAttributes {
             height: 128,
             scale: 2,
             buffered: false,
+            buffers: MIN_BUFFERS,
         }
     }
 }
@@ -284,7 +293,7 @@ fn addr_bits(v: i32) -> i32 {
 }
 
 /// The ends set by the constructor and `configureComponent` (all inputs): RST, CLK, WE, X, Y,
-/// DATA, and for the buffered variant SWAP at (30, 0) between WE and X.
+/// DATA, and for the buffered variant DRAW at (30, 0) and SHOW at (70, 0).
 pub fn ports(a: &VideoAttributes) -> Vec<(Location, PortType, BitWidth)> {
     let l = |x| Location::create(x, 0, true);
     let mut v = vec![
@@ -304,20 +313,24 @@ pub fn ports(a: &VideoAttributes) -> Vec<(Location, PortType, BitWidth)> {
         ),
     ];
     if a.buffered {
-        v.push((l(30), PortType::Input, BitWidth::ONE));
+        let w = BitWidth::create(addr_bits(a.buffers));
+        v.push((l(30), PortType::Input, w));
+        v.push((l(70), PortType::Input, w));
     }
     v
 }
 
-/// `Video.State` (plus the back buffer of the buffered variant).
+/// `Video.State` (plus the buffers of the buffered variant).
 #[derive(Clone, Debug)]
 pub struct VideoState {
     /// `lastClock` (`null` = never ticked: the next tick counts as a rising edge).
     pub last_clock: Option<Value>,
-    /// `img` (the shown front buffer for Buffered RGB Video).
+    /// `img` (stays black for Buffered RGB Video: see [`VideoState::screen`]).
     pub img: PixelImage,
-    /// PORT EXTENSION: the back buffer (Buffered RGB Video only).
-    pub back: Option<PixelImage>,
+    /// PORT EXTENSION: the buffers (empty for RGB Video). Untouched ones share their pixels.
+    pub buffers: Vec<PixelImage>,
+    /// PORT EXTENSION: the SHOW value, -1 when it names no buffer.
+    pub show: i32,
     pub last_x: i32,
     pub last_y: i32,
     pub color: i32,
@@ -325,9 +338,11 @@ pub struct VideoState {
 
 impl VideoState {
     /// `new State(width, height, oldImage)`: black, with the old image drawn at (0, 0).
-    pub fn new(width: i32, height: i32, old: Option<&VideoState>, buffered: bool) -> VideoState {
+    /// `buffers` is 0 for RGB Video.
+    pub fn new(width: i32, height: i32, old: Option<&VideoState>, buffers: i32) -> VideoState {
+        let black = PixelImage::new(width, height, BLACK);
         let make = |o: Option<&PixelImage>| {
-            let mut img = PixelImage::new(width, height, BLACK);
+            let mut img = black.clone();
             if let Some(o) = o {
                 img.draw_image(o);
             }
@@ -335,8 +350,11 @@ impl VideoState {
         };
         VideoState {
             last_clock: None,
-            img: make(old.map(|s| &s.img)),
-            back: buffered.then(|| make(old.and_then(|s| s.back.as_ref()))),
+            img: make(old.filter(|_| buffers == 0).map(|s| &s.img)),
+            buffers: (0..buffers as usize)
+                .map(|i| make(old.and_then(|s| s.buffers.get(i))))
+                .collect(),
+            show: 0,
             last_x: 0,
             last_y: 0,
             color: 0,
@@ -345,7 +363,15 @@ impl VideoState {
 
     /// A fresh state for these attributes.
     pub fn for_attrs(a: &VideoAttributes) -> VideoState {
-        VideoState::new(a.width, a.height, None, a.buffered)
+        VideoState::new(a.width, a.height, None, buffer_count(a))
+    }
+
+    /// The picture on screen.
+    pub fn screen(&self) -> &PixelImage {
+        usize::try_from(self.show)
+            .ok()
+            .and_then(|i| self.buffers.get(i))
+            .unwrap_or(&self.img)
     }
 
     /// `State.tick`
@@ -362,29 +388,38 @@ impl VideoState {
     fn fits(&self, a: &VideoAttributes) -> bool {
         self.img.width() == a.width
             && self.img.height() == a.height
-            && self.back.is_some() == a.buffered
+            && self.buffers.len() == buffer_count(a) as usize
+    }
+}
+
+fn buffer_count(a: &VideoAttributes) -> i32 {
+    if a.buffered {
+        a.buffers
+    } else {
+        0
     }
 }
 
 /// `Video.getState`: a new state (keeping the old picture) when the size changed.
 pub fn sync_state(a: &VideoAttributes, st: &mut VideoState) {
     if !st.fits(a) {
-        *st = VideoState::new(a.width, a.height, Some(st), a.buffered);
+        *st = VideoState::new(a.width, a.height, Some(st), buffer_count(a));
     }
 }
 
 fn clear(st: &mut VideoState) {
     st.img.fill(BLACK);
-    if let Some(b) = st.back.as_mut() {
+    for b in &mut st.buffers {
         b.fill(BLACK);
     }
 }
 
 /// `Video.propagate` (no outputs). `rd(i)` is the value at end `i`.
 ///
-/// Buffered RGB Video (PORT EXTENSION): the write goes to the back buffer; on the same rising
-/// edge, after the write (and the synchronous reset), SWAP = 1 exchanges the buffers. Resets
-/// clear both buffers, under the same conditions as Video.
+/// Buffered RGB Video (PORT EXTENSION): the write goes to buffer DRAW; SHOW picks the buffer on
+/// screen at once. An undefined or unconnected DRAW or SHOW means buffer 0; a number past the
+/// last buffer writes nowhere or shows black. Resets clear every buffer, under the same
+/// conditions as Video.
 pub fn propagate(a: &VideoAttributes, st: &mut VideoState, rd: &dyn Fn(usize) -> Value) {
     sync_state(a, st);
     // `addr`: (int) val.toLongValue() (-1 when not fully defined)
@@ -395,22 +430,30 @@ pub fn propagate(a: &VideoAttributes, st: &mut VideoState, rd: &dyn Fn(usize) ->
     st.last_y = y;
     st.color = color;
     let cm = a.color;
+    // PORT EXTENSION: buffer numbers
+    let select = |p: usize| match rd(p).to_long_value() {
+        -1 => 0,
+        v => i32::try_from(v).unwrap_or(-1),
+    };
+    if a.buffered {
+        let show = select(P_SHOW);
+        st.show = if show < a.buffers { show } else { -1 };
+    }
     let rising = st.tick(rd(P_CLK));
     if rising && rd(P_WE) == Value::TRUE {
         let px = 0xFF00_0000 | cm.rgb(color);
-        match st.back.as_mut() {
-            Some(back) => back.set(x, y, px),
-            None => st.img.set(x, y, px),
+        if !a.buffered {
+            st.img.set(x, y, px);
+        } else if let Some(b) = usize::try_from(select(P_DRAW))
+            .ok()
+            .and_then(|i| st.buffers.get_mut(i))
+        {
+            b.set(x, y, px);
         }
         // QUIRK (kept): the synchronous reset only happens on a rising edge with WE = 1
         // (it sits inside the write branch), after the pixel was written.
         if a.reset_sync && rd(P_RST) == Value::TRUE {
             clear(st);
-        }
-    }
-    if a.buffered && rising && rd(P_SWAP) == Value::TRUE {
-        if let Some(back) = st.back.as_mut() {
-            std::mem::swap(&mut st.img, back);
         }
     }
     if !a.reset_sync && rd(P_RST) == Value::TRUE {
@@ -475,7 +518,7 @@ pub fn paint(
     // `getState` replaces a state of the wrong size (lastX/lastY/color back to 0) before drawing.
     let (last_x, last_y, color) = match state {
         Some(st) if st.fits(a) => {
-            g.draw_pixels(&st.img, x + 7, y + 7, s * w, s * h);
+            g.draw_pixels(st.screen(), x + 7, y + 7, s * w, s * h);
             (st.last_x, st.last_y, st.color)
         }
         Some(st) => {
@@ -485,7 +528,7 @@ pub fn paint(
             g.fill_rect(x + 7, y + 7, s * w, s * h);
             g.clip_rect(x + 7, y + 7, s * w, s * h);
             let (ow, oh) = (st.img.width(), st.img.height());
-            g.draw_pixels(&st.img, x + 7, y + 7, s * ow, s * oh);
+            g.draw_pixels(st.screen(), x + 7, y + 7, s * ow, s * oh);
             g.set_color(c);
             g.restore();
             (0, 0, 0)
@@ -516,14 +559,15 @@ pub fn tool_tip(a: &VideoAttributes, loc: Location, x: i32, y: i32) -> Option<St
     Some(match end {
         P_CLK => std.get("rgbVideoCLK"),
         // PORT EXTENSION (no Java string): on the buffered variant writes go to the hidden buffer
-        P_WE if a.buffered => format!("{} (writes go to the hidden buffer)", std.get("rgbVideoWE")),
+        P_WE if a.buffered => format!("{} (writes go to the draw buffer)", std.get("rgbVideoWE")),
         P_WE => std.get("rgbVideoWE"),
         P_X => std.get("rgbVideoX"),
         P_Y => std.get("rgbVideoY"),
         P_DATA => std.fmt("rgbVideoData", &[&a.color.name()]),
         P_RST => std.get("rgbVideoRST"),
-        // PORT EXTENSION (no Java string)
-        P_SWAP => "Swap: shows the hidden buffer on a rising clock edge".to_string(),
+        // PORT EXTENSION (no Java strings)
+        P_DRAW => format!("Draw buffer: writes go to this buffer (0-{})", a.buffers - 1),
+        P_SHOW => format!("Show buffer: this buffer is on screen (0-{})", a.buffers - 1),
         _ => return None,
     })
 }

@@ -3804,6 +3804,19 @@ impl Component {
                     v.push(int("height", "rgbVideoHeight", 2, 4096, a.height));
                 }
                 v.push(int("scale", "rgbVideoScale", 1, 8, a.scale));
+                if a.buffered {
+                    // PORT EXTENSION (no Java string)
+                    v.push(spec(
+                        "buffers",
+                        "Buffers".to_string(),
+                        AttrKind::Int {
+                            min: video::MIN_BUFFERS,
+                            max: video::MAX_BUFFERS,
+                        },
+                        a.buffers.to_string(),
+                        a.buffers.to_string(),
+                    ));
+                }
                 v
             }
             Kind::Tty(a) => {
@@ -5120,6 +5133,9 @@ impl Component {
                     "width" => a.set_width(int(2, 4096)?),
                     "height" => a.set_height(int(2, 4096)?),
                     "scale" => a.scale = int(1, 8)?,
+                    "buffers" if a.buffered => {
+                        a.buffers = int(video::MIN_BUFFERS, video::MAX_BUFFERS)?
+                    }
                     _ => return Err(bad()),
                 }
             }

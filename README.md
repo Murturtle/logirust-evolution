@@ -42,8 +42,8 @@ on the canvas says which part and the normal engine keeps running.
 **Native compiled mode:** *Simulate > Native compiled mode* compiles the fast engine's tables
 with the system C compiler (`cc` or `gcc`) at run time, and falls back to fast mode without one.
 
-**Displays:** *RGB Video* is ported. *Buffered RGB Video* is an addition of this port: a second
-buffer and a SWAP pin. Files that use it do not open in the Java app
+**Displays:** *RGB Video* is ported. *Buffered RGB Video* is an addition of this port: 2 to 256
+buffers, with a DRAW bus picking the one written and a SHOW bus picking the one on screen. Files that use it do not open in the Java app
 (`samples/buffered_video_demo.circ`).
 
 ## Numbers
@@ -73,7 +73,7 @@ circuits and 3000 half ticks were identical before and after.
 
 Precompiled nets with the same component delays, only what changed. About 6 times faster than
 the normal engine on the CPU design (about 12 times on a variant with two Telnet parts: 237 kHz
-against 20 kHz). It ignores random gate delays (`simrand`), and it refuses Power-On Reset and circuits that oscillate at
+against 20 kHz). It ignores random gate delays (`simrand`), and it refuses circuits that oscillate at
 start. How well it agrees with the accurate engine, after every half tick:
 
 - the CPU design with its Telnet parts and a program loaded, 20,000 half ticks: no differences

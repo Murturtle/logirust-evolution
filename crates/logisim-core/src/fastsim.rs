@@ -183,6 +183,8 @@ enum St {
     /// The output pin of a subcircuit: copies the child net (`ins[0]`) to the parent port.
     SubOut,
     Button(Value),
+    /// `PORState`: the output drops when its wall-clock timer runs out.
+    Por(Box<crate::std::por::PorState>),
     Dip(i32),
     Stick((i32, i32)),
     /// Telnet: the server and the `received` count last acted on (`Simulation.telnets`;
@@ -543,6 +545,7 @@ pub struct FastSim {
     cyc_count: Vec<u32>,
     clocks: Vec<u32>,
     rtcs: Vec<u32>,
+    pors: Vec<u32>,
     rtc_last: Option<std::time::Instant>,
     telnets: Vec<u32>,
     tick_count: i32,
@@ -923,13 +926,12 @@ impl<'a> Builder<'a> {
                         .cloned()
                         .unwrap_or_else(|| crate::std::video::VideoState::for_attrs(a)),
                 )),
-                // POR runs on a wall-clock timer: not modelled.
-                Kind::Por(_) => {
-                    return Err(Unsupported(format!(
-                        "{} is not supported by fast mode",
-                        label_of(c, comp.id)
-                    )))
-                }
+                Kind::Por(a) => St::Por(Box::new(
+                    st.pors
+                        .get(&comp.id)
+                        .cloned()
+                        .unwrap_or_else(|| crate::std::por::PorState::new(a)),
+                )),
             };
             let seq = is_seq(&comp.kind);
             let listen: Box<[u32]> = ports
@@ -960,6 +962,9 @@ impl<'a> Builder<'a> {
         }
         if matches!(op.kind, Kind::Rtc(_)) {
             self.fs.rtcs.push(i);
+        }
+        if matches!(op.kind, Kind::Por(_)) {
+            self.fs.pors.push(i);
         }
         if matches!(op.kind, Kind::Telnet(_)) {
             self.fs.telnets.push(i);
@@ -1233,6 +1238,9 @@ fn eval_op(
             Value::create_known(BitWidth::create(64), crate::std::rtc::now_value(a)),
             0,
         )),
+        (Kind::Por(_), St::Por(p)) => {
+            out.push((0, Value::create_known(BitWidth::ONE, p.output()), 0))
+        }
         (Kind::Clock(_), St::Clock(sending)) => {
             // `Clock.propagate`: only when the net shows another value
             if rd(0) != *sending {
@@ -1534,6 +1542,7 @@ impl FastSim {
             .clocks
             .iter_mut()
             .chain(self.rtcs.iter_mut())
+            .chain(self.pors.iter_mut())
             .chain(self.telnets.iter_mut())
         {
             *c = new_of[*c as usize];
@@ -1722,6 +1731,15 @@ impl FastSim {
                 self.rtc_last = Some(std::time::Instant::now());
                 for k in 0..self.rtcs.len() {
                     self.s.mark(self.rtcs[k]);
+                }
+            }
+        }
+        // POR timers, like `Simulation::por_poll`
+        for k in 0..self.pors.len() {
+            let i = self.pors[k];
+            if let St::Por(p) = &mut self.ops[i as usize].st {
+                if p.poll() {
+                    self.s.mark(i);
                 }
             }
         }
@@ -1972,6 +1990,11 @@ impl FastSim {
                         *s = *x;
                     }
                 }
+                (_, St::Por(p)) => {
+                    if let Some(x) = st.pors.get(&id) {
+                        **p = x.clone();
+                    }
+                }
                 (_, St::Button(v)) => {
                     if let Some(IoData::Value(x)) = st.io.get(&id) {
                         *v = *x;
@@ -2107,6 +2130,9 @@ impl FastSim {
                 St::Button(v) => {
                     st.io.insert(id, IoData::Value(*v));
                 }
+                St::Por(p) => {
+                    st.pors.insert(id, (**p).clone());
+                }
                 St::Dip(v) => {
                     if let Kind::Dip(a) = &op.kind {
                         st.io.insert(id, IoData::Dip(*v, a.size.width()));
@@ -2200,6 +2226,7 @@ fn empty_fast() -> FastSim {
         cyc_count: Vec::new(),
         clocks: Vec::new(),
         rtcs: Vec::new(),
+        pors: Vec::new(),
         rtc_last: None,
         telnets: Vec::new(),
         tick_count: 0,

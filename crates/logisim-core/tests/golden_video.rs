@@ -187,11 +187,8 @@ fn samples_simulate() {
         sim.propagate_lib(root, &lib);
         let lit = |sim: &Simulation, back: bool| {
             let st = sim.video_state(vid).unwrap();
-            let img = if back {
-                st.back.as_ref().unwrap()
-            } else {
-                &st.img
-            };
+            // `back`: buffer 1, the one the demo draws first
+            let img = if back { &st.buffers[1] } else { st.screen() };
             let mut n = 0;
             for y in 0..img.height() {
                 for x in 0..img.width() {

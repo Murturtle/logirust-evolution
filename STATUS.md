@@ -304,7 +304,7 @@ Time-bucket event queue, id-indexed component tables, per-wire connection indexe
   reusing the faithful engine's bus/thread structure) into dense nets, compiles components to ops that call the `std`
   logic, evaluates without gate delays in topological order with dirty flags; combinational loops iterate up to
   `simlimit`; sequential parts sample together at the end of each settle round. `FastSim::new` refuses (with a reason)
-  circuits that oscillate at start and Power-On Reset; everything else in the ported libraries is supported,
+  circuits that oscillate at start (Power-On Reset supported since 2026-12-12); everything else in the ported libraries is supported,
   Real-Time Clocks included (10 ms refresh). State moves through `load(&Simulation)` / `store(&mut Simulation)`.
 - Verification `tests/fastsim_compare.rs`: settled values after every half tick (every port and wire end of every
   instance, register/flip-flop state, RAM, TTY), with random pin pokes, also through store/poke/load. 4,507 sample and
@@ -323,13 +323,13 @@ Time-bucket event queue, id-indexed component tables, per-wire connection indexe
 
 ## Fast mode (8 December 2026)
 
-Simulate > Fast mode (approximate timing) runs auto-tick on `FastSim` (precompiled, same delays as Java, port extension, off by default; 2026-12-10: the large CPU benchmark circuit (not included) 58 kHz accurate, 333 kHz fast; CPU with Telnet 20 and 237 kHz). the large CPU benchmark circuit (not included) in the app: 54 kHz accurate, 252 kHz fast. Refuses POR and circuits that oscillate at start (Telnet supported since 2026-12-09) (falls back, reason on stderr). Compared with the accurate engine in tests/fastsim_compare.rs and fastsim_components.rs (256 component configurations, no differences). No differences left in the compare suite. `tools/check.sh` is the standard check, see TESTING.md.
+Simulate > Fast mode (approximate timing) runs auto-tick on `FastSim` (precompiled, same delays as Java, port extension, off by default; 2026-12-10: the large CPU benchmark circuit (not included) 58 kHz accurate, 333 kHz fast; CPU with Telnet 20 and 237 kHz). the large CPU benchmark circuit (not included) in the app: 54 kHz accurate, 252 kHz fast. Refuses circuits that oscillate at start (POR supported since 2026-12-12) (Telnet supported since 2026-12-09) (falls back, reason on stderr). Compared with the accurate engine in tests/fastsim_compare.rs and fastsim_components.rs (256 component configurations, no differences). No differences left in the compare suite. `tools/check.sh` is the standard check, see TESTING.md.
 
 ## Memory poker (8 December 2026)
 
 Poke tool on RAM/ROM (`MemPoker`, memory_ui.rs): click a cell to edit it with hex digits, space/Enter/Backspace/arrows move, Delete clears the cell, R clears the memory; a click outside the cells scrolls the view (address poker). Red box like Java. Test `poke_tool_edits_ram_cells`. Not yet compared with Java's window pixel by pixel. Still missing: the format dialog's Decoded/Original/Preview tabs, Dual Port RAM, memory startup unknown/random, chip select.
 
-Fast mode warning: when fast mode is ticked but the circuit has parts it cannot run (POR, and anything FastSim refuses), a two-line box on the canvas says so and names the part; the normal engine keeps running (ticker.rs fast_note, canvas.rs).
+Fast mode warning: when fast mode is ticked but the circuit has parts it cannot run (anything FastSim refuses), a two-line box on the canvas says so and names the part; the normal engine keeps running (ticker.rs fast_note, canvas.rs).
 
 ## 2026-12-10
 - Clicking: subcircuits are hit only on the shapes of their appearance (`CircuitAppearance.contains`), and overlapping
@@ -385,7 +385,7 @@ both modes: timing wheel instead of a BTreeMap, no allocation per gate/mux/adder
 - Engine fix found on the way: attribute edits keep the wire state like Java (QUIRKS.md "Engine: attribute edits keep
   the wire state").
 - Samples: `samples/video_demo.circ`, `samples/buffered_video_demo.circ` (counters drive X/Y/DATA; the buffered one
-  swaps at the end of each frame).
+  uses a T flip-flop to exchange its DRAW and SHOW buffers at the end of each frame).
 
 ## Canvas tool tips (11 December 2026)
 

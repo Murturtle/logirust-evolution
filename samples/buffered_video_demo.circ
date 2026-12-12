@@ -35,6 +35,36 @@
       <a name="width" val="12"/>
     </comp>
     <comp lib="1" loc="(460,570)" name="AND Gate"/>
+    <comp lib="2" loc="(500,700)" name="T Flip-Flop"/>
+    <comp lib="0" loc="(100,500)" name="Tunnel">
+      <a name="facing" val="south"/>
+      <a name="label" val="clk"/>
+    </comp>
+    <comp lib="0" loc="(490,750)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="clk"/>
+    </comp>
+    <comp lib="0" loc="(460,570)" name="Tunnel">
+      <a name="label" val="frame"/>
+    </comp>
+    <comp lib="0" loc="(490,710)" name="Tunnel">
+      <a name="facing" val="east"/>
+      <a name="label" val="frame"/>
+    </comp>
+    <comp lib="0" loc="(550,710)" name="Tunnel">
+      <a name="label" val="show"/>
+    </comp>
+    <comp lib="0" loc="(670,400)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="show"/>
+    </comp>
+    <comp lib="0" loc="(550,750)" name="Tunnel">
+      <a name="label" val="draw"/>
+    </comp>
+    <comp lib="0" loc="(630,400)" name="Tunnel">
+      <a name="facing" val="north"/>
+      <a name="label" val="draw"/>
+    </comp>
     <wire from="(100,500)" to="(240,500)"/>
     <wire from="(240,220)" to="(240,320)"/>
     <wire from="(240,320)" to="(240,420)"/>
@@ -66,7 +96,5 @@
     <wire from="(340,550)" to="(410,550)"/>
     <wire from="(330,260)" to="(330,590)"/>
     <wire from="(330,590)" to="(410,590)"/>
-    <wire from="(460,570)" to="(630,570)"/>
-    <wire from="(630,570)" to="(630,400)"/>
   </circuit>
 </project>

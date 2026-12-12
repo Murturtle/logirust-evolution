@@ -286,7 +286,7 @@ delays as the accurate engine (since 2026-12-10; it used to have none, which let
 shared line overlap for an instant and latch an error into the CPU's feedback logic, so the
 CPU never read its Telnet input). It agrees with the accurate engine on all compared circuits,
 including the CPU with a program loaded. Differences left: it ignores `simrand`, refuses
-Power-On Reset and circuits that oscillate at start, and where a circuit oscillates later the two
+circuits that oscillate at start, and where a circuit oscillates later the two
 engines may stop at a different point.
 
 **Native compiled mode** (Simulate > Native compiled mode, 2026-12-11, `fastsim/native.rs` and

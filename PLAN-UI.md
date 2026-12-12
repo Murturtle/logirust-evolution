@@ -126,12 +126,12 @@ Toolchain verified: rustc 1.100.0, JDK 21.0.13, GTK 4.22.4, cairo 1.18.4, pango 
   mode".
 - Port extension (user request, not in Logisim): Simulate > Auto-Tick Frequency > "Custom..." accepts any positive tick frequency in Hz; it is stored in the circuit's `simulationFrequency` like the preset values.
 - Port extension (user request, 2026-12-11): **Buffered RGB Video** (Input/Output, `std/video.rs`, file name
-  "Buffered RGB Video"): RGB Video plus a 1-bit SWAP input at (30,0). Writes go to a back buffer, the screen shows
-  the front buffer; on a rising CLK edge the WE write happens first, then the buffers swap when SWAP=1. RST clears
-  both (synchronous/asynchronous as in Video). `.circ` files that use it do not open in Logisim Evolution.
-  Canvas tool tips (port extension text, no Java strings): SWAP shows "Swap: shows the hidden buffer on a
-  rising clock edge", WE shows "Write Enable (writes go to the hidden buffer)"; the other ends reuse RGB
-  Video's tips (`video::tool_tip`).
+  "Buffered RGB Video"): RGB Video with 2 to 256 buffers (attribute `buffers`, default 2). DRAW bus at (30,0)
+  picks the buffer written on the rising CLK edge; SHOW bus at (70,0) picks the buffer on screen at once, no clock.
+  Undefined/unconnected means buffer 0; a number past the last buffer writes nowhere / shows black. RST clears all
+  (synchronous/asynchronous as in Video). `.circ` files that use it do not open in Logisim Evolution.
+  (2026-12-12, user request: replaced the earlier two-buffer 1-bit SWAP design; old SWAP wiring now lands on DRAW.)
+  Canvas tool tips are port text (`video::tool_tip`).
 
 ## 9. Still open
 

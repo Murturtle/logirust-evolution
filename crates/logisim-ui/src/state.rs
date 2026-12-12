@@ -154,6 +154,18 @@ pub fn tool_for(name: &str) -> Option<Tool> {
             "Buzzer",
             Kind::Buzzer(logisim_core::std::dotmatrix::BuzzerAttributes::default()),
         ),
+        "Bit Extender" => add(
+            "Bit Extender",
+            Kind::Extender(logisim_core::std::misc::ExtenderAttributes::default()),
+        ),
+        "BitSelector" => add(
+            "BitSelector",
+            Kind::BitSelector(logisim_core::std::misc::BitSelAttributes::default()),
+        ),
+        "Priority Encoder" => add(
+            "Priority Encoder",
+            Kind::Priority(logisim_core::std::misc::PriorityAttributes::default()),
+        ),
         "Probe" => add(
             "Probe",
             Kind::Probe(logisim_core::std::wiring::ProbeAttributes::default()),
@@ -1684,5 +1696,20 @@ mod dirty_tests {
         s.set_file_as_clean();
         s.do_undo();
         assert!(!s.is_file_dirty());
+    }
+}
+
+#[cfg(test)]
+mod tool_tests {
+    use super::*;
+
+    #[test]
+    fn every_listed_tool_can_be_placed() {
+        use logisim_core::library as lib;
+        for l in lib::DEFAULT_LIBRARIES {
+            for t in l.tools {
+                assert!(tool_for(t.name).is_some(), "{} cannot be placed", t.name);
+            }
+        }
     }
 }

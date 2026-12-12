@@ -57,10 +57,10 @@ fn observe(sim: &Simulation, c: &Circuit, lib: &[&Circuit], path: &str, out: &mu
                 push!(format!("ram {}", k.loc), format!("{digest:?}"));
             }
             Kind::Video(_) => {
-                // image digest (front, then back for Buffered RGB Video) and cursor state
+                // image digest (screen and, for Buffered RGB Video, every buffer) and cursor state
                 let d = sim.video_state(k.id).map(|v| {
                     let mut h = 0xcbf29ce484222325u64;
-                    for img in std::iter::once(&v.img).chain(v.back.as_ref()) {
+                    for img in std::iter::once(&v.img).chain(&v.buffers) {
                         for y in 0..img.height() {
                             for x in 0..img.width() {
                                 h = (h ^ u64::from(img.get(x, y))).wrapping_mul(0x100000001b3);

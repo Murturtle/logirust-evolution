@@ -78,11 +78,15 @@ fn buffered_video_tool_tips() {
     assert_eq!(tip(10).as_deref(), Some("Clock"));
     assert_eq!(
         tip(20).as_deref(),
-        Some("Write Enable (writes go to the hidden buffer)")
+        Some("Write Enable (writes go to the draw buffer)")
     );
     assert_eq!(
         tip(30).as_deref(),
-        Some("Swap: shows the hidden buffer on a rising clock edge")
+        Some("Draw buffer: writes go to this buffer (0-1)")
+    );
+    assert_eq!(
+        tip(70).as_deref(),
+        Some("Show buffer: this buffer is on screen (0-1)")
     );
     assert_eq!(tip(40).as_deref(), Some("X Coordinate"));
     assert_eq!(tip(50).as_deref(), Some("Y Coordinate"));
